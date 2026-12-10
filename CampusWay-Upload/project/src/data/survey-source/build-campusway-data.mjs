@@ -230,7 +230,7 @@ const locationNodes = locations.map((location) => ({
 const candidateConnections = [];
 for (const location of locations) {
   for (const marker of groupedWaypoints.get(location.name) ?? []) {
-    const markerPoint = [marker.latitude, marker.longitude];
+    const markerPoint = [marker.lat, marker.lon];
     let nearestIndex = 0;
     let nearestDistance = Infinity;
     for (let index = 0; index < traceCoordinates.length; index += 1) {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { LocateFixed, MapPin, Navigation, Search, Route as RouteIcon, X } from 'lucide-react';
+import { ArrowDownUp, LocateFixed, MapPin, Navigation, Search, Route as RouteIcon, RotateCcw, X } from 'lucide-react';
 import CampusMap from '@/components/CampusMapLoader';
 import type { MapPoint } from '@/components/CampusMap';
 import { CAMPUSWAY_CATEGORIES, CAMPUSWAY_LOCATIONS, getCampuswayCategoryName, getCampuswayLocation } from '@/data/campusway-navigation';
@@ -277,14 +277,37 @@ export default function ExplorePage() {
               <option value={CURRENT_LOCATION}>My current GPS location</option>
               {mappedLocations.map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
             </select>
-            <label className="mt-4 block text-xs font-semibold text-navy-600" htmlFor="route-destination">Destination</label>
+            <div className="mt-4 flex items-center justify-between gap-2">
+              <label className="block text-xs font-semibold text-navy-600" htmlFor="route-destination">Destination</label>
+              <button
+                type="button"
+                disabled={!destination || originId === CURRENT_LOCATION}
+                onClick={() => {
+                  if (!destination || !origin) return;
+                  const nextOriginId = destination.id;
+                  setDestination(origin.id);
+                  setOriginId(nextOriginId);
+                }}
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-50 disabled:cursor-not-allowed disabled:text-navy-300"
+                aria-label="Swap starting point and destination"
+                title={originId === CURRENT_LOCATION ? 'Choose a campus starting point to swap' : undefined}
+              >
+                <ArrowDownUp size={14} aria-hidden="true" /> Swap
+              </button>
+            </div>
             <select id="route-destination" value={destination?.id ?? ''} onChange={(event) => setDestination(event.target.value || undefined)} className="input-field mt-2">
               <option value="">Choose a destination</option>
               {CAMPUSWAY_LOCATIONS.map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
             </select>
-            <button type="button" onClick={requestRoute} disabled={!destination} className="mt-3 w-full rounded-xl bg-teal-600 py-3 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:bg-navy-200 disabled:text-navy-500">
-              Check verified route
-            </button>
+            <div className="mt-3 flex gap-2">
+              <button type="button" onClick={requestRoute} disabled={!destination} className="min-w-0 flex-1 rounded-xl bg-teal-600 py-3 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:bg-navy-200 disabled:text-navy-500">
+                Check verified route
+              </button>
+              <button type="button" onClick={() => { setDestination(); setOriginId('main-gate'); setQuery(''); setCategoryFilter(null); }} className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy-200 px-3 py-3 text-sm font-semibold text-navy-700 transition hover:border-teal-400 hover:bg-teal-50" aria-label="Reset route planner">
+                <RotateCcw size={16} aria-hidden="true" />
+                Reset
+              </button>
+            </div>
             <div className="mt-5 border-t border-navy-100 pt-4">
               <button type="button" onClick={startLocationWatch} className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-navy-200 px-4 py-3 text-sm font-semibold text-navy-800 transition hover:border-teal-400 hover:bg-teal-50">
                 <LocateFixed size={16} aria-hidden="true" />

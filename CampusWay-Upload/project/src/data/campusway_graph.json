@@ -54499,12 +54499,12 @@
       "locationName": "Main Gate",
       "sourceMarkerId": "marker_file1_01",
       "markerCoordinate": [
-        null,
-        null
+        12.9027455,
+        77.519174
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0716",
+      "snapDistanceMeters": 4.5,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54513,12 +54513,12 @@
       "locationName": "Main Gate",
       "sourceMarkerId": "marker_file2_01",
       "markerCoordinate": [
-        null,
-        null
+        12.9027352,
+        77.5192662
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0716",
+      "snapDistanceMeters": 6.7,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54527,12 +54527,12 @@
       "locationName": "Main Gate",
       "sourceMarkerId": "marker_file2_33",
       "markerCoordinate": [
-        null,
-        null
+        12.9027561,
+        77.5192077
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0716",
+      "snapDistanceMeters": 1,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54541,12 +54541,12 @@
       "locationName": "CPRD",
       "sourceMarkerId": "marker_file1_02",
       "markerCoordinate": [
-        null,
-        null
+        12.9026135,
+        77.5190927
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0707",
+      "snapDistanceMeters": 8.9,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54555,12 +54555,12 @@
       "locationName": "CPRD",
       "sourceMarkerId": "marker_file1_03",
       "markerCoordinate": [
-        null,
-        null
+        12.9024868,
+        77.5190718
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0701",
+      "snapDistanceMeters": 8.4,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54569,12 +54569,12 @@
       "locationName": "CPRD",
       "sourceMarkerId": "marker_file2_32",
       "markerCoordinate": [
-        null,
-        null
+        12.9026339,
+        77.5191113
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0708",
+      "snapDistanceMeters": 10,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54583,11 +54583,11 @@
       "locationName": "Civil & AIML Block",
       "sourceMarkerId": "marker_file1_19",
       "markerCoordinate": [
-        null,
-        null
+        12.9017105,
+        77.5175863
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0331",
+      "snapDistanceMeters": 18.6,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -54597,12 +54597,12 @@
       "locationName": "Civil & AIML Block",
       "sourceMarkerId": "marker_file2_18",
       "markerCoordinate": [
-        null,
-        null
+        12.9016229,
+        77.5175828
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0331",
+      "snapDistanceMeters": 13.2,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54611,12 +54611,12 @@
       "locationName": "Mechanical Block",
       "sourceMarkerId": "marker_file2_03",
       "markerCoordinate": [
-        null,
-        null
+        12.9016531,
+        77.5190929
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0032",
+      "snapDistanceMeters": 5.7,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54625,12 +54625,12 @@
       "locationName": "Administrative Block",
       "sourceMarkerId": "marker_file1_11",
       "markerCoordinate": [
-        null,
-        null
+        12.9022563,
+        77.5186278
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0522",
+      "snapDistanceMeters": 1.9,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54639,12 +54639,12 @@
       "locationName": "Administrative Block",
       "sourceMarkerId": "marker_file2_25",
       "markerCoordinate": [
-        null,
-        null
+        12.902196,
+        77.518621
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0494",
+      "snapDistanceMeters": 5.6,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54653,12 +54653,12 @@
       "locationName": "Canteen",
       "sourceMarkerId": "marker_file1_24",
       "markerCoordinate": [
-        null,
-        null
+        12.9006608,
+        77.5179429
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0268",
+      "snapDistanceMeters": 10.4,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54667,11 +54667,11 @@
       "locationName": "Canteen",
       "sourceMarkerId": "marker_file2_13",
       "markerCoordinate": [
-        null,
-        null
+        12.9006163,
+        77.5179124
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0269",
+      "snapDistanceMeters": 15.7,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -54681,12 +54681,12 @@
       "locationName": "IT Block & MCA",
       "sourceMarkerId": "marker_file1_14",
       "markerCoordinate": [
-        null,
-        null
+        12.902035,
+        77.517883
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0453",
+      "snapDistanceMeters": 6.2,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54695,12 +54695,12 @@
       "locationName": "IT Block & MCA",
       "sourceMarkerId": "marker_file2_22",
       "markerCoordinate": [
-        null,
-        null
+        12.9020116,
+        77.5178812
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0453",
+      "snapDistanceMeters": 3.9,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54709,12 +54709,12 @@
       "locationName": "New CSE Block",
       "sourceMarkerId": "marker_file1_15",
       "markerCoordinate": [
-        null,
-        null
+        12.9018357,
+        77.5179202
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0448",
+      "snapDistanceMeters": 2.4,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54723,12 +54723,12 @@
       "locationName": "New CSE Block",
       "sourceMarkerId": "marker_file2_21",
       "markerCoordinate": [
-        null,
-        null
+        12.9017696,
+        77.5179008
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0445",
+      "snapDistanceMeters": 8.1,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54737,12 +54737,12 @@
       "locationName": "ECE & VLSI Block",
       "sourceMarkerId": "marker_file1_08",
       "markerCoordinate": [
-        null,
-        null
+        12.9024563,
+        77.5177216
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0571",
+      "snapDistanceMeters": 2.7,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54751,12 +54751,12 @@
       "locationName": "ECE & VLSI Block",
       "sourceMarkerId": "marker_file2_35",
       "markerCoordinate": [
-        null,
-        null
+        12.9024484,
+        77.5177236
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0571",
+      "snapDistanceMeters": 2.1,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54765,12 +54765,12 @@
       "locationName": "Department of Physical Education & Sports",
       "sourceMarkerId": "marker_file1_05",
       "markerCoordinate": [
-        null,
-        null
+        12.9023175,
+        77.5181565
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0650",
+      "snapDistanceMeters": 3.1,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54779,12 +54779,12 @@
       "locationName": "Department of Physical Education & Sports",
       "sourceMarkerId": "marker_file2_27",
       "markerCoordinate": [
-        null,
-        null
+        12.9023515,
+        77.5181697
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0650",
+      "snapDistanceMeters": 2.4,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54793,11 +54793,11 @@
       "locationName": "Centre of Excellence",
       "sourceMarkerId": "marker_file1_26",
       "markerCoordinate": [
-        null,
-        null
+        12.9003054,
+        77.5176001
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0188",
+      "snapDistanceMeters": 26.1,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -54807,11 +54807,11 @@
       "locationName": "Centre of Excellence",
       "sourceMarkerId": "marker_file2_11",
       "markerCoordinate": [
-        null,
-        null
+        12.9002367,
+        77.5175675
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0187",
+      "snapDistanceMeters": 23.1,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -54821,12 +54821,12 @@
       "locationName": "Boys Hostel",
       "sourceMarkerId": "marker_file1_16",
       "markerCoordinate": [
-        null,
-        null
+        12.9019092,
+        77.5172001
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0413",
+      "snapDistanceMeters": 10.5,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54835,12 +54835,12 @@
       "locationName": "Boys Hostel",
       "sourceMarkerId": "marker_file2_20",
       "markerCoordinate": [
-        null,
-        null
+        12.9018213,
+        77.517165
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0411",
+      "snapDistanceMeters": 8.2,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54849,12 +54849,12 @@
       "locationName": "Girls Hostel",
       "sourceMarkerId": "marker_file1_07",
       "markerCoordinate": [
-        null,
-        null
+        12.9024439,
+        77.5174728
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0591",
+      "snapDistanceMeters": 3.5,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54863,12 +54863,12 @@
       "locationName": "Girls Hostel",
       "sourceMarkerId": "marker_file2_30",
       "markerCoordinate": [
-        null,
-        null
+        12.902476,
+        77.5174044
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0591",
+      "snapDistanceMeters": 11.5,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54877,12 +54877,12 @@
       "locationName": "Student Activity Centre",
       "sourceMarkerId": "marker_file1_35",
       "markerCoordinate": [
-        null,
-        null
+        12.9025698,
+        77.5192577
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0702",
+      "snapDistanceMeters": 12.8,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54891,12 +54891,12 @@
       "locationName": "Student Activity Centre",
       "sourceMarkerId": "marker_file2_34",
       "markerCoordinate": [
-        null,
-        null
+        12.902585,
+        77.5192603
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0702",
+      "snapDistanceMeters": 13.7,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54905,12 +54905,12 @@
       "locationName": "Mini Auditorium",
       "sourceMarkerId": "marker_file1_23",
       "markerCoordinate": [
-        null,
-        null
+        12.9005217,
+        77.518166
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0253",
+      "snapDistanceMeters": 13.2,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54919,11 +54919,11 @@
       "locationName": "Mini Auditorium",
       "sourceMarkerId": "marker_file2_14",
       "markerCoordinate": [
-        null,
-        null
+        12.9006451,
+        77.5177762
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0271",
+      "snapDistanceMeters": 16.2,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -54933,12 +54933,12 @@
       "locationName": "Library",
       "sourceMarkerId": "marker_file2_12",
       "markerCoordinate": [
-        null,
-        null
+        12.9007635,
+        77.517684
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0274",
+      "snapDistanceMeters": 7,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54947,12 +54947,12 @@
       "locationName": "MBA Block",
       "sourceMarkerId": "marker_file2_04",
       "markerCoordinate": [
-        null,
-        null
+        12.9011141,
+        77.5189075
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0059",
+      "snapDistanceMeters": 2.1,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54961,12 +54961,12 @@
       "locationName": "PU College",
       "sourceMarkerId": "marker_file2_05",
       "markerCoordinate": [
-        null,
-        null
+        12.9003738,
+        77.5186741
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0088",
+      "snapDistanceMeters": 0.8,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54975,12 +54975,12 @@
       "locationName": "First Grade College",
       "sourceMarkerId": "marker_file1_17",
       "markerCoordinate": [
-        null,
-        null
+        12.9010315,
+        77.5171107
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0373",
+      "snapDistanceMeters": 2.4,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -54989,12 +54989,12 @@
       "locationName": "First Grade College",
       "sourceMarkerId": "marker_file2_19",
       "markerCoordinate": [
-        null,
-        null
+        12.9010039,
+        77.5171097
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0374",
+      "snapDistanceMeters": 2.9,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55003,12 +55003,12 @@
       "locationName": "Cyber Security & Architecture Block",
       "sourceMarkerId": "marker_file1_20",
       "markerCoordinate": [
-        null,
-        null
+        12.9014263,
+        77.5175799
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0341",
+      "snapDistanceMeters": 9.3,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55017,12 +55017,12 @@
       "locationName": "Cyber Security & Architecture Block",
       "sourceMarkerId": "marker_file2_17",
       "markerCoordinate": [
-        null,
-        null
+        12.9014003,
+        77.5175868
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0342",
+      "snapDistanceMeters": 7.8,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55031,12 +55031,12 @@
       "locationName": "Department of BCA",
       "sourceMarkerId": "marker_file1_21",
       "markerCoordinate": [
-        null,
-        null
+        12.901084,
+        77.5174559
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0293",
+      "snapDistanceMeters": 9.4,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55045,12 +55045,12 @@
       "locationName": "Department of BCA",
       "sourceMarkerId": "marker_file2_16",
       "markerCoordinate": [
-        null,
-        null
+        12.9010539,
+        77.5174581
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0303",
+      "snapDistanceMeters": 7.5,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55059,12 +55059,12 @@
       "locationName": "Controller of Examination",
       "sourceMarkerId": "marker_file1_06",
       "markerCoordinate": [
-        null,
-        null
+        12.9023829,
+        77.5180336
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0642",
+      "snapDistanceMeters": 6.6,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55073,12 +55073,12 @@
       "locationName": "Controller of Examination",
       "sourceMarkerId": "marker_file2_29",
       "markerCoordinate": [
-        null,
-        null
+        12.9024337,
+        77.5180381
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0558",
+      "snapDistanceMeters": 3,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55087,12 +55087,12 @@
       "locationName": "Gymnasium",
       "sourceMarkerId": "marker_file1_04",
       "markerCoordinate": [
-        null,
-        null
+        12.9022788,
+        77.5181511
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0469",
+      "snapDistanceMeters": 7.1,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55101,12 +55101,12 @@
       "locationName": "Gymnasium",
       "sourceMarkerId": "marker_file2_28",
       "markerCoordinate": [
-        null,
-        null
+        12.9023076,
+        77.5181509
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0651",
+      "snapDistanceMeters": 4.1,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55115,11 +55115,11 @@
       "locationName": "C Ground",
       "sourceMarkerId": "marker_file1_28",
       "markerCoordinate": [
-        null,
-        null
+        12.8996246,
+        77.5169605
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0173",
+      "snapDistanceMeters": 43.8,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -55129,11 +55129,11 @@
       "locationName": "C Ground",
       "sourceMarkerId": "marker_file2_09",
       "markerCoordinate": [
-        null,
-        null
+        12.8996674,
+        77.5169868
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0173",
+      "snapDistanceMeters": 38.2,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -55143,11 +55143,11 @@
       "locationName": "Shiva Temple",
       "sourceMarkerId": "marker_file1_29",
       "markerCoordinate": [
-        null,
-        null
+        12.9000231,
+        77.5183735
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0118",
+      "snapDistanceMeters": 19.5,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -55157,11 +55157,11 @@
       "locationName": "Shiva Temple",
       "sourceMarkerId": "marker_file2_07",
       "markerCoordinate": [
-        null,
-        null
+        12.9001184,
+        77.518394
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0106",
+      "snapDistanceMeters": 20.4,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -55171,12 +55171,12 @@
       "locationName": "Gallery Area",
       "sourceMarkerId": "marker_file1_13",
       "markerCoordinate": [
-        null,
-        null
+        12.9020518,
+        77.5185393
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0492",
+      "snapDistanceMeters": 8.4,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55185,11 +55185,11 @@
       "locationName": "Gallery Area",
       "sourceMarkerId": "marker_file2_23",
       "markerCoordinate": [
-        null,
-        null
+        12.9019873,
+        77.5185273
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0492",
+      "snapDistanceMeters": 15.6,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -55199,12 +55199,12 @@
       "locationName": "Canara Bank",
       "sourceMarkerId": "marker_file1_10",
       "markerCoordinate": [
-        null,
-        null
+        12.9022925,
+        77.5184927
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0539",
+      "snapDistanceMeters": 12.5,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55213,12 +55213,12 @@
       "locationName": "Canara Bank",
       "sourceMarkerId": "marker_file1_12",
       "markerCoordinate": [
-        null,
-        null
+        12.9021213,
+        77.5190228
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0508",
+      "snapDistanceMeters": 4.8,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55227,12 +55227,12 @@
       "locationName": "Canara Bank",
       "sourceMarkerId": "marker_file2_24",
       "markerCoordinate": [
-        null,
-        null
+        12.9020541,
+        77.5190089
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0503",
+      "snapDistanceMeters": 2.7,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55241,12 +55241,12 @@
       "locationName": "Canara Bank",
       "sourceMarkerId": "marker_file2_26",
       "markerCoordinate": [
-        null,
-        null
+        12.9022613,
+        77.5185006
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0489",
+      "snapDistanceMeters": 12.4,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55255,11 +55255,11 @@
       "locationName": "RN Shetty Statue",
       "sourceMarkerId": "marker_file1_22",
       "markerCoordinate": [
-        null,
-        null
+        12.9009544,
+        77.5182597
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0257",
+      "snapDistanceMeters": 26.1,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -55269,12 +55269,12 @@
       "locationName": "RN Shetty Statue",
       "sourceMarkerId": "marker_file2_15",
       "markerCoordinate": [
-        null,
-        null
+        12.9008485,
+        77.5181997
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0257",
+      "snapDistanceMeters": 13.7,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55283,12 +55283,12 @@
       "locationName": "Dr. R.N. Shetty Auditorium",
       "sourceMarkerId": "marker_file2_08",
       "markerCoordinate": [
-        null,
-        null
+        12.9005599,
+        77.5182455
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0252",
+      "snapDistanceMeters": 3.7,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55297,12 +55297,12 @@
       "locationName": "Basketball Court",
       "sourceMarkerId": "marker_file2_02",
       "markerCoordinate": [
-        null,
-        null
+        12.9020518,
+        77.5193468
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0017",
+      "snapDistanceMeters": 10.3,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55311,12 +55311,12 @@
       "locationName": "Washroom",
       "sourceMarkerId": "marker_file1_09",
       "markerCoordinate": [
-        null,
-        null
+        12.9025378,
+        77.5183952
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0659",
+      "snapDistanceMeters": 8.9,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55325,12 +55325,12 @@
       "locationName": "Washroom",
       "sourceMarkerId": "marker_file2_31",
       "markerCoordinate": [
-        null,
-        null
+        12.9025772,
+        77.5184007
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0659",
+      "snapDistanceMeters": 13.1,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55339,12 +55339,12 @@
       "locationName": "Parking Area",
       "sourceMarkerId": "marker_file1_30",
       "markerCoordinate": [
-        null,
-        null
+        12.8999364,
+        77.5185896
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0116",
+      "snapDistanceMeters": 4.2,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55353,12 +55353,12 @@
       "locationName": "Parking Area",
       "sourceMarkerId": "marker_file2_06",
       "markerCoordinate": [
-        null,
-        null
+        12.9002003,
+        77.5186325
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0102",
+      "snapDistanceMeters": 2.1,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55367,11 +55367,11 @@
       "locationName": "RNS International School",
       "sourceMarkerId": "marker_file1_27",
       "markerCoordinate": [
-        null,
-        null
+        12.9002601,
+        77.5171079
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
+      "nearestTrackNodeId": "gps_0178",
+      "snapDistanceMeters": 22.3,
       "withinFifteenMeters": false,
       "status": "candidate_connection",
       "routingEligible": false
@@ -55381,12 +55381,12 @@
       "locationName": "RNS International School",
       "sourceMarkerId": "marker_file2_10",
       "markerCoordinate": [
-        null,
-        null
+        12.9002073,
+        77.5172393
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0185",
+      "snapDistanceMeters": 9.5,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     },
@@ -55395,12 +55395,12 @@
       "locationName": "Department of BBA",
       "sourceMarkerId": "marker_file1_18",
       "markerCoordinate": [
-        null,
-        null
+        12.9014126,
+        77.5172735
       ],
-      "nearestTrackNodeId": "gps_0001",
-      "snapDistanceMeters": null,
-      "withinFifteenMeters": false,
+      "nearestTrackNodeId": "gps_0358",
+      "snapDistanceMeters": 5.1,
+      "withinFifteenMeters": true,
       "status": "candidate_connection",
       "routingEligible": false
     }

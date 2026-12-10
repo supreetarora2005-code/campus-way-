@@ -28,13 +28,22 @@ export function normalizeCampusSearchText(value: string): string {
     .replace(/\s+/g, ' ');
 }
 
+const CANONICAL_SEARCH_ALIASES: Record<string, string[]> = {
+  library: ['Lib', 'Lib.'],
+  'civil-aiml-block': ['Civil Block', 'AIML Block'],
+  'mechanical-block': ['Mech Block', 'Mechanical'],
+  'administrative-block': ['Chemistry', 'Physics', 'Mathematics', 'Maths'],
+};
+
 export function createCampusSearchPlaces(locations: CampuswayLocation[] = CAMPUSWAY_LOCATIONS): CampusSearchPlace[] {
   return locations.map((location) => ({
     id: location.id,
     slug: location.id,
     name: location.name,
     aliases: [...new Set([
+      location.name,
       ...location.aliases,
+      ...(CANONICAL_SEARCH_ALIASES[location.id] ?? []),
       location.category,
       ...(location.category === 'Academic Blocks' ? ['department', 'departments'] : []),
     ])],
