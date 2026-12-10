@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { divIcon, latLngBounds, type LatLngTuple } from 'leaflet';
 import {
   MapContainer,
@@ -6,6 +6,8 @@ import {
   Polyline,
   Popup,
   ScaleControl,
+  TileLayer,
+  Tooltip,
   useMap,
 } from 'react-leaflet';
 import type { CampuswayLocation } from '@/data/campusway-navigation';
@@ -45,6 +47,66 @@ export interface CampusMapProps {
 const tracePositions = CAMPUSWAY_SURVEY_TRACE as MapPoint[];
 const traceBounds = latLngBounds(tracePositions);
 const campusCenter = traceBounds.getCenter();
+
+function MapLabelVisibility({
+  locations,
+  highlightedId,
+  selectedStartId,
+  onVisibleLabelsChange,
+}: {
+  locations: MapLocation[];
+  highlightedId?: string | null;
+  selectedStartId?: string | null;
+  onVisibleLabelsChange: (ids: Set<string>) => void;
+}) {
+  const map = useMap();
+
+  useEffect(() => {
+    const updateVisibleLabels = () => {
+      const zoom = map.getZoom();
+      const selectedIds = [highlightedId, selectedStartId].filter((id): id is string => Boolean(id));
+      if (zoom < 18) {
+        onVisibleLabelsChange(new Set(selectedIds));
+        return;
+      }
+
+      const selected = new Set(selectedIds);
+      const candidates = locations
+        .filter((location) => location.latitude !== null && location.longitude !== null)
+        .map((location) => {
+          const point = map.latLngToContainerPoint([location.latitude!, location.longitude!]);
+          const width = Math.min(190, Math.max(54, location.name.length * 6.2 + 14));
+          return {
+            id: location.id,
+            left: point.x - width / 2,
+            right: point.x + width / 2,
+            top: point.y - 29,
+            bottom: point.y - 7,
+            priority: selected.has(location.id) ? 0 : 1,
+            name: location.name,
+          };
+        })
+        .sort((left, right) => left.priority - right.priority || left.name.localeCompare(right.name));
+      const accepted: typeof candidates = [];
+      for (const candidate of candidates) {
+        const collides = accepted.some((label) =>
+          candidate.left < label.right + 5 && candidate.right + 5 > label.left &&
+          candidate.top < label.bottom + 4 && candidate.bottom + 4 > label.top
+        );
+        if (!collides) accepted.push(candidate);
+      }
+      onVisibleLabelsChange(new Set(accepted.map((label) => label.id)));
+    };
+
+    updateVisibleLabels();
+    map.on('zoomend moveend resize', updateVisibleLabels);
+    return () => {
+      map.off('zoomend moveend resize', updateVisibleLabels);
+    };
+  }, [highlightedId, locations, map, onVisibleLabelsChange, selectedStartId]);
+
+  return null;
+}
 
 function MapCamera({
   activeLocation,
@@ -96,6 +158,7 @@ export default function CampusMap({
   onSelectSurveyLocation,
 }: CampusMapProps) {
   const { lang } = useLanguage();
+  const [visibleLabelIds, setVisibleLabelIds] = useState<Set<string>>(new Set());
   const activeLocation = locations.find((location) => location.id === highlightedId);
   const locationIcon = useMemo(() => divIcon({
     className: 'campus-map-marker',
@@ -134,6 +197,17 @@ export default function CampusMap({
       className="h-full min-h-64 w-full campus-map-surface"
       aria-label="Campus-only map with surveyed location markers and GPS trace"
     >
+      <MapLabelVisibility
+        locations={locations}
+        highlightedId={highlightedId}
+        selectedStartId={selectedStartId}
+        onVisibleLabelsChange={setVisibleLabelIds}
+      />
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Tiles &copy; <a href="https://www.hotosm.org/">Humanitarian OpenStreetMap Team</a>'
+        url="https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
+        maxZoom={19}
+      />
       <ScaleControl position="bottomleft" />
       <MapCamera
         activeLocation={activeLocation}
@@ -176,6 +250,11 @@ export default function CampusMap({
                 <p className="mt-2 text-xs leading-relaxed text-navy-600">{getPinNote(location)}</p>
               </div>
             </Popup>
+            {visibleLabelIds.has(location.id) && (
+              <Tooltip permanent direction="top" offset={[0, -10]} className="campus-map-location-label">
+                {location.name}
+              </Tooltip>
+            )}
           </Marker>
         );
       })}
