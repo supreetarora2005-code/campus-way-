@@ -2,7 +2,7 @@ import type { MessageDescriptor } from '@/i18n/message';
 
 export type Coordinate = [number, number];
 export type VoiceLanguage = 'en' | 'hi' | 'kn';
-export type RouteSource = 'mapbox' | 'campus-graph';
+export type RouteSource = 'mapbox' | 'campus-graph' | 'campus-graph+mapbox';
 
 export interface WalkingStep {
   id: string;
@@ -33,7 +33,7 @@ export interface WalkingRoute {
   snappedDestination?: Coordinate;
   originSnapMeters?: number;
   destinationSnapMeters?: number;
-  note?: MessageDescriptor;
+  note?: MessageDescriptor | null;
 }
 
 export interface UserPosition {
@@ -67,17 +67,22 @@ export type MapboxFailureCode =
   | 'network'
   | 'api_error';
 
-export type FallbackStatus =
+export type RouteProvider = 'graph' | 'combined' | 'mapbox' | 'none';
+
+export type GraphRouteStatus =
+  | 'used'
   | 'not_attempted'
-  | 'graph_used'
   | 'no_verified_edges'
-  | 'no_graph_route'
-  | 'graph_endpoints_unavailable';
+  | 'origin_not_connected'
+  | 'destination_not_connected'
+  | 'endpoints_disconnected';
 
 export interface WalkingRouteResolution {
   route: WalkingRoute | null;
   message: MessageDescriptor | null;
+  provider: RouteProvider;
+  graphAttempted: boolean;
+  graphStatus: GraphRouteStatus;
   mapboxAttempted: boolean;
-  fallbackAttempted: boolean;
-  fallbackStatus: FallbackStatus;
+  mapboxFailure: MapboxFailureCode | null;
 }

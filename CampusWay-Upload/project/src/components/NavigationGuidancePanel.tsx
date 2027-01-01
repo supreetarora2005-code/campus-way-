@@ -94,7 +94,19 @@ export function NavigationGuidancePanel({
   if (!route && !isRequestingRoute && !routeMessage) return null;
 
   const sourceLabel =
-    route?.source === 'campus-graph' ? t('nav.source.graph') : t('nav.source.mapbox');
+    route?.source === 'campus-graph'
+      ? t('nav.source.graph')
+      : route?.source === 'campus-graph+mapbox'
+        ? t('nav.source.combinedRoute')
+        : t('nav.source.mapbox');
+  const routeBadge =
+    route?.source === 'campus-graph'
+      ? t('nav.source.graphRoute')
+      : route?.source === 'campus-graph+mapbox'
+        ? t('nav.source.combinedRoute')
+        : t('nav.source.mapboxRoute');
+  const usesVerifiedGraph =
+    route?.source === 'campus-graph' || route?.source === 'campus-graph+mapbox';
   const subtitle = route
     ? route.destinationName
       ? t('nav.subtitle.to', { destination: route.destinationName, source: sourceLabel })
@@ -174,11 +186,11 @@ export function NavigationGuidancePanel({
               {formatDistance(route.distanceMeters, lang)}
             </span>
             <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800">
-              {route.source === 'campus-graph' ? t('nav.source.graphRoute') : t('nav.source.mapboxRoute')}
+              {routeBadge}
             </span>
           </div>
 
-          {route.source === 'campus-graph' && routeMessage && (
+          {usesVerifiedGraph && routeMessage && (
             <p className="mt-3 rounded-xl border border-navy-100 bg-navy-50 px-3 py-2 text-xs leading-relaxed text-navy-600">
               {routeMessage}
             </p>

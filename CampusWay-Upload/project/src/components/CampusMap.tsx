@@ -8,6 +8,7 @@ import { getCampuswayCategoryName } from '@/data/campusway-navigation';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useLanguage } from '@/i18n/LanguageContext';
 import type { RouteSource } from '@/navigation/types';
+import GraphInspector from './GraphInspector';
 
 type MapLocation = CampuswayLocation | VerifiedCampusLocation;
 
@@ -52,6 +53,7 @@ const BUILDINGS_LAYER_ID = 'campusway-3d-buildings';
 const DEM_SOURCE_ID = 'campusway-dem';
 const ROUTE_COLOR = '#0f766e';
 const ROUTE_GRAPH_COLOR = '#115e59';
+const ROUTE_COMBINED_COLOR = '#0e7490';
 
 const MAPBOX_TOKEN = (import.meta.env.VITE_MAPBOX_ACCESS_TOKEN ?? '').trim();
 
@@ -386,7 +388,11 @@ export default function CampusMap({
       map.setPaintProperty(
         ROUTE_LAYER_ID,
         'line-color',
-        routeSource === 'campus-graph' ? ROUTE_GRAPH_COLOR : ROUTE_COLOR
+        routeSource === 'campus-graph'
+          ? ROUTE_GRAPH_COLOR
+          : routeSource === 'campus-graph+mapbox'
+            ? ROUTE_COMBINED_COLOR
+            : ROUTE_COLOR
       );
     }
 
@@ -785,6 +791,10 @@ export default function CampusMap({
             >
               {mapError}
             </div>
+          )}
+
+          {import.meta.env.DEV && (
+            <GraphInspector map={mapReady ? mapRef.current : null} mapReady={mapReady} />
           )}
         </>
       )}
