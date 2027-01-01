@@ -11,69 +11,163 @@
   }
 }
 
-.leaflet-container {
+.mapboxgl-map {
   position: relative;
   z-index: 0;
   font-family: inherit;
 }
 
-.leaflet-container.campus-map-surface {
-  @apply bg-navy-50;
+.mapboxgl-canvas {
+  outline: none;
 }
 
-.campus-map-marker {
+.mapboxgl-ctrl-group {
+  overflow: hidden;
+  border: 1px solid rgb(230 237 245);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgb(27 46 68 / 12%);
+}
+
+.mapboxgl-ctrl-group button {
+  width: 34px;
+  height: 34px;
+}
+
+.mapboxgl-ctrl-group button + button {
+  border-top-color: rgb(230 237 245);
+}
+
+.mapboxgl-ctrl-attrib {
+  border-radius: 8px 0 0 0;
+  font-size: 10px;
+}
+
+.campusway-map-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
   border: 0;
+  border-radius: 9999px;
   background: transparent;
+  cursor: pointer;
 }
 
-.campus-map-marker__dot,
-.campus-map-user__dot {
+.campusway-map-marker:focus-visible {
+  outline: none;
+}
+
+.campusway-map-marker:focus-visible .campusway-map-marker__dot {
+  box-shadow: 0 0 0 4px rgb(20 184 166 / 45%), 0 2px 8px rgb(15 23 42 / 28%);
+}
+
+.campusway-map-marker__dot {
   display: block;
   width: 18px;
   height: 18px;
-  border: 3px solid white;
+  border: 3px solid #ffffff;
   border-radius: 9999px;
   background: #0d9488;
   box-shadow: 0 2px 8px rgb(15 23 42 / 28%);
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-.campus-map-marker__dot--selected {
+.campusway-map-marker:hover .campusway-map-marker__dot {
+  transform: scale(1.15);
+}
+
+.campusway-map-marker--selected .campusway-map-marker__dot {
   transform: scale(1.25);
-  background: #0f172a;
+  background: #1b2e44;
   box-shadow: 0 0 0 6px rgb(13 148 136 / 22%), 0 2px 8px rgb(15 23 42 / 30%);
 }
 
-.campus-map-marker__dot--start {
+.campusway-map-marker--start .campusway-map-marker__dot {
   transform: scale(1.15);
   background: #d97706;
+  box-shadow: 0 0 0 5px rgb(217 119 6 / 18%), 0 2px 8px rgb(15 23 42 / 28%);
 }
 
-.campus-map-user__dot {
-  border-color: white;
+.campusway-map-marker__label {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  z-index: 2;
+  max-width: 190px;
+  overflow: hidden;
+  padding: 3px 6px;
+  border: 1px solid rgb(15 23 42 / 12%);
+  border-radius: 6px;
+  background: rgb(255 255 255 / 94%);
+  color: #1b2e44;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 14%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.campusway-map-marker--selected .campusway-map-marker__label,
+.campusway-map-marker--start .campusway-map-marker__label {
+  z-index: 3;
+  font-weight: 700;
+}
+
+.campusway-user-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.campusway-user-marker__heading {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-bottom: 9px solid #2563eb;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  opacity: 0;
+  transform: translateX(-50%);
+}
+
+.campusway-user-marker--heading .campusway-user-marker__heading {
+  opacity: 1;
+}
+
+.campusway-user-marker__dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #ffffff;
+  border-radius: 9999px;
   background: #2563eb;
   box-shadow: 0 0 0 6px rgb(37 99 235 / 20%), 0 2px 8px rgb(15 23 42 / 28%);
 }
 
-.leaflet-popup-content-wrapper {
+.mapboxgl-popup.campusway-map-popup {
+  z-index: 5;
+}
+
+.campusway-map-popup .mapboxgl-popup-content {
+  padding: 12px 14px;
+  border: 1px solid rgb(230 237 245);
   border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgb(27 46 68 / 14%);
 }
 
-.leaflet-tooltip.campus-map-location-label {
-  border: 1px solid rgb(15 23 42 / 12%);
-  border-radius: 6px;
-  background: rgb(255 255 255 / 94%);
-  color: #0f172a;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.35;
-  padding: 3px 6px;
-  box-shadow: 0 1px 4px rgb(15 23 42 / 14%);
-  white-space: nowrap;
-}
-
-.leaflet-control-attribution {
-  font-size: 10px;
+.campusway-map-popup .mapboxgl-popup-tip {
+  display: none;
 }
 
 @layer components {
