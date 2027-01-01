@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 1,
+  "title": "CampusWay RNSIT pedestrian graph verification report",
+  "generatedFrom": "survey-source/SOURCE_track_and_markers_original.gpx + survey-source/SOURCE_markers_original.gpx",
+  "policy": {
+    "walkingEvidence": "user_confirmed_walking_track",
+    "statement": "Only the user-confirmed walking GPS track is used as evidence of walkable paths. An edge is classified verified_pedestrian_edge when at least one of its recorded traversals has timed samples, no sample gap above 12 s, no implausible walking speed above 2.2 m/s, no step above 30 m and HDOP <= 5 for every contributing sample. Edges produced only by flagged samples are kept as surveyed_unverified_segment and are never routing-eligible.",
+    "thresholds": {
+      "simplifyToleranceMeters": 3,
+      "snapToleranceMeters": 7,
+      "maxSampleGapSeconds": 12,
+      "maxWalkingSpeedMps": 2.2,
+      "maxAcceptableHdop": 5,
+      "maxStepMeters": 30,
+      "accessOnPathMeters": 8,
+      "accessProvisionalMeters": 20,
+      "stationaryRadiusMeters": 3,
+      "stationaryMinSeconds": 30,
+      "stationaryMinSamples": 4,
+      "junctionReviewSpreadMeters": 3.5
+    },
+    "accessPolicy": "A surveyed destination marker within 8 m of the verified network is attached as a surveyed_access_point (routing eligible). Markers 8-20 m away are provisional and never routing-eligible. Markers beyond 20 m or without coordinates are reported as disconnected. No coordinates or entrances are invented."
+  },
+  "stats": {
+    "gpsPoints": 716,
+    "gpsSegments": 715,
+    "flaggedGpsSegments": 17,
+    "stationaryStops": 20,
+    "simplifiedTraceVertices": 90,
+    "graphNodes": 90,
+    "graphEdges": 98,
+    "verifiedEdges": 95,
+    "unverifiedEdges": 3,
+    "verifiedNetworkLengthMeters": 1925.2,
+    "junctions": 15,
+    "suspiciousIntersections": 2,
+    "endpoints": 2,
+    "verifiedComponents": 1,
+    "isolatedVerifiedNodes": 2,
+    "destinationsAudited": 41,
+    "destinationsWithCoordinates": 34,
+    "destinationsConnected": 16,
+    "destinationsRequiringVerification": 13,
+    "destinationsDisconnected": 5,
+    "destinationsWithoutCoordinates": 7
+  },
+  "gpsGaps": [
+    {
+      "fromSample": "gps_0001",
+      "toSample": "gps_0002",
+      "distanceMeters": 12.9,
+      "dtSeconds": 6,
+      "speedMps": 2.15,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0002",
+      "toSample": "gps_0003",
+      "distanceMeters": 1.93,
+      "dtSeconds": 5,
+      "speedMps": 0.39,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0290",
+      "toSample": "gps_0291",
+      "distanceMeters": 1.33,
+      "dtSeconds": 10,
+      "speedMps": 0.13,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0291",
+      "toSample": "gps_0292",
+      "distanceMeters": 1.48,
+      "dtSeconds": 7,
+      "speedMps": 0.21,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0292",
+      "toSample": "gps_0293",
+      "distanceMeters": 1.37,
+      "dtSeconds": 6,
+      "speedMps": 0.23,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0293",
+      "toSample": "gps_0294",
+      "distanceMeters": 0.57,
+      "dtSeconds": 7,
+      "speedMps": 0.08,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0294",
+      "toSample": "gps_0295",
+      "distanceMeters": 0.64,
+      "dtSeconds": 7,
+      "speedMps": 0.09,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0295",
+      "toSample": "gps_0296",
+      "distanceMeters": 0.52,
+      "dtSeconds": 7,
+      "speedMps": 0.07,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0296",
+      "toSample": "gps_0297",
+      "distanceMeters": 0.18,
+      "dtSeconds": 7,
+      "speedMps": 0.03,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0297",
+      "toSample": "gps_0298",
+      "distanceMeters": 0.24,
+      "dtSeconds": 8,
+      "speedMps": 0.03,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0298",
+      "toSample": "gps_0299",
+      "distanceMeters": 0.75,
+      "dtSeconds": 5,
+      "speedMps": 0.15,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0299",
+      "toSample": "gps_0300",
+      "distanceMeters": 1.52,
+      "dtSeconds": 7,
+      "speedMps": 0.22,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0300",
+      "toSample": "gps_0301",
+      "distanceMeters": 0.32,
+      "dtSeconds": 6,
+      "speedMps": 0.05,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0301",
+      "toSample": "gps_0302",
+      "distanceMeters": 0.3,
+      "dtSeconds": 5,
+      "speedMps": 0.06,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0302",
+      "toSample": "gps_0303",
+      "distanceMeters": 2.81,
+      "dtSeconds": 6,
+      "speedMps": 0.47,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0303",
+      "toSample": "gps_0304",
+      "distanceMeters": 1.67,
+      "dtSeconds": 6,
+      "speedMps": 0.28,
+      "issues": [
+        "poor_hdop"
+      ]
+    },
+    {
+      "fromSample": "gps_0715",
+      "toSample": "gps_0716",
+      "distanceMeters": 25.75,
+      "dtSeconds": null,
+      "speedMps": null,
+      "issues": [
+        "untimed_sample",
+        "poor_hdop"
+      ]
+    }
+  ],
+  "stationaryStops": [
+    {
+      "fromSample": 37,
+      "toSample": 46,
+      "sampleCount": 10,
+      "durationSeconds": 48,
+      "latitude": 12.9015699,
+      "longitude": 77.5190513
+    },
+    {
+      "fromSample": 84,
+      "toSample": 90,
+      "sampleCount": 7,
+      "durationSeconds": 33,
+      "latitude": 12.9003836,
+      "longitude": 77.5186745
+    },
+    {
+      "fromSample": 93,
+      "toSample": 99,
+      "sampleCount": 7,
+      "durationSeconds": 31,
+      "latitude": 12.9003014,
+      "longitude": 77.5186256
+    },
+    {
+      "fromSample": 107,
+      "toSample": 114,
+      "sampleCount": 8,
+      "durationSeconds": 38,
+      "latitude": 12.9000417,
+      "longitude": 77.5185713
+    },
+    {
+      "fromSample": 149,
+      "toSample": 155,
+      "sampleCount": 7,
+      "durationSeconds": 30,
+      "latitude": 12.9000141,
+      "longitude": 77.517379
+    },
+    {
+      "fromSample": 157,
+      "toSample": 171,
+      "sampleCount": 15,
+      "durationSeconds": 75,
+      "latitude": 12.8999962,
+      "longitude": 77.5172538
+    },
+    {
+      "fromSample": 195,
+      "toSample": 203,
+      "sampleCount": 9,
+      "durationSeconds": 42,
+      "latitude": 12.9005797,
+      "longitude": 77.5174666
+    },
+    {
+      "fromSample": 230,
+      "toSample": 242,
+      "sampleCount": 13,
+      "durationSeconds": 63,
+      "latitude": 12.9007574,
+      "longitude": 77.5180885
+    },
+    {
+      "fromSample": 287,
+      "toSample": 292,
+      "sampleCount": 6,
+      "durationSeconds": 34,
+      "latitude": 12.9010353,
+      "longitude": 77.5175632
+    },
+    {
+      "fromSample": 293,
+      "toSample": 305,
+      "sampleCount": 13,
+      "durationSeconds": 76,
+      "latitude": 12.9010443,
+      "longitude": 77.5175326
+    },
+    {
+      "fromSample": 312,
+      "toSample": 318,
+      "sampleCount": 7,
+      "durationSeconds": 32,
+      "latitude": 12.9012469,
+      "longitude": 77.5176613
+    },
+    {
+      "fromSample": 418,
+      "toSample": 428,
+      "sampleCount": 11,
+      "durationSeconds": 53,
+      "latitude": 12.9019945,
+      "longitude": 77.5172803
+    },
+    {
+      "fromSample": 443,
+      "toSample": 449,
+      "sampleCount": 7,
+      "durationSeconds": 33,
+      "latitude": 12.9018542,
+      "longitude": 77.5178842
+    },
+    {
+      "fromSample": 452,
+      "toSample": 461,
+      "sampleCount": 10,
+      "durationSeconds": 48,
+      "latitude": 12.9019783,
+      "longitude": 77.5178989
+    },
+    {
+      "fromSample": 521,
+      "toSample": 536,
+      "sampleCount": 16,
+      "durationSeconds": 79,
+      "latitude": 12.902271,
+      "longitude": 77.5186613
+    },
+    {
+      "fromSample": 593,
+      "toSample": 615,
+      "sampleCount": 23,
+      "durationSeconds": 114,
+      "latitude": 12.9024359,
+      "longitude": 77.5175404
+    },
+    {
+      "fromSample": 616,
+      "toSample": 627,
+      "sampleCount": 12,
+      "durationSeconds": 59,
+      "latitude": 12.9024229,
+      "longitude": 77.517565
+    },
+    {
+      "fromSample": 645,
+      "toSample": 653,
+      "sampleCount": 9,
+      "durationSeconds": 43,
+      "latitude": 12.9023471,
+      "longitude": 77.5181298
+    },
+    {
+      "fromSample": 679,
+      "toSample": 699,
+      "sampleCount": 21,
+      "durationSeconds": 106,
+      "latitude": 12.902434,
+      "longitude": 77.5191292
+    },
+    {
+      "fromSample": 702,
+      "toSample": 715,
+      "sampleCount": 14,
+      "durationSeconds": 70,
+      "latitude": 12.9025364,
+      "longitude": 77.5191444
+    }
+  ],
+  "unverifiedSegments": [
+    {
+      "edgeId": "edge_0001",
+      "from": "node_0001",
+      "to": "node_0002",
+      "distanceMeters": 12.9,
+      "reasons": [
+        "poor_hdop"
+      ],
+      "traversals": [
+        {
+          "fromSample": 1,
+          "toSample": 2,
+          "status": "surveyed_unverified_segment",
+          "issues": [
+            "poor_hdop"
+          ]
+        }
+      ]
+    },
+    {
+      "edgeId": "edge_0002",
+      "from": "node_0002",
+      "to": "node_0003",
+      "distanceMeters": 11.2,
+      "reasons": [
+        "poor_hdop"
+      ],
+      "traversals": [
+        {
+          "fromSample": 2,
+          "toSample": 5,
+          "status": "surveyed_unverified_segment",
+          "issues": [
+            "poor_hdop"
+          ]
+        }
+      ]
+    },
+    {
+      "edgeId": "edge_0098",
+      "from": "node_0081",
+      "to": "node_0082",
+      "distanceMeters": 27.5,
+      "reasons": [
+        "untimed_sample",
+        "poor_hdop"
+      ],
+      "traversals": [
+        {
+          "fromSample": 705,
+          "toSample": 716,
+          "status": "surveyed_unverified_segment",
+          "issues": [
+            "untimed_sample",
+            "poor_hdop"
+          ]
+        }
+      ]
+    }
+  ],
+  "suspiciousIntersections": [
+    {
+      "nodeId": "node_0001",
+      "latitude": 12.9023886,
+      "longitude": 77.5191475,
+      "visitSpreadMeters": 5,
+      "memberSamples": [
+        1,
+        686
+      ],
+      "note": "Junction formed by welding separate passes; visits are spread beyond the tight cluster threshold. Review on site whether the paths truly meet here."
+    },
+    {
+      "nodeId": "node_0031",
+      "latitude": 12.9010419,
+      "longitude": 77.5175825,
+      "visitSpreadMeters": 5.9,
+      "memberSamples": [
+        286,
+        306,
+        390
+      ],
+      "note": "Junction formed by welding separate passes; visits are spread beyond the tight cluster threshold. Review on site whether the paths truly meet here."
+    }
+  ],
+  "verifiedComponents": [
+    {
+      "nodeCount": 88,
+      "edgeCount": 95,
+      "nodeIds": [
+        "node_0001",
+        "node_0081",
+        "node_0080",
+        "node_0079",
+        "node_0078",
+        "node_0077",
+        "node_0076",
+        "node_0075",
+        "node_0074",
+        "node_0084",
+        "node_0073",
+        "node_0087",
+        "node_0072",
+        "node_0071",
+        "node_0070",
+        "node_0069",
+        "node_0068",
+        "node_0067",
+        "node_0066",
+        "node_0065",
+        "node_0064",
+        "node_0063",
+        "node_0062",
+        "node_0061",
+        "node_0060",
+        "node_0059",
+        "node_0058",
+        "node_0057",
+        "node_0056",
+        "node_0055",
+        "node_0054",
+        "node_0053",
+        "node_0052",
+        "node_0051",
+        "node_0050",
+        "node_0049",
+        "node_0048",
+        "node_0047",
+        "node_0040",
+        "node_0088",
+        "node_0039",
+        "node_0038",
+        "node_0037",
+        "node_0036",
+        "node_0035",
+        "node_0034",
+        "node_0033",
+        "node_0031",
+        "node_0046",
+        "node_0045",
+        "node_0086",
+        "node_0044",
+        "node_0043",
+        "node_0032",
+        "node_0030",
+        "node_0029",
+        "node_0090",
+        "node_0028",
+        "node_0027",
+        "node_0026",
+        "node_0025",
+        "node_0024",
+        "node_0023",
+        "node_0022",
+        "node_0021",
+        "node_0020",
+        "node_0019",
+        "node_0018",
+        "node_0017",
+        "node_0016",
+        "node_0015",
+        "node_0014",
+        "node_0013",
+        "node_0012",
+        "node_0011",
+        "node_0083",
+        "node_0010",
+        "node_0009",
+        "node_0085",
+        "node_0008",
+        "node_0007",
+        "node_0089",
+        "node_0006",
+        "node_0005",
+        "node_0004",
+        "node_0003",
+        "node_0042",
+        "node_0041"
+      ]
+    }
+  ],
+  "disconnectedComponents": [
+    {
+      "nodeCount": 1,
+      "edgeCount": 0,
+      "nodeIds": [
+        "node_0002"
+      ],
+      "isIsolatedNode": true
+    },
+    {
+      "nodeCount": 1,
+      "edgeCount": 0,
+      "nodeIds": [
+        "node_0082"
+      ],
+      "isIsolatedNode": true
+    }
+  ],
+  "missingConnections": [
+    {
+      "locationId": "main-gate",
+      "locationName": "Main Gate",
+      "markerCoordinate": [
+        12.9027561,
+        77.5192077
+      ],
+      "status": "unverified_access_point",
+      "nearestVerifiedGraphDistanceMeters": 25.1,
+      "nearestUnverifiedSegmentDistanceMeters": 0.1,
+      "note": "Marker touches a surveyed segment that failed verification (GPS gap or poor HDOP), and is more than 20 m from the verified network. Manual verification required."
+    },
+    {
+      "locationId": "cprd",
+      "locationName": "CPRD",
+      "markerCoordinate": [
+        12.9026135,
+        77.5190927
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 9,
+      "nearestUnverifiedSegmentDistanceMeters": 7.1,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "civil-aiml-block",
+      "locationName": "Civil & AIML Block",
+      "markerCoordinate": [
+        12.9017105,
+        77.5175863
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 18.6,
+      "nearestUnverifiedSegmentDistanceMeters": 179.2,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "canteen",
+      "locationName": "Canteen",
+      "markerCoordinate": [
+        12.9006608,
+        77.5179429
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 10.4,
+      "nearestUnverifiedSegmentDistanceMeters": 218.6,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "centre-of-excellence",
+      "locationName": "Centre of Excellence",
+      "markerCoordinate": [
+        12.9003054,
+        77.5176001
+      ],
+      "status": "unverified_access_point",
+      "nearestVerifiedGraphDistanceMeters": 26.2,
+      "nearestUnverifiedSegmentDistanceMeters": 272.6,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "boys-hostel",
+      "locationName": "Boys Hostel",
+      "markerCoordinate": [
+        12.9019092,
+        77.5172001
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 10.2,
+      "nearestUnverifiedSegmentDistanceMeters": 214.3,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "student-activity-centre",
+      "locationName": "Student Activity Centre",
+      "markerCoordinate": [
+        12.9025698,
+        77.5192577
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 12.8,
+      "nearestUnverifiedSegmentDistanceMeters": 11.4,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "mini-auditorium",
+      "locationName": "Mini Auditorium",
+      "markerCoordinate": [
+        12.9005217,
+        77.518166
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 13.2,
+      "nearestUnverifiedSegmentDistanceMeters": 218.4,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "cyber-security-architecture-block",
+      "locationName": "Cyber Security & Architecture Block",
+      "markerCoordinate": [
+        12.9014263,
+        77.5175799
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 9.2,
+      "nearestUnverifiedSegmentDistanceMeters": 192.5,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "department-of-bca",
+      "locationName": "Department of BCA",
+      "markerCoordinate": [
+        12.901084,
+        77.5174559
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 12.3,
+      "nearestUnverifiedSegmentDistanceMeters": 223.8,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "c-ground",
+      "locationName": "C Ground",
+      "markerCoordinate": [
+        12.8996246,
+        77.5169605
+      ],
+      "status": "unverified_access_point",
+      "nearestVerifiedGraphDistanceMeters": 43.7,
+      "nearestUnverifiedSegmentDistanceMeters": 375,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "shiva-temple",
+      "locationName": "Shiva Temple",
+      "markerCoordinate": [
+        12.9000231,
+        77.5183735
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 19.5,
+      "nearestUnverifiedSegmentDistanceMeters": 260.1,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "gallery-area",
+      "locationName": "Gallery Area",
+      "markerCoordinate": [
+        12.9020518,
+        77.5185393
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 8.4,
+      "nearestUnverifiedSegmentDistanceMeters": 69.1,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "canara-bank",
+      "locationName": "Canara Bank",
+      "markerCoordinate": [
+        12.9022613,
+        77.5185006
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 12.4,
+      "nearestUnverifiedSegmentDistanceMeters": 70.1,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "rn-shetty-statue",
+      "locationName": "RN Shetty Statue",
+      "markerCoordinate": [
+        12.9009544,
+        77.5182597
+      ],
+      "status": "unverified_access_point",
+      "nearestVerifiedGraphDistanceMeters": 26.8,
+      "nearestUnverifiedSegmentDistanceMeters": 172.1,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "basketball-court",
+      "locationName": "Basketball Court",
+      "markerCoordinate": [
+        12.9020518,
+        77.5193468
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 10.3,
+      "nearestUnverifiedSegmentDistanceMeters": 29.9,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "washroom",
+      "locationName": "Washroom",
+      "markerCoordinate": [
+        12.9025378,
+        77.5183952
+      ],
+      "status": "provisional_access_point",
+      "nearestVerifiedGraphDistanceMeters": 8.8,
+      "nearestUnverifiedSegmentDistanceMeters": 79.9,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "rns-international-school",
+      "locationName": "RNS International School",
+      "markerCoordinate": [
+        12.9002601,
+        77.5171079
+      ],
+      "status": "unverified_access_point",
+      "nearestVerifiedGraphDistanceMeters": 22.2,
+      "nearestUnverifiedSegmentDistanceMeters": 311.9,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "academic-block-1",
+      "locationName": "Academic Block 1",
+      "markerCoordinate": null,
+      "status": "no_surveyed_coordinate",
+      "nearestVerifiedGraphDistanceMeters": null,
+      "nearestUnverifiedSegmentDistanceMeters": null,
+      "note": "Named on the campus plan only; no surveyed coordinate was supplied, so no access point exists."
+    },
+    {
+      "locationId": "academic-block-2",
+      "locationName": "Academic Block 2",
+      "markerCoordinate": null,
+      "status": "no_surveyed_coordinate",
+      "nearestVerifiedGraphDistanceMeters": null,
+      "nearestUnverifiedSegmentDistanceMeters": null,
+      "note": "Named on the campus plan only; no surveyed coordinate was supplied, so no access point exists."
+    },
+    {
+      "locationId": "academic-block-3",
+      "locationName": "Academic Block 3",
+      "markerCoordinate": null,
+      "status": "no_surveyed_coordinate",
+      "nearestVerifiedGraphDistanceMeters": null,
+      "nearestUnverifiedSegmentDistanceMeters": null,
+      "note": "Named on the campus plan only; no surveyed coordinate was supplied, so no access point exists."
+    },
+    {
+      "locationId": "academic-block-4",
+      "locationName": "Academic Block 4",
+      "markerCoordinate": null,
+      "status": "no_surveyed_coordinate",
+      "nearestVerifiedGraphDistanceMeters": null,
+      "nearestUnverifiedSegmentDistanceMeters": null,
+      "note": "Named on the campus plan only; no surveyed coordinate was supplied, so no access point exists."
+    },
+    {
+      "locationId": "academic-block-5",
+      "locationName": "Academic Block 5",
+      "markerCoordinate": null,
+      "status": "no_surveyed_coordinate",
+      "nearestVerifiedGraphDistanceMeters": null,
+      "nearestUnverifiedSegmentDistanceMeters": null,
+      "note": "Named on the campus plan only; no surveyed coordinate was supplied, so no access point exists."
+    },
+    {
+      "locationId": "seminar-hall",
+      "locationName": "Seminar Hall",
+      "markerCoordinate": null,
+      "status": "no_surveyed_coordinate",
+      "nearestVerifiedGraphDistanceMeters": null,
+      "nearestUnverifiedSegmentDistanceMeters": null,
+      "note": "Named on the campus plan only; no surveyed coordinate was supplied, so no access point exists."
+    },
+    {
+      "locationId": "play-ground",
+      "locationName": "Play Ground",
+      "markerCoordinate": null,
+      "status": "no_surveyed_coordinate",
+      "nearestVerifiedGraphDistanceMeters": null,
+      "nearestUnverifiedSegmentDistanceMeters": null,
+      "note": "Named on the campus plan only; no surveyed coordinate was supplied, so no access point exists."
+    }
+  ],
+  "destinationAudit": [
+    {
+      "locationId": "main-gate",
+      "locationName": "Main Gate",
+      "markerCoordinate": [
+        12.9027561,
+        77.5192077
+      ],
+      "status": "unverified_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 25.1,
+      "nearestUnverifiedSegmentDistanceMeters": 0.1,
+      "note": "Marker touches a surveyed segment that failed verification (GPS gap or poor HDOP), and is more than 20 m from the verified network. Manual verification required."
+    },
+    {
+      "locationId": "cprd",
+      "locationName": "CPRD",
+      "markerCoordinate": [
+        12.9026135,
+        77.5190927
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 9,
+      "nearestUnverifiedSegmentDistanceMeters": 7.1,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "civil-aiml-block",
+      "locationName": "Civil & AIML Block",
+      "markerCoordinate": [
+        12.9017105,
+        77.5175863
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 18.6,
+      "nearestUnverifiedSegmentDistanceMeters": 179.2,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "mechanical-block",
+      "locationName": "Mechanical Block",
+      "markerCoordinate": [
+        12.9016531,
+        77.5190929
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0089",
+      "nearestVerifiedGraphDistanceMeters": 5.7,
+      "nearestUnverifiedSegmentDistanceMeters": 65.3,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "administrative-block",
+      "locationName": "Administrative Block",
+      "markerCoordinate": [
+        12.9022563,
+        77.5186278
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0065",
+      "nearestVerifiedGraphDistanceMeters": 1.9,
+      "nearestUnverifiedSegmentDistanceMeters": 56.3,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "canteen",
+      "locationName": "Canteen",
+      "markerCoordinate": [
+        12.9006608,
+        77.5179429
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 10.4,
+      "nearestUnverifiedSegmentDistanceMeters": 218.6,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "it-block-mca",
+      "locationName": "IT Block & MCA",
+      "markerCoordinate": [
+        12.902035,
+        77.517883
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0056",
+      "nearestVerifiedGraphDistanceMeters": 6.2,
+      "nearestUnverifiedSegmentDistanceMeters": 139,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "new-cse-block",
+      "locationName": "New CSE Block",
+      "markerCoordinate": [
+        12.9018357,
+        77.5179202
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0055",
+      "nearestVerifiedGraphDistanceMeters": 2.4,
+      "nearestUnverifiedSegmentDistanceMeters": 140.4,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "ece-vlsi-block",
+      "locationName": "ECE & VLSI Block",
+      "markerCoordinate": [
+        12.9024563,
+        77.5177216
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0084",
+      "nearestVerifiedGraphDistanceMeters": 0.8,
+      "nearestUnverifiedSegmentDistanceMeters": 153.2,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "department-of-physical-education-sports",
+      "locationName": "Department of Physical Education & Sports",
+      "markerCoordinate": [
+        12.9023175,
+        77.5181565
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0076",
+      "nearestVerifiedGraphDistanceMeters": 3.1,
+      "nearestUnverifiedSegmentDistanceMeters": 107.8,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "centre-of-excellence",
+      "locationName": "Centre of Excellence",
+      "markerCoordinate": [
+        12.9003054,
+        77.5176001
+      ],
+      "status": "unverified_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 26.2,
+      "nearestUnverifiedSegmentDistanceMeters": 272.6,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "boys-hostel",
+      "locationName": "Boys Hostel",
+      "markerCoordinate": [
+        12.9019092,
+        77.5172001
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 10.2,
+      "nearestUnverifiedSegmentDistanceMeters": 214.3,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "girls-hostel",
+      "locationName": "Girls Hostel",
+      "markerCoordinate": [
+        12.9024439,
+        77.5174728
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0087",
+      "nearestVerifiedGraphDistanceMeters": 3.5,
+      "nearestUnverifiedSegmentDistanceMeters": 180.3,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "student-activity-centre",
+      "locationName": "Student Activity Centre",
+      "markerCoordinate": [
+        12.9025698,
+        77.5192577
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 12.8,
+      "nearestUnverifiedSegmentDistanceMeters": 11.4,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "mini-auditorium",
+      "locationName": "Mini Auditorium",
+      "markerCoordinate": [
+        12.9005217,
+        77.518166
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 13.2,
+      "nearestUnverifiedSegmentDistanceMeters": 218.4,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "library",
+      "locationName": "Library",
+      "markerCoordinate": [
+        12.9007635,
+        77.517684
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0090",
+      "nearestVerifiedGraphDistanceMeters": 6.9,
+      "nearestUnverifiedSegmentDistanceMeters": 228.1,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "mba-block",
+      "locationName": "MBA Block",
+      "markerCoordinate": [
+        12.9011141,
+        77.5189075
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0085",
+      "nearestVerifiedGraphDistanceMeters": 0.9,
+      "nearestUnverifiedSegmentDistanceMeters": 127.6,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "pu-college",
+      "locationName": "PU College",
+      "markerCoordinate": [
+        12.9003738,
+        77.5186741
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0083",
+      "nearestVerifiedGraphDistanceMeters": 0.1,
+      "nearestUnverifiedSegmentDistanceMeters": 213.5,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "first-grade-college",
+      "locationName": "First Grade College",
+      "markerCoordinate": [
+        12.9010315,
+        77.5171107
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0086",
+      "nearestVerifiedGraphDistanceMeters": 2.1,
+      "nearestUnverifiedSegmentDistanceMeters": 258.4,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "cyber-security-architecture-block",
+      "locationName": "Cyber Security & Architecture Block",
+      "markerCoordinate": [
+        12.9014263,
+        77.5175799
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 9.2,
+      "nearestUnverifiedSegmentDistanceMeters": 192.5,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "department-of-bca",
+      "locationName": "Department of BCA",
+      "markerCoordinate": [
+        12.901084,
+        77.5174559
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 12.3,
+      "nearestUnverifiedSegmentDistanceMeters": 223.8,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "controller-of-examination",
+      "locationName": "Controller of Examination",
+      "markerCoordinate": [
+        12.9023829,
+        77.5180336
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0076",
+      "nearestVerifiedGraphDistanceMeters": 6.6,
+      "nearestUnverifiedSegmentDistanceMeters": 120.4,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "gymnasium",
+      "locationName": "Gymnasium",
+      "markerCoordinate": [
+        12.9022788,
+        77.5181511
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0058",
+      "nearestVerifiedGraphDistanceMeters": 7.1,
+      "nearestUnverifiedSegmentDistanceMeters": 108.1,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "c-ground",
+      "locationName": "C Ground",
+      "markerCoordinate": [
+        12.8996246,
+        77.5169605
+      ],
+      "status": "unverified_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 43.7,
+      "nearestUnverifiedSegmentDistanceMeters": 375,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "shiva-temple",
+      "locationName": "Shiva Temple",
+      "markerCoordinate": [
+        12.9000231,
+        77.5183735
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 19.5,
+      "nearestUnverifiedSegmentDistanceMeters": 260.1,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "gallery-area",
+      "locationName": "Gallery Area",
+      "markerCoordinate": [
+        12.9020518,
+        77.5185393
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 8.4,
+      "nearestUnverifiedSegmentDistanceMeters": 69.1,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "canara-bank",
+      "locationName": "Canara Bank",
+      "markerCoordinate": [
+        12.9022613,
+        77.5185006
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 12.4,
+      "nearestUnverifiedSegmentDistanceMeters": 70.1,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "rn-shetty-statue",
+      "locationName": "RN Shetty Statue",
+      "markerCoordinate": [
+        12.9009544,
+        77.5182597
+      ],
+      "status": "unverified_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 26.8,
+      "nearestUnverifiedSegmentDistanceMeters": 172.1,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "dr-r-n-shetty-auditorium",
+      "locationName": "Dr. R.N. Shetty Auditorium",
+      "markerCoordinate": [
+        12.9005599,
+        77.5182455
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0026",
+      "nearestVerifiedGraphDistanceMeters": 3.7,
+      "nearestUnverifiedSegmentDistanceMeters": 210.6,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "basketball-court",
+      "locationName": "Basketball Court",
+      "markerCoordinate": [
+        12.9020518,
+        77.5193468
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 10.3,
+      "nearestUnverifiedSegmentDistanceMeters": 29.9,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "washroom",
+      "locationName": "Washroom",
+      "markerCoordinate": [
+        12.9025378,
+        77.5183952
+      ],
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 8.8,
+      "nearestUnverifiedSegmentDistanceMeters": 79.9,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "parking-area",
+      "locationName": "Parking Area",
+      "markerCoordinate": [
+        12.8999364,
+        77.5185896
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0013",
+      "nearestVerifiedGraphDistanceMeters": 4.2,
+      "nearestUnverifiedSegmentDistanceMeters": 262.9,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "rns-international-school",
+      "locationName": "RNS International School",
+      "markerCoordinate": [
+        12.9002601,
+        77.5171079
+      ],
+      "status": "unverified_access_point",
+      "routingEligible": false,
+      "graphNodeId": null,
+      "nearestVerifiedGraphDistanceMeters": 22.2,
+      "nearestUnverifiedSegmentDistanceMeters": 311.9,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "department-of-bba",
+      "locationName": "Department of BBA",
+      "markerCoordinate": [
+        12.9014126,
+        77.5172735
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "graphNodeId": "node_0088",
+      "nearestVerifiedGraphDistanceMeters": 5.1,
+      "nearestUnverifiedSegmentDistanceMeters": 223,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    }
+  ],
+  "surveyLimitations": [
+    "The survey consists of one continuous walking track. Walkways that were not walked are absent from the graph and must not be inferred.",
+    "GPS accuracy limits junction confidence: junctions formed by welding visits within 7 m are flagged as suspicious when visits are spread beyond 3.5 m.",
+    "Survey waypoints are on-site markers, not confirmed building entrances. Access links within 8 m of the walked network are routing eligible; 8-20 m links require manual verification in the field.",
+    "No georeferenced building footprints are available, so the graph cannot check whether a segment runs through a building.",
+    "The final track sample has no timestamp (GPS gap) and is kept as an unverified segment rather than a verified edge."
+  ]
+}

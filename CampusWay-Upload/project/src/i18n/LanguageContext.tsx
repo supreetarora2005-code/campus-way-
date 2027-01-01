@@ -1,10 +1,12 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
-import { translate, type Language } from './translations';
+import { formatMessage, type Language } from './translations';
+
+type TranslationParams = Record<string, string | number>;
 
 interface LanguageContextValue {
   lang: Language;
   setLang: (lang: Language) => void;
-  t: (key: string) => string;
+  t: (key: string, params?: TranslationParams) => string;
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
@@ -17,7 +19,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>('en');
 
   const setLang = useCallback((next: Language) => setLangState(next), []);
-  const t = useCallback((key: string) => translate(key, lang), [lang]);
+  const t = useCallback(
+    (key: string, params?: TranslationParams) =>
+      formatMessage({ key, params }, lang),
+    [lang]
+  );
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>

@@ -1,5 +1,6 @@
 import locationsJson from './campusway_locations.json';
-import { surveyTrace as graphSurveyTrace, verifiedPedestrianEdges as verifiedEdgesJson } from './campusway_graph.json';
+import { surveyTrace as graphSurveyTrace } from './campusway_graph.json';
+import { VERIFIED_PEDESTRIAN_EDGES } from './pedestrian-graph';
 import { translate, type Language } from '@/i18n/translations';
 
 export interface CampuswayLocation {
@@ -29,7 +30,7 @@ const locationsData = locationsJson as { locations: CampuswayLocation[] };
 
 export const CAMPUSWAY_LOCATIONS = locationsData.locations;
 export const CAMPUSWAY_GRAPH = {
-  verifiedPedestrianEdges: verifiedEdgesJson as unknown as VerifiedPedestrianEdge[],
+  verifiedPedestrianEdges: VERIFIED_PEDESTRIAN_EDGES as unknown as VerifiedPedestrianEdge[],
 };
 export const CAMPUSWAY_SURVEY_TRACE = graphSurveyTrace.coordinatesLatLon as [number, number][];
 export const CAMPUSWAY_CATEGORIES = [...new Set(CAMPUSWAY_LOCATIONS.map((location) => location.category))];

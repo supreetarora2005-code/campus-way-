@@ -1,0 +1,7695 @@
+{
+  "schemaVersion": 2,
+  "coordinateReferenceSystem": "WGS84 / EPSG:4326",
+  "generatedFrom": "survey-source/SOURCE_track_and_markers_original.gpx + survey-source/SOURCE_markers_original.gpx",
+  "verificationPolicy": {
+    "walkingEvidence": "user_confirmed_walking_track",
+    "statement": "Only the user-confirmed walking GPS track is used as evidence of walkable paths. An edge is classified verified_pedestrian_edge when at least one of its recorded traversals has timed samples, no sample gap above 12 s, no implausible walking speed above 2.2 m/s, no step above 30 m and HDOP <= 5 for every contributing sample. Edges produced only by flagged samples are kept as surveyed_unverified_segment and are never routing-eligible.",
+    "thresholds": {
+      "simplifyToleranceMeters": 3,
+      "snapToleranceMeters": 7,
+      "maxSampleGapSeconds": 12,
+      "maxWalkingSpeedMps": 2.2,
+      "maxAcceptableHdop": 5,
+      "maxStepMeters": 30,
+      "accessOnPathMeters": 8,
+      "accessProvisionalMeters": 20,
+      "stationaryRadiusMeters": 3,
+      "stationaryMinSeconds": 30,
+      "stationaryMinSamples": 4,
+      "junctionReviewSpreadMeters": 3.5
+    },
+    "accessPolicy": "A surveyed destination marker within 8 m of the verified network is attached as a surveyed_access_point (routing eligible). Markers 8-20 m away are provisional and never routing-eligible. Markers beyond 20 m or without coordinates are reported as disconnected. No coordinates or entrances are invented."
+  },
+  "nodes": [
+    {
+      "id": "node_0001",
+      "latitude": 12.9023886,
+      "longitude": 77.5191475,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        1,
+        686
+      ],
+      "visitSpreadMeters": 5,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0002",
+      "latitude": 12.9023006,
+      "longitude": 77.5192251,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 0,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        2
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "no_verified_edge_connection",
+      "componentIndex": 1
+    },
+    {
+      "id": "node_0003",
+      "latitude": 12.9022383,
+      "longitude": 77.5191465,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 1,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        5
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0004",
+      "latitude": 12.9021828,
+      "longitude": 77.5192298,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        10
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0005",
+      "latitude": 12.9019963,
+      "longitude": 77.5192506,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        21
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0006",
+      "latitude": 12.9018353,
+      "longitude": 77.5190476,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        28
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0007",
+      "latitude": 12.901569,
+      "longitude": 77.5190564,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        38
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0008",
+      "latitude": 12.9013163,
+      "longitude": 77.5189375,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        54
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0009",
+      "latitude": 12.9009126,
+      "longitude": 77.5188887,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        68
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0010",
+      "latitude": 12.9006001,
+      "longitude": 77.5187309,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        78
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0011",
+      "latitude": 12.9003636,
+      "longitude": 77.5186815,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        90
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0012",
+      "latitude": 12.9003055,
+      "longitude": 77.5186178,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        99
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0013",
+      "latitude": 12.8999575,
+      "longitude": 77.5185571,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        116
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0014",
+      "latitude": 12.8997857,
+      "longitude": 77.5184492,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        122
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0015",
+      "latitude": 12.899978,
+      "longitude": 77.5177358,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        141
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0016",
+      "latitude": 12.9000176,
+      "longitude": 77.5174174,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        148
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0017",
+      "latitude": 12.8999813,
+      "longitude": 77.517131,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        173,
+        177
+      ],
+      "visitSpreadMeters": 6.9,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0018",
+      "latitude": 12.9001023,
+      "longitude": 77.5173057,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        183
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0019",
+      "latitude": 12.9004657,
+      "longitude": 77.5173731,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        191
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0020",
+      "latitude": 12.9005788,
+      "longitude": 77.5174431,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        194,
+        202
+      ],
+      "visitSpreadMeters": 5.3,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0021",
+      "latitude": 12.9007615,
+      "longitude": 77.5175358,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        208
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0022",
+      "latitude": 12.9008678,
+      "longitude": 77.5176078,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        215
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0023",
+      "latitude": 12.9008586,
+      "longitude": 77.5178429,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        222
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0024",
+      "latitude": 12.900768,
+      "longitude": 77.5179808,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        227
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0025",
+      "latitude": 12.9006868,
+      "longitude": 77.5182634,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        249
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0026",
+      "latitude": 12.9006126,
+      "longitude": 77.5182895,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        251,
+        252
+      ],
+      "visitSpreadMeters": 4.4,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0027",
+      "latitude": 12.9006898,
+      "longitude": 77.5182375,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 3,
+      "origin": "trace_split",
+      "memberSamples": [
+        256
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0028",
+      "latitude": 12.9007359,
+      "longitude": 77.5180973,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 3,
+      "origin": "trace_split",
+      "memberSamples": [
+        261
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0029",
+      "latitude": 12.9008771,
+      "longitude": 77.5177034,
+      "kind": "junction",
+      "degree": 4,
+      "verifiedDegree": 4,
+      "origin": "trace_split",
+      "memberSamples": [
+        274
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0030",
+      "latitude": 12.9009486,
+      "longitude": 77.5175322,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        283
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0031",
+      "latitude": 12.9010419,
+      "longitude": 77.5175825,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 3,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        286,
+        306,
+        390
+      ],
+      "visitSpreadMeters": 5.9,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0032",
+      "latitude": 12.9010041,
+      "longitude": 77.5175599,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_split",
+      "memberSamples": [
+        303
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0033",
+      "latitude": 12.9012358,
+      "longitude": 77.5175859,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        309
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0034",
+      "latitude": 12.9012387,
+      "longitude": 77.5176842,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        318
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0035",
+      "latitude": 12.9012989,
+      "longitude": 77.5177323,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        323
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0036",
+      "latitude": 12.9015935,
+      "longitude": 77.5177207,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        332
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0037",
+      "latitude": 12.901525,
+      "longitude": 77.5177714,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        338
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0038",
+      "latitude": 12.9014213,
+      "longitude": 77.5176653,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        341
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0039",
+      "latitude": 12.9012217,
+      "longitude": 77.5175808,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 3,
+      "origin": "trace_split",
+      "memberSamples": [
+        346
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0040",
+      "latitude": 12.9011975,
+      "longitude": 77.517572,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 3,
+      "origin": "trace_split",
+      "memberSamples": [
+        348
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0041",
+      "latitude": 12.9013891,
+      "longitude": 77.5171744,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        360
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0042",
+      "latitude": 12.901265,
+      "longitude": 77.5170659,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        364
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0043",
+      "latitude": 12.9011131,
+      "longitude": 77.5170462,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        367
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0044",
+      "latitude": 12.9010919,
+      "longitude": 77.5171075,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        371
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0045",
+      "latitude": 12.9010049,
+      "longitude": 77.5171364,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        376
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0046",
+      "latitude": 12.9009161,
+      "longitude": 77.5174768,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        385
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0047",
+      "latitude": 12.9011826,
+      "longitude": 77.5175788,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 3,
+      "origin": "trace_split",
+      "memberSamples": [
+        392
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0048",
+      "latitude": 12.9012187,
+      "longitude": 77.5173544,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        397
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0049",
+      "latitude": 12.9013819,
+      "longitude": 77.5171587,
+      "kind": "junction",
+      "degree": 4,
+      "verifiedDegree": 4,
+      "origin": "trace_split",
+      "memberSamples": [
+        402
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0050",
+      "latitude": 12.9017712,
+      "longitude": 77.5172207,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        411
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0051",
+      "latitude": 12.9019507,
+      "longitude": 77.5173243,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        415
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0052",
+      "latitude": 12.9019996,
+      "longitude": 77.5172792,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        424
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0053",
+      "latitude": 12.9019709,
+      "longitude": 77.5177653,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        438
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0054",
+      "latitude": 12.9018975,
+      "longitude": 77.5178286,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        440,
+        442
+      ],
+      "visitSpreadMeters": 4.9,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0055",
+      "latitude": 12.9018426,
+      "longitude": 77.517899,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        447
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0056",
+      "latitude": 12.9019783,
+      "longitude": 77.5178989,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        452
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0057",
+      "latitude": 12.9020839,
+      "longitude": 77.5180414,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        464
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0058",
+      "latitude": 12.9022409,
+      "longitude": 77.5180984,
+      "kind": "endpoint",
+      "degree": 1,
+      "verifiedDegree": 1,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        469
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0059",
+      "latitude": 12.9022073,
+      "longitude": 77.5180948,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 3,
+      "origin": "trace_split",
+      "memberSamples": [
+        471
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0060",
+      "latitude": 12.9021429,
+      "longitude": 77.5184385,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        484
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0061",
+      "latitude": 12.902152,
+      "longitude": 77.5186578,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        495
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0062",
+      "latitude": 12.9020322,
+      "longitude": 77.5190193,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        503
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0063",
+      "latitude": 12.9020912,
+      "longitude": 77.5190796,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        505
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0064",
+      "latitude": 12.9021831,
+      "longitude": 77.5190742,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        510
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0065",
+      "latitude": 12.9022681,
+      "longitude": 77.5186399,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        522
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0066",
+      "latitude": 12.9023896,
+      "longitude": 77.5185509,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        539
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0067",
+      "latitude": 12.902482,
+      "longitude": 77.5183061,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        549
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0068",
+      "latitude": 12.9024665,
+      "longitude": 77.5178821,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        561
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0069",
+      "latitude": 12.9024232,
+      "longitude": 77.517765,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        569
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0070",
+      "latitude": 12.9024639,
+      "longitude": 77.5175328,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        577
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0071",
+      "latitude": 12.9023497,
+      "longitude": 77.5175193,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        584
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0072",
+      "latitude": 12.9023114,
+      "longitude": 77.5173999,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        587
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0073",
+      "latitude": 12.902448,
+      "longitude": 77.5175322,
+      "kind": "junction",
+      "degree": 4,
+      "verifiedDegree": 4,
+      "origin": "trace_split",
+      "memberSamples": [
+        592
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0074",
+      "latitude": 12.9024631,
+      "longitude": 77.5180027,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 3,
+      "origin": "trace_split",
+      "memberSamples": [
+        636
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0075",
+      "latitude": 12.9024706,
+      "longitude": 77.5181089,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 3,
+      "origin": "trace_split",
+      "memberSamples": [
+        638
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0076",
+      "latitude": 12.9023742,
+      "longitude": 77.5180934,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        642,
+        650
+      ],
+      "visitSpreadMeters": 6.8,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0077",
+      "latitude": 12.9024807,
+      "longitude": 77.5181569,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 3,
+      "origin": "trace_split",
+      "memberSamples": [
+        655
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0078",
+      "latitude": 12.902478,
+      "longitude": 77.5182254,
+      "kind": "junction",
+      "degree": 3,
+      "verifiedDegree": 3,
+      "origin": "trace_split",
+      "memberSamples": [
+        656
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0079",
+      "latitude": 12.9023432,
+      "longitude": 77.5188585,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        669
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0080",
+      "latitude": 12.9023505,
+      "longitude": 77.5190443,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        676
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0081",
+      "latitude": 12.9025416,
+      "longitude": 77.5191311,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 1,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        705
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0082",
+      "latitude": 12.902764,
+      "longitude": 77.5192114,
+      "kind": "endpoint",
+      "degree": 1,
+      "verifiedDegree": 0,
+      "origin": "trace_vertex",
+      "memberSamples": [
+        716
+      ],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "no_verified_edge_connection",
+      "componentIndex": 2
+    },
+    {
+      "id": "node_0083",
+      "latitude": 12.9003741,
+      "longitude": 77.5186749,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "access_split",
+      "memberSamples": [],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0084",
+      "latitude": 12.9024493,
+      "longitude": 77.5177206,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "access_split",
+      "memberSamples": [],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0085",
+      "latitude": 12.9011132,
+      "longitude": 77.5189162,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "access_split",
+      "memberSamples": [],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0086",
+      "latitude": 12.9010357,
+      "longitude": 77.5171296,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "access_split",
+      "memberSamples": [],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0087",
+      "latitude": 12.9024208,
+      "longitude": 77.5174946,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "access_split",
+      "memberSamples": [],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0088",
+      "latitude": 12.9013704,
+      "longitude": 77.5172554,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "access_split",
+      "memberSamples": [],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0089",
+      "latitude": 12.9016624,
+      "longitude": 77.5190415,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "access_split",
+      "memberSamples": [],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    },
+    {
+      "id": "node_0090",
+      "latitude": 12.9008235,
+      "longitude": 77.5177008,
+      "kind": "path_point",
+      "degree": 2,
+      "verifiedDegree": 2,
+      "origin": "access_split",
+      "memberSamples": [],
+      "visitSpreadMeters": 0,
+      "verificationStatus": "connected_to_verified_edges",
+      "componentIndex": 0
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_0001",
+      "from": "node_0001",
+      "to": "node_0002",
+      "distanceMeters": 12.9,
+      "status": "surveyed_unverified_segment",
+      "routingEligible": false,
+      "verification": {
+        "basis": "user_confirmed_walking_track_failed_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 1,
+            "toSample": 2,
+            "status": "surveyed_unverified_segment",
+            "issues": [
+              "poor_hdop"
+            ]
+          }
+        ],
+        "reasons": [
+          "poor_hdop"
+        ]
+      },
+      "geometry": [
+        [
+          12.9023886,
+          77.5191475
+        ],
+        [
+          12.9023006,
+          77.5192251
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": null
+    },
+    {
+      "id": "edge_0002",
+      "from": "node_0002",
+      "to": "node_0003",
+      "distanceMeters": 11.2,
+      "status": "surveyed_unverified_segment",
+      "routingEligible": false,
+      "verification": {
+        "basis": "user_confirmed_walking_track_failed_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 2,
+            "toSample": 5,
+            "status": "surveyed_unverified_segment",
+            "issues": [
+              "poor_hdop"
+            ]
+          }
+        ],
+        "reasons": [
+          "poor_hdop"
+        ]
+      },
+      "geometry": [
+        [
+          12.9023006,
+          77.5192251
+        ],
+        [
+          12.9022874,
+          77.5192136
+        ],
+        [
+          12.9022716,
+          77.5191763
+        ],
+        [
+          12.9022383,
+          77.5191465
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": null
+    },
+    {
+      "id": "edge_0003",
+      "from": "node_0003",
+      "to": "node_0004",
+      "distanceMeters": 11.4,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 5,
+            "toSample": 10,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9022383,
+          77.5191465
+        ],
+        [
+          12.9022161,
+          77.5191592
+        ],
+        [
+          12.9022017,
+          77.5191924
+        ],
+        [
+          12.902195,
+          77.5192059
+        ],
+        [
+          12.9021906,
+          77.5192182
+        ],
+        [
+          12.9021828,
+          77.5192298
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0004",
+      "from": "node_0004",
+      "to": "node_0005",
+      "distanceMeters": 23.3,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 10,
+            "toSample": 21,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9021828,
+          77.5192298
+        ],
+        [
+          12.9021632,
+          77.5192238
+        ],
+        [
+          12.9021297,
+          77.5192224
+        ],
+        [
+          12.9020976,
+          77.5192263
+        ],
+        [
+          12.9020623,
+          77.5192171
+        ],
+        [
+          12.9020488,
+          77.5192233
+        ],
+        [
+          12.9020431,
+          77.5192403
+        ],
+        [
+          12.9020304,
+          77.5192547
+        ],
+        [
+          12.9020065,
+          77.5192492
+        ],
+        [
+          12.9019993,
+          77.5192487
+        ],
+        [
+          12.9019981,
+          77.5192495
+        ],
+        [
+          12.9019963,
+          77.5192506
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0005",
+      "from": "node_0005",
+      "to": "node_0006",
+      "distanceMeters": 29.3,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 21,
+            "toSample": 28,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9019963,
+          77.5192506
+        ],
+        [
+          12.9019955,
+          77.5192502
+        ],
+        [
+          12.9019852,
+          77.5192424
+        ],
+        [
+          12.9019566,
+          77.519191
+        ],
+        [
+          12.9019274,
+          77.5191412
+        ],
+        [
+          12.9019056,
+          77.5190938
+        ],
+        [
+          12.9018707,
+          77.5190653
+        ],
+        [
+          12.9018353,
+          77.5190476
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0006",
+      "from": "node_0006",
+      "to": "node_0089",
+      "distanceMeters": 19.4,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 28,
+            "toSample": 38,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9018353,
+          77.5190476
+        ],
+        [
+          12.9018012,
+          77.5190389
+        ],
+        [
+          12.9017609,
+          77.5190414
+        ],
+        [
+          12.9017121,
+          77.5190408
+        ],
+        [
+          12.9016637,
+          77.5190417
+        ],
+        [
+          12.9016624,
+          77.5190415
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0007",
+      "from": "node_0089",
+      "to": "node_0007",
+      "distanceMeters": 11.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 28,
+            "toSample": 38,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9016624,
+          77.5190415
+        ],
+        [
+          12.9016299,
+          77.5190353
+        ],
+        [
+          12.9016131,
+          77.519035
+        ],
+        [
+          12.9016086,
+          77.5190291
+        ],
+        [
+          12.901592,
+          77.5190363
+        ],
+        [
+          12.9015699,
+          77.5190513
+        ],
+        [
+          12.901569,
+          77.5190564
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0008",
+      "from": "node_0007",
+      "to": "node_0008",
+      "distanceMeters": 35.1,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 38,
+            "toSample": 54,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.901569,
+          77.5190564
+        ],
+        [
+          12.9015724,
+          77.5190528
+        ],
+        [
+          12.9015735,
+          77.51905
+        ],
+        [
+          12.9015742,
+          77.5190486
+        ],
+        [
+          12.9015761,
+          77.5190538
+        ],
+        [
+          12.9015718,
+          77.5190527
+        ],
+        [
+          12.9015714,
+          77.5190527
+        ],
+        [
+          12.9015722,
+          77.5190534
+        ],
+        [
+          12.9015577,
+          77.5190505
+        ],
+        [
+          12.9015123,
+          77.5190305
+        ],
+        [
+          12.9014454,
+          77.5190155
+        ],
+        [
+          12.9014189,
+          77.5190086
+        ],
+        [
+          12.9014105,
+          77.5190106
+        ],
+        [
+          12.9014144,
+          77.5190101
+        ],
+        [
+          12.9014012,
+          77.5190046
+        ],
+        [
+          12.9013583,
+          77.5189624
+        ],
+        [
+          12.9013163,
+          77.5189375
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0009",
+      "from": "node_0008",
+      "to": "node_0085",
+      "distanceMeters": 22.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 54,
+            "toSample": 68,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9013163,
+          77.5189375
+        ],
+        [
+          12.9012763,
+          77.5189402
+        ],
+        [
+          12.9012388,
+          77.5189362
+        ],
+        [
+          12.9012104,
+          77.518937
+        ],
+        [
+          12.9011716,
+          77.5189235
+        ],
+        [
+          12.90113,
+          77.518918
+        ],
+        [
+          12.9011132,
+          77.5189162
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0010",
+      "from": "node_0085",
+      "to": "node_0009",
+      "distanceMeters": 23.4,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 54,
+            "toSample": 68,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9011132,
+          77.5189162
+        ],
+        [
+          12.9010886,
+          77.5189135
+        ],
+        [
+          12.9010534,
+          77.5189092
+        ],
+        [
+          12.9010211,
+          77.5189029
+        ],
+        [
+          12.9009924,
+          77.5189107
+        ],
+        [
+          12.9009907,
+          77.5189068
+        ],
+        [
+          12.9009923,
+          77.518905
+        ],
+        [
+          12.9009831,
+          77.5189033
+        ],
+        [
+          12.900955,
+          77.5188973
+        ],
+        [
+          12.9009126,
+          77.5188887
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0011",
+      "from": "node_0009",
+      "to": "node_0010",
+      "distanceMeters": 40.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 68,
+            "toSample": 78,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9009126,
+          77.5188887
+        ],
+        [
+          12.9008806,
+          77.5188659
+        ],
+        [
+          12.9008479,
+          77.5188435
+        ],
+        [
+          12.9008106,
+          77.5188279
+        ],
+        [
+          12.9007776,
+          77.5188082
+        ],
+        [
+          12.9007365,
+          77.5187919
+        ],
+        [
+          12.9007051,
+          77.51879
+        ],
+        [
+          12.9006798,
+          77.5187997
+        ],
+        [
+          12.900664,
+          77.5187752
+        ],
+        [
+          12.9006363,
+          77.5187557
+        ],
+        [
+          12.9006001,
+          77.5187309
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0012",
+      "from": "node_0010",
+      "to": "node_0083",
+      "distanceMeters": 27.4,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 78,
+            "toSample": 90,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9006001,
+          77.5187309
+        ],
+        [
+          12.9005632,
+          77.5187282
+        ],
+        [
+          12.9005331,
+          77.518722
+        ],
+        [
+          12.9004959,
+          77.5187101
+        ],
+        [
+          12.9004578,
+          77.5186987
+        ],
+        [
+          12.900419,
+          77.5186795
+        ],
+        [
+          12.9003836,
+          77.5186745
+        ],
+        [
+          12.9003869,
+          77.5186706
+        ],
+        [
+          12.9003882,
+          77.5186697
+        ],
+        [
+          12.9003876,
+          77.5186702
+        ],
+        [
+          12.9003741,
+          77.5186749
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0013",
+      "from": "node_0083",
+      "to": "node_0011",
+      "distanceMeters": 1.4,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 78,
+            "toSample": 90,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9003741,
+          77.5186749
+        ],
+        [
+          12.9003671,
+          77.5186773
+        ],
+        [
+          12.9003647,
+          77.5186808
+        ],
+        [
+          12.9003636,
+          77.5186815
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0014",
+      "from": "node_0011",
+      "to": "node_0012",
+      "distanceMeters": 10.3,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 90,
+            "toSample": 99,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9003636,
+          77.5186815
+        ],
+        [
+          12.9003534,
+          77.5186744
+        ],
+        [
+          12.9003191,
+          77.5186447
+        ],
+        [
+          12.9003014,
+          77.5186256
+        ],
+        [
+          12.9003053,
+          77.5186205
+        ],
+        [
+          12.9003059,
+          77.5186195
+        ],
+        [
+          12.9003062,
+          77.5186192
+        ],
+        [
+          12.9003061,
+          77.5186185
+        ],
+        [
+          12.9003059,
+          77.5186181
+        ],
+        [
+          12.9003055,
+          77.5186178
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0015",
+      "from": "node_0012",
+      "to": "node_0013",
+      "distanceMeters": 40.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 99,
+            "toSample": 116,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9003055,
+          77.5186178
+        ],
+        [
+          12.9002642,
+          77.5186161
+        ],
+        [
+          12.9002215,
+          77.5186138
+        ],
+        [
+          12.9001932,
+          77.518615
+        ],
+        [
+          12.9001604,
+          77.5186137
+        ],
+        [
+          12.9001295,
+          77.5186001
+        ],
+        [
+          12.9000957,
+          77.5185843
+        ],
+        [
+          12.9000631,
+          77.5185735
+        ],
+        [
+          12.9000417,
+          77.5185713
+        ],
+        [
+          12.900037,
+          77.5185738
+        ],
+        [
+          12.9000355,
+          77.518574
+        ],
+        [
+          12.9000335,
+          77.5185751
+        ],
+        [
+          12.9000361,
+          77.5185752
+        ],
+        [
+          12.9000335,
+          77.5185752
+        ],
+        [
+          12.9000324,
+          77.5185759
+        ],
+        [
+          12.9000235,
+          77.5185689
+        ],
+        [
+          12.8999857,
+          77.5185604
+        ],
+        [
+          12.8999575,
+          77.5185571
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0016",
+      "from": "node_0013",
+      "to": "node_0014",
+      "distanceMeters": 23.3,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 116,
+            "toSample": 122,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.8999575,
+          77.5185571
+        ],
+        [
+          12.8999177,
+          77.5185216
+        ],
+        [
+          12.8998913,
+          77.5184926
+        ],
+        [
+          12.8998548,
+          77.5184784
+        ],
+        [
+          12.8998245,
+          77.5184649
+        ],
+        [
+          12.899794,
+          77.5184445
+        ],
+        [
+          12.8997857,
+          77.5184492
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0017",
+      "from": "node_0014",
+      "to": "node_0015",
+      "distanceMeters": 81.2,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 122,
+            "toSample": 141,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.8997857,
+          77.5184492
+        ],
+        [
+          12.899781,
+          77.5184361
+        ],
+        [
+          12.8997893,
+          77.5183998
+        ],
+        [
+          12.8997952,
+          77.5183565
+        ],
+        [
+          12.8998107,
+          77.5183196
+        ],
+        [
+          12.8998191,
+          77.5182795
+        ],
+        [
+          12.8998227,
+          77.5182451
+        ],
+        [
+          12.8998315,
+          77.5182068
+        ],
+        [
+          12.8998423,
+          77.5181804
+        ],
+        [
+          12.8998572,
+          77.5181465
+        ],
+        [
+          12.8998612,
+          77.5181029
+        ],
+        [
+          12.8998746,
+          77.5180675
+        ],
+        [
+          12.8998752,
+          77.5180301
+        ],
+        [
+          12.899884,
+          77.5179975
+        ],
+        [
+          12.8999095,
+          77.5179558
+        ],
+        [
+          12.899921,
+          77.517912
+        ],
+        [
+          12.8999392,
+          77.5178663
+        ],
+        [
+          12.8999553,
+          77.5178194
+        ],
+        [
+          12.8999685,
+          77.5177769
+        ],
+        [
+          12.899978,
+          77.5177358
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0018",
+      "from": "node_0015",
+      "to": "node_0016",
+      "distanceMeters": 35.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 141,
+            "toSample": 148,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.899978,
+          77.5177358
+        ],
+        [
+          12.8999814,
+          77.5176883
+        ],
+        [
+          12.899965,
+          77.5176354
+        ],
+        [
+          12.899981,
+          77.5175842
+        ],
+        [
+          12.8999929,
+          77.5175402
+        ],
+        [
+          12.9000052,
+          77.5174903
+        ],
+        [
+          12.9000109,
+          77.517455
+        ],
+        [
+          12.9000176,
+          77.5174174
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0019",
+      "from": "node_0016",
+      "to": "node_0017",
+      "distanceMeters": 37.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 148,
+            "toSample": 173,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9000176,
+          77.5174174
+        ],
+        [
+          12.9000141,
+          77.517379
+        ],
+        [
+          12.9000055,
+          77.5173674
+        ],
+        [
+          12.9000073,
+          77.517368
+        ],
+        [
+          12.9000084,
+          77.5173704
+        ],
+        [
+          12.900009,
+          77.5173721
+        ],
+        [
+          12.9000106,
+          77.517374
+        ],
+        [
+          12.9000094,
+          77.517375
+        ],
+        [
+          12.8999926,
+          77.5173268
+        ],
+        [
+          12.8999962,
+          77.5172538
+        ],
+        [
+          12.9000002,
+          77.5172403
+        ],
+        [
+          12.9000062,
+          77.5172435
+        ],
+        [
+          12.9000074,
+          77.5172424
+        ],
+        [
+          12.9000074,
+          77.5172421
+        ],
+        [
+          12.900006,
+          77.5172428
+        ],
+        [
+          12.9000059,
+          77.5172421
+        ],
+        [
+          12.900008,
+          77.517244
+        ],
+        [
+          12.9000091,
+          77.5172419
+        ],
+        [
+          12.9000091,
+          77.5172406
+        ],
+        [
+          12.900009,
+          77.5172397
+        ],
+        [
+          12.9000089,
+          77.5172382
+        ],
+        [
+          12.9000069,
+          77.5172433
+        ],
+        [
+          12.9000079,
+          77.5172428
+        ],
+        [
+          12.900005,
+          77.5172438
+        ],
+        [
+          12.8999885,
+          77.5171788
+        ],
+        [
+          12.8999813,
+          77.517131
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0020",
+      "from": "node_0017",
+      "to": "node_0018",
+      "distanceMeters": 22.5,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 177,
+            "toSample": 183,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9000425,
+          77.517119
+        ],
+        [
+          12.9000643,
+          77.5171505
+        ],
+        [
+          12.9000697,
+          77.5171804
+        ],
+        [
+          12.9000813,
+          77.5172098
+        ],
+        [
+          12.9000704,
+          77.5172468
+        ],
+        [
+          12.9000795,
+          77.5172747
+        ],
+        [
+          12.9001023,
+          77.5173057
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0021",
+      "from": "node_0018",
+      "to": "node_0019",
+      "distanceMeters": 41.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 183,
+            "toSample": 191,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9001023,
+          77.5173057
+        ],
+        [
+          12.9001396,
+          77.5173165
+        ],
+        [
+          12.9001765,
+          77.517321
+        ],
+        [
+          12.9002315,
+          77.5173333
+        ],
+        [
+          12.9002726,
+          77.5173573
+        ],
+        [
+          12.9003227,
+          77.5173596
+        ],
+        [
+          12.9003773,
+          77.5173633
+        ],
+        [
+          12.9004234,
+          77.5173613
+        ],
+        [
+          12.9004657,
+          77.5173731
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0022",
+      "from": "node_0019",
+      "to": "node_0020",
+      "distanceMeters": 14.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 191,
+            "toSample": 194,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9004657,
+          77.5173731
+        ],
+        [
+          12.900499,
+          77.5173967
+        ],
+        [
+          12.9005395,
+          77.5174164
+        ],
+        [
+          12.9005788,
+          77.5174431
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0023",
+      "from": "node_0020",
+      "to": "node_0021",
+      "distanceMeters": 21.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 202,
+            "toSample": 208,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9005709,
+          77.5174911
+        ],
+        [
+          12.9005745,
+          77.517493
+        ],
+        [
+          12.9005784,
+          77.5174951
+        ],
+        [
+          12.9006252,
+          77.5175109
+        ],
+        [
+          12.9006768,
+          77.5175184
+        ],
+        [
+          12.9007201,
+          77.5175342
+        ],
+        [
+          12.9007615,
+          77.5175358
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0024",
+      "from": "node_0021",
+      "to": "node_0022",
+      "distanceMeters": 15.8,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 208,
+            "toSample": 215,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9007615,
+          77.5175358
+        ],
+        [
+          12.9008003,
+          77.5175667
+        ],
+        [
+          12.900831,
+          77.5175835
+        ],
+        [
+          12.900845,
+          77.5175791
+        ],
+        [
+          12.9008412,
+          77.5175821
+        ],
+        [
+          12.9008428,
+          77.5175816
+        ],
+        [
+          12.9008464,
+          77.5175905
+        ],
+        [
+          12.9008678,
+          77.5176078
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0025",
+      "from": "node_0022",
+      "to": "node_0029",
+      "distanceMeters": 10.8,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 215,
+            "toSample": 222,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9008678,
+          77.5176078
+        ],
+        [
+          12.900877,
+          77.5176337
+        ],
+        [
+          12.9008857,
+          77.5176725
+        ],
+        [
+          12.9008771,
+          77.5177034
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0026",
+      "from": "node_0029",
+      "to": "node_0023",
+      "distanceMeters": 15.4,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 215,
+            "toSample": 222,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9008771,
+          77.5177034
+        ],
+        [
+          12.900873,
+          77.5177183
+        ],
+        [
+          12.9008643,
+          77.5177489
+        ],
+        [
+          12.9008628,
+          77.5177686
+        ],
+        [
+          12.9008575,
+          77.5178057
+        ],
+        [
+          12.9008586,
+          77.5178429
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0027",
+      "from": "node_0023",
+      "to": "node_0024",
+      "distanceMeters": 18.1,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 222,
+            "toSample": 227,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9008586,
+          77.5178429
+        ],
+        [
+          12.9008369,
+          77.5178736
+        ],
+        [
+          12.9008195,
+          77.5178991
+        ],
+        [
+          12.9007999,
+          77.5179212
+        ],
+        [
+          12.9007827,
+          77.5179546
+        ],
+        [
+          12.900768,
+          77.5179808
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0028",
+      "from": "node_0024",
+      "to": "node_0028",
+      "distanceMeters": 14.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 227,
+            "toSample": 249,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.900768,
+          77.5179808
+        ],
+        [
+          12.9007627,
+          77.5180188
+        ],
+        [
+          12.9007638,
+          77.5180614
+        ],
+        [
+          12.9007574,
+          77.5180885
+        ],
+        [
+          12.9007473,
+          77.5180962
+        ],
+        [
+          12.900739,
+          77.518097
+        ],
+        [
+          12.9007396,
+          77.5180972
+        ],
+        [
+          12.9007382,
+          77.5180974
+        ],
+        [
+          12.9007359,
+          77.5180973
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0029",
+      "from": "node_0028",
+      "to": "node_0027",
+      "distanceMeters": 17.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 227,
+            "toSample": 249,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          },
+          {
+            "fromSample": 256,
+            "toSample": 261,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9007359,
+          77.5180973
+        ],
+        [
+          12.9007364,
+          77.5180979
+        ],
+        [
+          12.9007372,
+          77.5180974
+        ],
+        [
+          12.9007366,
+          77.5180974
+        ],
+        [
+          12.9007372,
+          77.5180973
+        ],
+        [
+          12.9007383,
+          77.5180973
+        ],
+        [
+          12.9007382,
+          77.5180974
+        ],
+        [
+          12.9007387,
+          77.5180963
+        ],
+        [
+          12.9007267,
+          77.5181302
+        ],
+        [
+          12.9007138,
+          77.5181713
+        ],
+        [
+          12.9006977,
+          77.5181813
+        ],
+        [
+          12.9006964,
+          77.5181835
+        ],
+        [
+          12.900693,
+          77.5181846
+        ],
+        [
+          12.9006926,
+          77.5182128
+        ],
+        [
+          12.9006898,
+          77.5182375
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0030",
+      "from": "node_0027",
+      "to": "node_0025",
+      "distanceMeters": 2.8,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 227,
+            "toSample": 249,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9006898,
+          77.5182375
+        ],
+        [
+          12.9006868,
+          77.5182634
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0031",
+      "from": "node_0025",
+      "to": "node_0026",
+      "distanceMeters": 8.8,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 249,
+            "toSample": 251,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9006868,
+          77.5182634
+        ],
+        [
+          12.9006475,
+          77.5182811
+        ],
+        [
+          12.9006126,
+          77.5182895
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0032",
+      "from": "node_0026",
+      "to": "node_0027",
+      "distanceMeters": 17.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 252,
+            "toSample": 256,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.900575,
+          77.5182757
+        ],
+        [
+          12.9005938,
+          77.5182628
+        ],
+        [
+          12.9006495,
+          77.5182732
+        ],
+        [
+          12.9006929,
+          77.5182711
+        ],
+        [
+          12.9007137,
+          77.5182404
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0033",
+      "from": "node_0028",
+      "to": "node_0090",
+      "distanceMeters": 47.2,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 261,
+            "toSample": 274,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9007102,
+          77.5180704
+        ],
+        [
+          12.9007141,
+          77.5180748
+        ],
+        [
+          12.9007148,
+          77.5180808
+        ],
+        [
+          12.9007183,
+          77.5180899
+        ],
+        [
+          12.9007342,
+          77.5180827
+        ],
+        [
+          12.9007469,
+          77.5180404
+        ],
+        [
+          12.9007541,
+          77.5179946
+        ],
+        [
+          12.9007544,
+          77.517949
+        ],
+        [
+          12.9007571,
+          77.5179054
+        ],
+        [
+          12.9007717,
+          77.51786
+        ],
+        [
+          12.9007837,
+          77.5178234
+        ],
+        [
+          12.9008019,
+          77.5177857
+        ],
+        [
+          12.9008118,
+          77.5177446
+        ],
+        [
+          12.9008235,
+          77.5177008
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0034",
+      "from": "node_0090",
+      "to": "node_0029",
+      "distanceMeters": 1.4,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 261,
+            "toSample": 274,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9008235,
+          77.5177008
+        ],
+        [
+          12.9008267,
+          77.5176887
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0035",
+      "from": "node_0029",
+      "to": "node_0030",
+      "distanceMeters": 25,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 274,
+            "toSample": 283,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9008267,
+          77.5176887
+        ],
+        [
+          12.9008441,
+          77.5176462
+        ],
+        [
+          12.9008715,
+          77.5176095
+        ],
+        [
+          12.9008939,
+          77.5175751
+        ],
+        [
+          12.9009219,
+          77.5175487
+        ],
+        [
+          12.9009535,
+          77.5175471
+        ],
+        [
+          12.9009521,
+          77.5175514
+        ],
+        [
+          12.9009523,
+          77.5175377
+        ],
+        [
+          12.900951,
+          77.517533
+        ],
+        [
+          12.9009486,
+          77.5175322
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0036",
+      "from": "node_0030",
+      "to": "node_0032",
+      "distanceMeters": 6.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 283,
+            "toSample": 286,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9009486,
+          77.5175322
+        ],
+        [
+          12.9009643,
+          77.5175365
+        ],
+        [
+          12.9010041,
+          77.5175599
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0037",
+      "from": "node_0032",
+      "to": "node_0031",
+      "distanceMeters": 4.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 283,
+            "toSample": 286,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          },
+          {
+            "fromSample": 286,
+            "toSample": 303,
+            "status": "surveyed_unverified_segment",
+            "issues": [
+              "poor_hdop"
+            ]
+          },
+          {
+            "fromSample": 303,
+            "toSample": 306,
+            "status": "surveyed_unverified_segment",
+            "issues": [
+              "poor_hdop"
+            ]
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9010041,
+          77.5175599
+        ],
+        [
+          12.9010081,
+          77.5175622
+        ],
+        [
+          12.9010419,
+          77.5175825
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0038",
+      "from": "node_0031",
+      "to": "node_0047",
+      "distanceMeters": 10.4,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 306,
+            "toSample": 309,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          },
+          {
+            "fromSample": 390,
+            "toSample": 392,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9010928,
+          77.5175965
+        ],
+        [
+          12.9011484,
+          77.5175946
+        ],
+        [
+          12.9011826,
+          77.5175788
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0039",
+      "from": "node_0047",
+      "to": "node_0040",
+      "distanceMeters": 1.8,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 306,
+            "toSample": 309,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9011826,
+          77.5175788
+        ],
+        [
+          12.9011975,
+          77.517572
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0040",
+      "from": "node_0040",
+      "to": "node_0039",
+      "distanceMeters": 2.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 306,
+            "toSample": 309,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          },
+          {
+            "fromSample": 346,
+            "toSample": 348,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9011975,
+          77.517572
+        ],
+        [
+          12.9012217,
+          77.5175808
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0041",
+      "from": "node_0039",
+      "to": "node_0033",
+      "distanceMeters": 1.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 306,
+            "toSample": 309,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9012217,
+          77.5175808
+        ],
+        [
+          12.9012358,
+          77.5175859
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0042",
+      "from": "node_0033",
+      "to": "node_0034",
+      "distanceMeters": 12.2,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 309,
+            "toSample": 318,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9012358,
+          77.5175859
+        ],
+        [
+          12.9012599,
+          77.5176188
+        ],
+        [
+          12.9012539,
+          77.5176379
+        ],
+        [
+          12.9012469,
+          77.5176613
+        ],
+        [
+          12.9012439,
+          77.5176737
+        ],
+        [
+          12.9012419,
+          77.517678
+        ],
+        [
+          12.9012411,
+          77.5176773
+        ],
+        [
+          12.9012411,
+          77.5176804
+        ],
+        [
+          12.9012407,
+          77.5176827
+        ],
+        [
+          12.9012387,
+          77.5176842
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0043",
+      "from": "node_0034",
+      "to": "node_0035",
+      "distanceMeters": 12,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 318,
+            "toSample": 323,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9012387,
+          77.5176842
+        ],
+        [
+          12.9012699,
+          77.5177011
+        ],
+        [
+          12.9012961,
+          77.5177175
+        ],
+        [
+          12.901309,
+          77.5177233
+        ],
+        [
+          12.9013148,
+          77.5177192
+        ],
+        [
+          12.9012989,
+          77.5177323
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0044",
+      "from": "node_0035",
+      "to": "node_0036",
+      "distanceMeters": 36,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 323,
+            "toSample": 332,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9012989,
+          77.5177323
+        ],
+        [
+          12.9013095,
+          77.5177283
+        ],
+        [
+          12.9013369,
+          77.5177199
+        ],
+        [
+          12.9013782,
+          77.5177312
+        ],
+        [
+          12.9014289,
+          77.5177405
+        ],
+        [
+          12.9014727,
+          77.5177131
+        ],
+        [
+          12.9015032,
+          77.5176999
+        ],
+        [
+          12.9015407,
+          77.5176964
+        ],
+        [
+          12.9015827,
+          77.5176974
+        ],
+        [
+          12.9015935,
+          77.5177207
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0045",
+      "from": "node_0036",
+      "to": "node_0037",
+      "distanceMeters": 10.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 332,
+            "toSample": 338,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9015935,
+          77.5177207
+        ],
+        [
+          12.9015849,
+          77.5177365
+        ],
+        [
+          12.9015738,
+          77.517748
+        ],
+        [
+          12.901572,
+          77.5177587
+        ],
+        [
+          12.9015715,
+          77.5177627
+        ],
+        [
+          12.901559,
+          77.5177694
+        ],
+        [
+          12.901525,
+          77.5177714
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0046",
+      "from": "node_0037",
+      "to": "node_0038",
+      "distanceMeters": 16.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 338,
+            "toSample": 341,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.901525,
+          77.5177714
+        ],
+        [
+          12.901486,
+          77.5177517
+        ],
+        [
+          12.9014556,
+          77.5177003
+        ],
+        [
+          12.9014213,
+          77.5176653
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0047",
+      "from": "node_0038",
+      "to": "node_0039",
+      "distanceMeters": 24.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 341,
+            "toSample": 346,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9014213,
+          77.5176653
+        ],
+        [
+          12.9013897,
+          77.5176582
+        ],
+        [
+          12.9013528,
+          77.5176541
+        ],
+        [
+          12.9013016,
+          77.517647
+        ],
+        [
+          12.9012494,
+          77.51765
+        ],
+        [
+          12.9012084,
+          77.5176192
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0048",
+      "from": "node_0040",
+      "to": "node_0088",
+      "distanceMeters": 39.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 348,
+            "toSample": 360,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9011985,
+          77.5175686
+        ],
+        [
+          12.9012173,
+          77.5175252
+        ],
+        [
+          12.9012502,
+          77.51748
+        ],
+        [
+          12.9012869,
+          77.5174243
+        ],
+        [
+          12.9013026,
+          77.5173814
+        ],
+        [
+          12.9013098,
+          77.5173509
+        ],
+        [
+          12.9013218,
+          77.5173158
+        ],
+        [
+          12.9013426,
+          77.5172958
+        ],
+        [
+          12.9013515,
+          77.5172944
+        ],
+        [
+          12.9013524,
+          77.5172893
+        ],
+        [
+          12.9013704,
+          77.5172554
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0049",
+      "from": "node_0088",
+      "to": "node_0041",
+      "distanceMeters": 9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 348,
+            "toSample": 360,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9013704,
+          77.5172554
+        ],
+        [
+          12.9013831,
+          77.5172108
+        ],
+        [
+          12.9013891,
+          77.5171744
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0050",
+      "from": "node_0041",
+      "to": "node_0049",
+      "distanceMeters": 1.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 360,
+            "toSample": 364,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9013891,
+          77.5171744
+        ],
+        [
+          12.9013819,
+          77.5171587
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0051",
+      "from": "node_0049",
+      "to": "node_0042",
+      "distanceMeters": 16.8,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 360,
+            "toSample": 364,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9013819,
+          77.5171587
+        ],
+        [
+          12.9013748,
+          77.5171432
+        ],
+        [
+          12.9013453,
+          77.5171139
+        ],
+        [
+          12.9013094,
+          77.5170893
+        ],
+        [
+          12.901265,
+          77.5170659
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0052",
+      "from": "node_0042",
+      "to": "node_0043",
+      "distanceMeters": 17.2,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 364,
+            "toSample": 367,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.901265,
+          77.5170659
+        ],
+        [
+          12.9012041,
+          77.5170489
+        ],
+        [
+          12.9011479,
+          77.5170428
+        ],
+        [
+          12.9011131,
+          77.5170462
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0053",
+      "from": "node_0043",
+      "to": "node_0044",
+      "distanceMeters": 7.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 367,
+            "toSample": 371,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9011131,
+          77.5170462
+        ],
+        [
+          12.901102,
+          77.5170688
+        ],
+        [
+          12.9010995,
+          77.5170735
+        ],
+        [
+          12.9011049,
+          77.5170883
+        ],
+        [
+          12.9010919,
+          77.5171075
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0054",
+      "from": "node_0044",
+      "to": "node_0086",
+      "distanceMeters": 6.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 371,
+            "toSample": 376,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9010919,
+          77.5171075
+        ],
+        [
+          12.9010572,
+          77.5171246
+        ],
+        [
+          12.9010357,
+          77.5171296
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0055",
+      "from": "node_0086",
+      "to": "node_0045",
+      "distanceMeters": 3.5,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 371,
+            "toSample": 376,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9010357,
+          77.5171296
+        ],
+        [
+          12.9010253,
+          77.5171321
+        ],
+        [
+          12.9010138,
+          77.517134
+        ],
+        [
+          12.901009,
+          77.5171356
+        ],
+        [
+          12.9010049,
+          77.5171364
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0056",
+      "from": "node_0045",
+      "to": "node_0046",
+      "distanceMeters": 38.8,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 376,
+            "toSample": 385,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9010049,
+          77.5171364
+        ],
+        [
+          12.9009992,
+          77.5171543
+        ],
+        [
+          12.9009951,
+          77.5171992
+        ],
+        [
+          12.9009918,
+          77.5172362
+        ],
+        [
+          12.9009737,
+          77.5172711
+        ],
+        [
+          12.9009713,
+          77.5173118
+        ],
+        [
+          12.9009607,
+          77.5173494
+        ],
+        [
+          12.9009513,
+          77.5173855
+        ],
+        [
+          12.9009428,
+          77.5174318
+        ],
+        [
+          12.9009161,
+          77.5174768
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0057",
+      "from": "node_0046",
+      "to": "node_0031",
+      "distanceMeters": 24.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 385,
+            "toSample": 390,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9009161,
+          77.5174768
+        ],
+        [
+          12.9009233,
+          77.5175186
+        ],
+        [
+          12.9009669,
+          77.5175452
+        ],
+        [
+          12.9010021,
+          77.5175693
+        ],
+        [
+          12.90103,
+          77.517599
+        ],
+        [
+          12.9010716,
+          77.5176233
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0058",
+      "from": "node_0047",
+      "to": "node_0048",
+      "distanceMeters": 23.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 392,
+            "toSample": 397,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9011777,
+          77.5175676
+        ],
+        [
+          12.9011924,
+          77.5175214
+        ],
+        [
+          12.9011943,
+          77.5174644
+        ],
+        [
+          12.9012021,
+          77.5174195
+        ],
+        [
+          12.9012091,
+          77.5173893
+        ],
+        [
+          12.9012187,
+          77.5173544
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0059",
+      "from": "node_0048",
+      "to": "node_0049",
+      "distanceMeters": 25,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 397,
+            "toSample": 402,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9012187,
+          77.5173544
+        ],
+        [
+          12.9012416,
+          77.5173172
+        ],
+        [
+          12.9012746,
+          77.5172863
+        ],
+        [
+          12.9013009,
+          77.5172427
+        ],
+        [
+          12.9013316,
+          77.5171984
+        ],
+        [
+          12.9013546,
+          77.5171718
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0060",
+      "from": "node_0049",
+      "to": "node_0050",
+      "distanceMeters": 47.1,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 402,
+            "toSample": 411,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9013546,
+          77.5171718
+        ],
+        [
+          12.9013896,
+          77.5171642
+        ],
+        [
+          12.9014337,
+          77.5171795
+        ],
+        [
+          12.9014768,
+          77.5171825
+        ],
+        [
+          12.9015213,
+          77.5171856
+        ],
+        [
+          12.9015697,
+          77.5171889
+        ],
+        [
+          12.9016228,
+          77.5171905
+        ],
+        [
+          12.9016725,
+          77.5172026
+        ],
+        [
+          12.9017262,
+          77.5172106
+        ],
+        [
+          12.9017712,
+          77.5172207
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0061",
+      "from": "node_0050",
+      "to": "node_0051",
+      "distanceMeters": 23.2,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 411,
+            "toSample": 415,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9017712,
+          77.5172207
+        ],
+        [
+          12.9018173,
+          77.5172424
+        ],
+        [
+          12.901868,
+          77.5172877
+        ],
+        [
+          12.9019037,
+          77.5173089
+        ],
+        [
+          12.9019507,
+          77.5173243
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0062",
+      "from": "node_0051",
+      "to": "node_0052",
+      "distanceMeters": 7.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 415,
+            "toSample": 424,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9019507,
+          77.5173243
+        ],
+        [
+          12.901972,
+          77.5173115
+        ],
+        [
+          12.9019809,
+          77.5173025
+        ],
+        [
+          12.9019945,
+          77.5172803
+        ],
+        [
+          12.9019949,
+          77.5172805
+        ],
+        [
+          12.9019971,
+          77.5172826
+        ],
+        [
+          12.9019974,
+          77.5172824
+        ],
+        [
+          12.9019984,
+          77.5172797
+        ],
+        [
+          12.9019998,
+          77.5172796
+        ],
+        [
+          12.9019996,
+          77.5172792
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0063",
+      "from": "node_0052",
+      "to": "node_0053",
+      "distanceMeters": 53.8,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 424,
+            "toSample": 438,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9019996,
+          77.5172792
+        ],
+        [
+          12.9019995,
+          77.5172797
+        ],
+        [
+          12.9019993,
+          77.51728
+        ],
+        [
+          12.901999,
+          77.5172807
+        ],
+        [
+          12.902003,
+          77.5172945
+        ],
+        [
+          12.9020092,
+          77.5173566
+        ],
+        [
+          12.9019909,
+          77.5174033
+        ],
+        [
+          12.9019813,
+          77.5174441
+        ],
+        [
+          12.9019776,
+          77.5174869
+        ],
+        [
+          12.901973,
+          77.5175285
+        ],
+        [
+          12.9019798,
+          77.5175809
+        ],
+        [
+          12.9019634,
+          77.5176266
+        ],
+        [
+          12.9019639,
+          77.5176683
+        ],
+        [
+          12.901969,
+          77.517715
+        ],
+        [
+          12.9019709,
+          77.5177653
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0064",
+      "from": "node_0053",
+      "to": "node_0054",
+      "distanceMeters": 10.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 438,
+            "toSample": 440,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9019709,
+          77.5177653
+        ],
+        [
+          12.9019332,
+          77.5178009
+        ],
+        [
+          12.9018975,
+          77.5178286
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0065",
+      "from": "node_0054",
+      "to": "node_0055",
+      "distanceMeters": 8.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 442,
+            "toSample": 447,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9019095,
+          77.5178724
+        ],
+        [
+          12.9018542,
+          77.5178842
+        ],
+        [
+          12.9018443,
+          77.5178954
+        ],
+        [
+          12.9018419,
+          77.5178963
+        ],
+        [
+          12.901843,
+          77.5178992
+        ],
+        [
+          12.9018426,
+          77.517899
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0066",
+      "from": "node_0055",
+      "to": "node_0056",
+      "distanceMeters": 15.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 447,
+            "toSample": 452,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9018426,
+          77.517899
+        ],
+        [
+          12.9018438,
+          77.5178999
+        ],
+        [
+          12.9018542,
+          77.5178972
+        ],
+        [
+          12.9019203,
+          77.5178945
+        ],
+        [
+          12.9019544,
+          77.5179074
+        ],
+        [
+          12.9019783,
+          77.5178989
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0067",
+      "from": "node_0056",
+      "to": "node_0057",
+      "distanceMeters": 22.3,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 452,
+            "toSample": 464,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9019783,
+          77.5178989
+        ],
+        [
+          12.9019826,
+          77.5179016
+        ],
+        [
+          12.9019775,
+          77.517913
+        ],
+        [
+          12.9019717,
+          77.5179178
+        ],
+        [
+          12.9019754,
+          77.5179177
+        ],
+        [
+          12.9019749,
+          77.5179177
+        ],
+        [
+          12.9019783,
+          77.5179182
+        ],
+        [
+          12.9019779,
+          77.5179188
+        ],
+        [
+          12.9019779,
+          77.5179205
+        ],
+        [
+          12.9019846,
+          77.5179231
+        ],
+        [
+          12.9020278,
+          77.5179447
+        ],
+        [
+          12.9020624,
+          77.5179917
+        ],
+        [
+          12.9020839,
+          77.5180414
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0068",
+      "from": "node_0057",
+      "to": "node_0059",
+      "distanceMeters": 14.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 464,
+            "toSample": 469,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9020839,
+          77.5180414
+        ],
+        [
+          12.902131,
+          77.5180598
+        ],
+        [
+          12.90217,
+          77.518078
+        ],
+        [
+          12.9022073,
+          77.5180948
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0069",
+      "from": "node_0059",
+      "to": "node_0058",
+      "distanceMeters": 4.3,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 464,
+            "toSample": 469,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          },
+          {
+            "fromSample": 469,
+            "toSample": 471,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9022073,
+          77.5180948
+        ],
+        [
+          12.9022291,
+          77.5180874
+        ],
+        [
+          12.9022409,
+          77.5180984
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0070",
+      "from": "node_0059",
+      "to": "node_0060",
+      "distanceMeters": 38.5,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 471,
+            "toSample": 484,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9022004,
+          77.5181192
+        ],
+        [
+          12.9022035,
+          77.5181392
+        ],
+        [
+          12.9022136,
+          77.5181534
+        ],
+        [
+          12.9021943,
+          77.5181696
+        ],
+        [
+          12.9021948,
+          77.5181992
+        ],
+        [
+          12.9021951,
+          77.5182366
+        ],
+        [
+          12.9021803,
+          77.5182638
+        ],
+        [
+          12.9021741,
+          77.5183046
+        ],
+        [
+          12.9021817,
+          77.5183424
+        ],
+        [
+          12.9021659,
+          77.5183803
+        ],
+        [
+          12.9021722,
+          77.5184044
+        ],
+        [
+          12.9021634,
+          77.5184242
+        ],
+        [
+          12.9021486,
+          77.5184363
+        ],
+        [
+          12.9021429,
+          77.5184385
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0071",
+      "from": "node_0060",
+      "to": "node_0061",
+      "distanceMeters": 25,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 484,
+            "toSample": 495,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9021429,
+          77.5184385
+        ],
+        [
+          12.9021436,
+          77.5184461
+        ],
+        [
+          12.902144,
+          77.5184498
+        ],
+        [
+          12.9021452,
+          77.5184551
+        ],
+        [
+          12.9021494,
+          77.5184765
+        ],
+        [
+          12.90215,
+          77.5184899
+        ],
+        [
+          12.9021458,
+          77.5185032
+        ],
+        [
+          12.9021395,
+          77.5185333
+        ],
+        [
+          12.902123,
+          77.5185643
+        ],
+        [
+          12.9021357,
+          77.5185953
+        ],
+        [
+          12.9021468,
+          77.5186329
+        ],
+        [
+          12.902152,
+          77.5186578
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0072",
+      "from": "node_0061",
+      "to": "node_0062",
+      "distanceMeters": 42.2,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 495,
+            "toSample": 503,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.902152,
+          77.5186578
+        ],
+        [
+          12.9021306,
+          77.5187117
+        ],
+        [
+          12.9021251,
+          77.5187564
+        ],
+        [
+          12.9021189,
+          77.5187961
+        ],
+        [
+          12.9021112,
+          77.5188282
+        ],
+        [
+          12.902089,
+          77.5188681
+        ],
+        [
+          12.9020549,
+          77.5189095
+        ],
+        [
+          12.9020483,
+          77.5189717
+        ],
+        [
+          12.9020322,
+          77.5190193
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0073",
+      "from": "node_0062",
+      "to": "node_0063",
+      "distanceMeters": 9.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 503,
+            "toSample": 505,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9020322,
+          77.5190193
+        ],
+        [
+          12.9020512,
+          77.5190609
+        ],
+        [
+          12.9020912,
+          77.5190796
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0074",
+      "from": "node_0063",
+      "to": "node_0064",
+      "distanceMeters": 11.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 505,
+            "toSample": 510,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9020912,
+          77.5190796
+        ],
+        [
+          12.9021135,
+          77.5190717
+        ],
+        [
+          12.9021116,
+          77.5190664
+        ],
+        [
+          12.9021103,
+          77.5190659
+        ],
+        [
+          12.9021282,
+          77.519072
+        ],
+        [
+          12.9021831,
+          77.5190742
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0075",
+      "from": "node_0064",
+      "to": "node_0065",
+      "distanceMeters": 48.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 510,
+            "toSample": 522,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9021831,
+          77.5190742
+        ],
+        [
+          12.9021943,
+          77.5190433
+        ],
+        [
+          12.9021996,
+          77.5190046
+        ],
+        [
+          12.9022096,
+          77.518973
+        ],
+        [
+          12.9022206,
+          77.5189343
+        ],
+        [
+          12.9022341,
+          77.5188941
+        ],
+        [
+          12.9022463,
+          77.5188402
+        ],
+        [
+          12.9022571,
+          77.5188013
+        ],
+        [
+          12.9022696,
+          77.5187663
+        ],
+        [
+          12.9022627,
+          77.518728
+        ],
+        [
+          12.9022678,
+          77.5186931
+        ],
+        [
+          12.902271,
+          77.5186613
+        ],
+        [
+          12.9022681,
+          77.5186399
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0076",
+      "from": "node_0065",
+      "to": "node_0066",
+      "distanceMeters": 22.2,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 522,
+            "toSample": 539,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9022681,
+          77.5186399
+        ],
+        [
+          12.9022654,
+          77.5186475
+        ],
+        [
+          12.9022642,
+          77.5186557
+        ],
+        [
+          12.9022649,
+          77.5186565
+        ],
+        [
+          12.9022669,
+          77.5186558
+        ],
+        [
+          12.9022678,
+          77.5186533
+        ],
+        [
+          12.9022676,
+          77.5186527
+        ],
+        [
+          12.9022678,
+          77.5186515
+        ],
+        [
+          12.9022686,
+          77.5186524
+        ],
+        [
+          12.9022682,
+          77.5186517
+        ],
+        [
+          12.9022677,
+          77.5186517
+        ],
+        [
+          12.9022688,
+          77.5186522
+        ],
+        [
+          12.902271,
+          77.5186537
+        ],
+        [
+          12.9022713,
+          77.5186528
+        ],
+        [
+          12.9022658,
+          77.5186512
+        ],
+        [
+          12.9023149,
+          77.5186346
+        ],
+        [
+          12.902358,
+          77.5185976
+        ],
+        [
+          12.9023896,
+          77.5185509
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0077",
+      "from": "node_0066",
+      "to": "node_0067",
+      "distanceMeters": 30.1,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 539,
+            "toSample": 549,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9023896,
+          77.5185509
+        ],
+        [
+          12.9024078,
+          77.518509
+        ],
+        [
+          12.9024169,
+          77.5184663
+        ],
+        [
+          12.9024271,
+          77.5184295
+        ],
+        [
+          12.9024377,
+          77.5184043
+        ],
+        [
+          12.902433,
+          77.518408
+        ],
+        [
+          12.9024349,
+          77.5184077
+        ],
+        [
+          12.9024372,
+          77.5184078
+        ],
+        [
+          12.9024404,
+          77.5183981
+        ],
+        [
+          12.9024613,
+          77.5183581
+        ],
+        [
+          12.902482,
+          77.5183061
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0078",
+      "from": "node_0067",
+      "to": "node_0078",
+      "distanceMeters": 8.8,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 549,
+            "toSample": 561,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.902482,
+          77.5183061
+        ],
+        [
+          12.9024837,
+          77.5182739
+        ],
+        [
+          12.9024794,
+          77.5182327
+        ],
+        [
+          12.902478,
+          77.5182254
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0079",
+      "from": "node_0078",
+      "to": "node_0077",
+      "distanceMeters": 7.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 549,
+            "toSample": 561,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          },
+          {
+            "fromSample": 655,
+            "toSample": 656,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.902478,
+          77.5182254
+        ],
+        [
+          12.9024722,
+          77.5181939
+        ],
+        [
+          12.9024807,
+          77.5181569
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0080",
+      "from": "node_0077",
+      "to": "node_0075",
+      "distanceMeters": 5.4,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 549,
+            "toSample": 561,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9024807,
+          77.5181569
+        ],
+        [
+          12.9024809,
+          77.5181561
+        ],
+        [
+          12.9024732,
+          77.5181143
+        ],
+        [
+          12.9024706,
+          77.5181089
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0081",
+      "from": "node_0075",
+      "to": "node_0074",
+      "distanceMeters": 11.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 549,
+            "toSample": 561,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          },
+          {
+            "fromSample": 636,
+            "toSample": 638,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9024706,
+          77.5181089
+        ],
+        [
+          12.9024621,
+          77.5180913
+        ],
+        [
+          12.9024655,
+          77.5180849
+        ],
+        [
+          12.9024624,
+          77.518073
+        ],
+        [
+          12.9024606,
+          77.5180402
+        ],
+        [
+          12.9024631,
+          77.5180027
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0082",
+      "from": "node_0074",
+      "to": "node_0068",
+      "distanceMeters": 13.1,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 549,
+            "toSample": 561,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9024631,
+          77.5180027
+        ],
+        [
+          12.9024646,
+          77.5179797
+        ],
+        [
+          12.9024682,
+          77.5179298
+        ],
+        [
+          12.9024665,
+          77.5178821
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0083",
+      "from": "node_0068",
+      "to": "node_0069",
+      "distanceMeters": 16,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 561,
+            "toSample": 569,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9024665,
+          77.5178821
+        ],
+        [
+          12.9024538,
+          77.5178662
+        ],
+        [
+          12.9024427,
+          77.5178662
+        ],
+        [
+          12.9024406,
+          77.5178673
+        ],
+        [
+          12.9024387,
+          77.5178657
+        ],
+        [
+          12.9024382,
+          77.5178666
+        ],
+        [
+          12.9024474,
+          77.5178497
+        ],
+        [
+          12.9024421,
+          77.5177946
+        ],
+        [
+          12.9024232,
+          77.517765
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0084",
+      "from": "node_0069",
+      "to": "node_0070",
+      "distanceMeters": 27.2,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 569,
+            "toSample": 577,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9024232,
+          77.517765
+        ],
+        [
+          12.9024326,
+          77.5177447
+        ],
+        [
+          12.9024345,
+          77.5177105
+        ],
+        [
+          12.902422,
+          77.5176706
+        ],
+        [
+          12.9024386,
+          77.517626
+        ],
+        [
+          12.9024594,
+          77.5175917
+        ],
+        [
+          12.9024712,
+          77.5175799
+        ],
+        [
+          12.9024672,
+          77.5175573
+        ],
+        [
+          12.9024639,
+          77.5175328
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0085",
+      "from": "node_0070",
+      "to": "node_0073",
+      "distanceMeters": 4.3,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 577,
+            "toSample": 584,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9024639,
+          77.5175328
+        ],
+        [
+          12.9024612,
+          77.5175393
+        ],
+        [
+          12.9024611,
+          77.5175462
+        ],
+        [
+          12.9024646,
+          77.5175459
+        ],
+        [
+          12.902457,
+          77.5175361
+        ],
+        [
+          12.902448,
+          77.5175322
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0086",
+      "from": "node_0073",
+      "to": "node_0071",
+      "distanceMeters": 11.3,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 577,
+            "toSample": 584,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.902448,
+          77.5175322
+        ],
+        [
+          12.9024204,
+          77.5175201
+        ],
+        [
+          12.9023694,
+          77.5175139
+        ],
+        [
+          12.9023497,
+          77.5175193
+        ]
+      ],
+      "origin": "trace_split",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0087",
+      "from": "node_0071",
+      "to": "node_0072",
+      "distanceMeters": 14.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 584,
+            "toSample": 587,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9023497,
+          77.5175193
+        ],
+        [
+          12.9023316,
+          77.5174747
+        ],
+        [
+          12.9023007,
+          77.5174143
+        ],
+        [
+          12.9023114,
+          77.5173999
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0088",
+      "from": "node_0072",
+      "to": "node_0087",
+      "distanceMeters": 18.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 587,
+            "toSample": 592,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9023114,
+          77.5173999
+        ],
+        [
+          12.9023024,
+          77.5173974
+        ],
+        [
+          12.902311,
+          77.5174257
+        ],
+        [
+          12.9023569,
+          77.5174539
+        ],
+        [
+          12.9024208,
+          77.5174946
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0089",
+      "from": "node_0087",
+      "to": "node_0073",
+      "distanceMeters": 5.6,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 587,
+            "toSample": 592,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9024208,
+          77.5174946
+        ],
+        [
+          12.9024445,
+          77.5175407
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0090",
+      "from": "node_0073",
+      "to": "node_0084",
+      "distanceMeters": 27.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 592,
+            "toSample": 636,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9024445,
+          77.5175407
+        ],
+        [
+          12.9024359,
+          77.5175404
+        ],
+        [
+          12.9024294,
+          77.5175512
+        ],
+        [
+          12.9024289,
+          77.5175588
+        ],
+        [
+          12.9024228,
+          77.5175601
+        ],
+        [
+          12.9024247,
+          77.5175626
+        ],
+        [
+          12.9024248,
+          77.5175646
+        ],
+        [
+          12.9024264,
+          77.5175633
+        ],
+        [
+          12.9024236,
+          77.5175597
+        ],
+        [
+          12.9024226,
+          77.5175597
+        ],
+        [
+          12.9024222,
+          77.5175604
+        ],
+        [
+          12.9024228,
+          77.5175612
+        ],
+        [
+          12.902422,
+          77.5175628
+        ],
+        [
+          12.9024217,
+          77.5175616
+        ],
+        [
+          12.9024225,
+          77.5175616
+        ],
+        [
+          12.9024232,
+          77.5175615
+        ],
+        [
+          12.9024259,
+          77.5175615
+        ],
+        [
+          12.9024249,
+          77.5175621
+        ],
+        [
+          12.9024249,
+          77.5175626
+        ],
+        [
+          12.9024265,
+          77.5175625
+        ],
+        [
+          12.9024254,
+          77.5175648
+        ],
+        [
+          12.9024257,
+          77.5175633
+        ],
+        [
+          12.9024245,
+          77.5175627
+        ],
+        [
+          12.9024228,
+          77.5175623
+        ],
+        [
+          12.9024229,
+          77.517565
+        ],
+        [
+          12.902423,
+          77.5175656
+        ],
+        [
+          12.9024264,
+          77.5175676
+        ],
+        [
+          12.902428,
+          77.5175663
+        ],
+        [
+          12.9024284,
+          77.5175658
+        ],
+        [
+          12.9024256,
+          77.5175636
+        ],
+        [
+          12.9024244,
+          77.5175624
+        ],
+        [
+          12.9024258,
+          77.517563
+        ],
+        [
+          12.9024258,
+          77.5175606
+        ],
+        [
+          12.9024266,
+          77.5175622
+        ],
+        [
+          12.9024286,
+          77.5175636
+        ],
+        [
+          12.9024262,
+          77.5175645
+        ],
+        [
+          12.9024529,
+          77.5176214
+        ],
+        [
+          12.9024543,
+          77.5176839
+        ],
+        [
+          12.9024493,
+          77.5177206
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0091",
+      "from": "node_0084",
+      "to": "node_0074",
+      "distanceMeters": 31.4,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 592,
+            "toSample": 636,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9024493,
+          77.5177206
+        ],
+        [
+          12.9024459,
+          77.517745
+        ],
+        [
+          12.9024469,
+          77.5177975
+        ],
+        [
+          12.9024502,
+          77.5178469
+        ],
+        [
+          12.9024599,
+          77.5178868
+        ],
+        [
+          12.9024734,
+          77.5179283
+        ],
+        [
+          12.9024802,
+          77.5179695
+        ],
+        [
+          12.9024887,
+          77.5180045
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0092",
+      "from": "node_0075",
+      "to": "node_0076",
+      "distanceMeters": 12.3,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 638,
+            "toSample": 642,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9024796,
+          77.5181044
+        ],
+        [
+          12.9024314,
+          77.5181061
+        ],
+        [
+          12.9023932,
+          77.5181056
+        ],
+        [
+          12.9023734,
+          77.5180957
+        ],
+        [
+          12.9023742,
+          77.5180934
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0093",
+      "from": "node_0076",
+      "to": "node_0077",
+      "distanceMeters": 15.9,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 650,
+            "toSample": 655,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9023447,
+          77.5181486
+        ],
+        [
+          12.9023446,
+          77.5181481
+        ],
+        [
+          12.9023461,
+          77.5181459
+        ],
+        [
+          12.9023613,
+          77.5181401
+        ],
+        [
+          12.9024216,
+          77.5181324
+        ],
+        [
+          12.9024797,
+          77.5181567
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0094",
+      "from": "node_0078",
+      "to": "node_0079",
+      "distanceMeters": 74.1,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 656,
+            "toSample": 669,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9025053,
+          77.5182201
+        ],
+        [
+          12.9024788,
+          77.5182838
+        ],
+        [
+          12.9024492,
+          77.5183359
+        ],
+        [
+          12.9024601,
+          77.5184144
+        ],
+        [
+          12.9024316,
+          77.5184702
+        ],
+        [
+          12.9024134,
+          77.5185109
+        ],
+        [
+          12.9024248,
+          77.5185514
+        ],
+        [
+          12.9024189,
+          77.5185914
+        ],
+        [
+          12.9023996,
+          77.518631
+        ],
+        [
+          12.9023862,
+          77.5186752
+        ],
+        [
+          12.9023866,
+          77.5187215
+        ],
+        [
+          12.9023889,
+          77.5187614
+        ],
+        [
+          12.9023638,
+          77.5188107
+        ],
+        [
+          12.9023432,
+          77.5188585
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0095",
+      "from": "node_0079",
+      "to": "node_0080",
+      "distanceMeters": 21.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 669,
+            "toSample": 676,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9023432,
+          77.5188585
+        ],
+        [
+          12.9023353,
+          77.5189132
+        ],
+        [
+          12.9023447,
+          77.5189612
+        ],
+        [
+          12.9023585,
+          77.518987
+        ],
+        [
+          12.9023678,
+          77.5189919
+        ],
+        [
+          12.9023672,
+          77.5189947
+        ],
+        [
+          12.9023644,
+          77.5189975
+        ],
+        [
+          12.9023505,
+          77.5190443
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0096",
+      "from": "node_0080",
+      "to": "node_0001",
+      "distanceMeters": 17.4,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 676,
+            "toSample": 686,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9023505,
+          77.5190443
+        ],
+        [
+          12.9023713,
+          77.5190963
+        ],
+        [
+          12.9024135,
+          77.5191155
+        ],
+        [
+          12.902434,
+          77.5191292
+        ],
+        [
+          12.9024318,
+          77.5191392
+        ],
+        [
+          12.9024344,
+          77.5191457
+        ],
+        [
+          12.902436,
+          77.5191474
+        ],
+        [
+          12.9024317,
+          77.5191482
+        ],
+        [
+          12.9024315,
+          77.5191518
+        ],
+        [
+          12.9024333,
+          77.5191528
+        ],
+        [
+          12.9024333,
+          77.5191547
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0097",
+      "from": "node_0001",
+      "to": "node_0081",
+      "distanceMeters": 16.7,
+      "status": "verified_pedestrian_edge",
+      "routingEligible": true,
+      "verification": {
+        "basis": "user_confirmed_walking_track_plus_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 686,
+            "toSample": 705,
+            "status": "verified_pedestrian_edge",
+            "issues": []
+          }
+        ],
+        "reasons": []
+      },
+      "geometry": [
+        [
+          12.9024333,
+          77.5191547
+        ],
+        [
+          12.9024338,
+          77.5191509
+        ],
+        [
+          12.9024341,
+          77.5191546
+        ],
+        [
+          12.9024331,
+          77.5191523
+        ],
+        [
+          12.9024346,
+          77.5191507
+        ],
+        [
+          12.9024358,
+          77.5191493
+        ],
+        [
+          12.9024365,
+          77.519149
+        ],
+        [
+          12.9024326,
+          77.5191515
+        ],
+        [
+          12.9024296,
+          77.5191508
+        ],
+        [
+          12.9024289,
+          77.5191509
+        ],
+        [
+          12.9024311,
+          77.5191518
+        ],
+        [
+          12.9024294,
+          77.5191528
+        ],
+        [
+          12.9024295,
+          77.5191524
+        ],
+        [
+          12.9024322,
+          77.5191533
+        ],
+        [
+          12.9024588,
+          77.5191512
+        ],
+        [
+          12.902498,
+          77.5191484
+        ],
+        [
+          12.9025364,
+          77.5191444
+        ],
+        [
+          12.9025408,
+          77.5191372
+        ],
+        [
+          12.9025424,
+          77.5191342
+        ],
+        [
+          12.9025416,
+          77.5191311
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": 0
+    },
+    {
+      "id": "edge_0098",
+      "from": "node_0081",
+      "to": "node_0082",
+      "distanceMeters": 27.5,
+      "status": "surveyed_unverified_segment",
+      "routingEligible": false,
+      "verification": {
+        "basis": "user_confirmed_walking_track_failed_geometry_checks",
+        "traversals": [
+          {
+            "fromSample": 705,
+            "toSample": 716,
+            "status": "surveyed_unverified_segment",
+            "issues": [
+              "untimed_sample",
+              "poor_hdop"
+            ]
+          }
+        ],
+        "reasons": [
+          "untimed_sample",
+          "poor_hdop"
+        ]
+      },
+      "geometry": [
+        [
+          12.9025416,
+          77.5191311
+        ],
+        [
+          12.9025455,
+          77.5191359
+        ],
+        [
+          12.9025469,
+          77.5191375
+        ],
+        [
+          12.9025479,
+          77.5191393
+        ],
+        [
+          12.9025479,
+          77.5191396
+        ],
+        [
+          12.9025462,
+          77.5191395
+        ],
+        [
+          12.9025459,
+          77.5191387
+        ],
+        [
+          12.9025451,
+          77.5191386
+        ],
+        [
+          12.9025443,
+          77.5191381
+        ],
+        [
+          12.9025441,
+          77.5191387
+        ],
+        [
+          12.9025437,
+          77.5191383
+        ],
+        [
+          12.902764,
+          77.5192114
+        ]
+      ],
+      "origin": "trace_chain",
+      "componentIndex": null
+    }
+  ],
+  "accessPoints": [
+    {
+      "locationId": "main-gate",
+      "locationName": "Main Gate",
+      "markerCoordinate": [
+        12.9027561,
+        77.5192077
+      ],
+      "nearestVerifiedGraphDistanceMeters": 25.1,
+      "nearestVerifiedGraphPoint": [
+        12.9025424,
+        77.5191342
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 0.1,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "unverified_access_point",
+      "routingEligible": false,
+      "note": "Marker touches a surveyed segment that failed verification (GPS gap or poor HDOP), and is more than 20 m from the verified network. Manual verification required."
+    },
+    {
+      "locationId": "cprd",
+      "locationName": "CPRD",
+      "markerCoordinate": [
+        12.9026135,
+        77.5190927
+      ],
+      "nearestVerifiedGraphDistanceMeters": 9,
+      "nearestVerifiedGraphPoint": [
+        12.9025416,
+        77.5191311
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 7.1,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "civil-aiml-block",
+      "locationName": "Civil & AIML Block",
+      "markerCoordinate": [
+        12.9017105,
+        77.5175863
+      ],
+      "nearestVerifiedGraphDistanceMeters": 18.6,
+      "nearestVerifiedGraphPoint": [
+        12.9015827,
+        77.5176974
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 179.2,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "mechanical-block",
+      "locationName": "Mechanical Block",
+      "markerCoordinate": [
+        12.9016531,
+        77.5190929
+      ],
+      "nearestVerifiedGraphDistanceMeters": 5.7,
+      "nearestVerifiedGraphPoint": [
+        12.9016624,
+        77.5190415
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 65.3,
+      "graphNodeId": "node_0089",
+      "accessLinkGeometry": [
+        [
+          12.9016624,
+          77.5190415
+        ],
+        [
+          12.9016531,
+          77.5190929
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "administrative-block",
+      "locationName": "Administrative Block",
+      "markerCoordinate": [
+        12.9022563,
+        77.5186278
+      ],
+      "nearestVerifiedGraphDistanceMeters": 1.9,
+      "nearestVerifiedGraphPoint": [
+        12.9022681,
+        77.5186399
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 56.3,
+      "graphNodeId": "node_0065",
+      "accessLinkGeometry": [
+        [
+          12.9022681,
+          77.5186399
+        ],
+        [
+          12.9022563,
+          77.5186278
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "canteen",
+      "locationName": "Canteen",
+      "markerCoordinate": [
+        12.9006608,
+        77.5179429
+      ],
+      "nearestVerifiedGraphDistanceMeters": 10.4,
+      "nearestVerifiedGraphPoint": [
+        12.9007544,
+        77.517949
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 218.6,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "it-block-mca",
+      "locationName": "IT Block & MCA",
+      "markerCoordinate": [
+        12.902035,
+        77.517883
+      ],
+      "nearestVerifiedGraphDistanceMeters": 6.2,
+      "nearestVerifiedGraphPoint": [
+        12.9019783,
+        77.5178989
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 139,
+      "graphNodeId": "node_0056",
+      "accessLinkGeometry": [
+        [
+          12.9019783,
+          77.5178989
+        ],
+        [
+          12.902035,
+          77.517883
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "new-cse-block",
+      "locationName": "New CSE Block",
+      "markerCoordinate": [
+        12.9018357,
+        77.5179202
+      ],
+      "nearestVerifiedGraphDistanceMeters": 2.4,
+      "nearestVerifiedGraphPoint": [
+        12.9018426,
+        77.517899
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 140.4,
+      "graphNodeId": "node_0055",
+      "accessLinkGeometry": [
+        [
+          12.9018426,
+          77.517899
+        ],
+        [
+          12.9018357,
+          77.5179202
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "ece-vlsi-block",
+      "locationName": "ECE & VLSI Block",
+      "markerCoordinate": [
+        12.9024563,
+        77.5177216
+      ],
+      "nearestVerifiedGraphDistanceMeters": 0.8,
+      "nearestVerifiedGraphPoint": [
+        12.9024493,
+        77.5177206
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 153.2,
+      "graphNodeId": "node_0084",
+      "accessLinkGeometry": [
+        [
+          12.9024493,
+          77.5177206
+        ],
+        [
+          12.9024563,
+          77.5177216
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "department-of-physical-education-sports",
+      "locationName": "Department of Physical Education & Sports",
+      "markerCoordinate": [
+        12.9023175,
+        77.5181565
+      ],
+      "nearestVerifiedGraphDistanceMeters": 3.1,
+      "nearestVerifiedGraphPoint": [
+        12.9023742,
+        77.5180934
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 107.8,
+      "graphNodeId": "node_0076",
+      "accessLinkGeometry": [
+        [
+          12.9023742,
+          77.5180934
+        ],
+        [
+          12.9023175,
+          77.5181565
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "centre-of-excellence",
+      "locationName": "Centre of Excellence",
+      "markerCoordinate": [
+        12.9003054,
+        77.5176001
+      ],
+      "nearestVerifiedGraphDistanceMeters": 26.2,
+      "nearestVerifiedGraphPoint": [
+        12.9003159,
+        77.5173593
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 272.6,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "unverified_access_point",
+      "routingEligible": false,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "boys-hostel",
+      "locationName": "Boys Hostel",
+      "markerCoordinate": [
+        12.9019092,
+        77.5172001
+      ],
+      "nearestVerifiedGraphDistanceMeters": 10.2,
+      "nearestVerifiedGraphPoint": [
+        12.901849,
+        77.5172707
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 214.3,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "girls-hostel",
+      "locationName": "Girls Hostel",
+      "markerCoordinate": [
+        12.9024439,
+        77.5174728
+      ],
+      "nearestVerifiedGraphDistanceMeters": 3.5,
+      "nearestVerifiedGraphPoint": [
+        12.9024208,
+        77.5174946
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 180.3,
+      "graphNodeId": "node_0087",
+      "accessLinkGeometry": [
+        [
+          12.9024208,
+          77.5174946
+        ],
+        [
+          12.9024439,
+          77.5174728
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "student-activity-centre",
+      "locationName": "Student Activity Centre",
+      "markerCoordinate": [
+        12.9025698,
+        77.5192577
+      ],
+      "nearestVerifiedGraphDistanceMeters": 12.8,
+      "nearestVerifiedGraphPoint": [
+        12.9025364,
+        77.5191444
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 11.4,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "mini-auditorium",
+      "locationName": "Mini Auditorium",
+      "markerCoordinate": [
+        12.9005217,
+        77.518166
+      ],
+      "nearestVerifiedGraphDistanceMeters": 13.2,
+      "nearestVerifiedGraphPoint": [
+        12.9005877,
+        77.518267
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 218.4,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "library",
+      "locationName": "Library",
+      "markerCoordinate": [
+        12.9007635,
+        77.517684
+      ],
+      "nearestVerifiedGraphDistanceMeters": 6.9,
+      "nearestVerifiedGraphPoint": [
+        12.9008235,
+        77.5177008
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 228.1,
+      "graphNodeId": "node_0090",
+      "accessLinkGeometry": [
+        [
+          12.9008235,
+          77.5177008
+        ],
+        [
+          12.9007635,
+          77.517684
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "mba-block",
+      "locationName": "MBA Block",
+      "markerCoordinate": [
+        12.9011141,
+        77.5189075
+      ],
+      "nearestVerifiedGraphDistanceMeters": 0.9,
+      "nearestVerifiedGraphPoint": [
+        12.9011132,
+        77.5189162
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 127.6,
+      "graphNodeId": "node_0085",
+      "accessLinkGeometry": [
+        [
+          12.9011132,
+          77.5189162
+        ],
+        [
+          12.9011141,
+          77.5189075
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "pu-college",
+      "locationName": "PU College",
+      "markerCoordinate": [
+        12.9003738,
+        77.5186741
+      ],
+      "nearestVerifiedGraphDistanceMeters": 0.1,
+      "nearestVerifiedGraphPoint": [
+        12.9003741,
+        77.5186749
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 213.5,
+      "graphNodeId": "node_0083",
+      "accessLinkGeometry": [
+        [
+          12.9003741,
+          77.5186749
+        ],
+        [
+          12.9003738,
+          77.5186741
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "first-grade-college",
+      "locationName": "First Grade College",
+      "markerCoordinate": [
+        12.9010315,
+        77.5171107
+      ],
+      "nearestVerifiedGraphDistanceMeters": 2.1,
+      "nearestVerifiedGraphPoint": [
+        12.9010357,
+        77.5171296
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 258.4,
+      "graphNodeId": "node_0086",
+      "accessLinkGeometry": [
+        [
+          12.9010357,
+          77.5171296
+        ],
+        [
+          12.9010315,
+          77.5171107
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    },
+    {
+      "locationId": "cyber-security-architecture-block",
+      "locationName": "Cyber Security & Architecture Block",
+      "markerCoordinate": [
+        12.9014263,
+        77.5175799
+      ],
+      "nearestVerifiedGraphDistanceMeters": 9.2,
+      "nearestVerifiedGraphPoint": [
+        12.9014086,
+        77.5176625
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 192.5,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "department-of-bca",
+      "locationName": "Department of BCA",
+      "markerCoordinate": [
+        12.901084,
+        77.5174559
+      ],
+      "nearestVerifiedGraphDistanceMeters": 12.3,
+      "nearestVerifiedGraphPoint": [
+        12.9011943,
+        77.5174644
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 223.8,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "controller-of-examination",
+      "locationName": "Controller of Examination",
+      "markerCoordinate": [
+        12.9023829,
+        77.5180336
+      ],
+      "nearestVerifiedGraphDistanceMeters": 6.6,
+      "nearestVerifiedGraphPoint": [
+        12.9023742,
+        77.5180934
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 120.4,
+      "graphNodeId": "node_0076",
+      "accessLinkGeometry": [
+        [
+          12.9023742,
+          77.5180934
+        ],
+        [
+          12.9023829,
+          77.5180336
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "gymnasium",
+      "locationName": "Gymnasium",
+      "markerCoordinate": [
+        12.9022788,
+        77.5181511
+      ],
+      "nearestVerifiedGraphDistanceMeters": 7.1,
+      "nearestVerifiedGraphPoint": [
+        12.9022409,
+        77.5180984
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 108.1,
+      "graphNodeId": "node_0058",
+      "accessLinkGeometry": [
+        [
+          12.9022409,
+          77.5180984
+        ],
+        [
+          12.9022788,
+          77.5181511
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "c-ground",
+      "locationName": "C Ground",
+      "markerCoordinate": [
+        12.8996246,
+        77.5169605
+      ],
+      "nearestVerifiedGraphDistanceMeters": 43.7,
+      "nearestVerifiedGraphPoint": [
+        12.8999813,
+        77.517131
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 375,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "unverified_access_point",
+      "routingEligible": false,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "shiva-temple",
+      "locationName": "Shiva Temple",
+      "markerCoordinate": [
+        12.9000231,
+        77.5183735
+      ],
+      "nearestVerifiedGraphDistanceMeters": 19.5,
+      "nearestVerifiedGraphPoint": [
+        12.8998946,
+        77.5184962
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 260.1,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "gallery-area",
+      "locationName": "Gallery Area",
+      "markerCoordinate": [
+        12.9020518,
+        77.5185393
+      ],
+      "nearestVerifiedGraphDistanceMeters": 8.4,
+      "nearestVerifiedGraphPoint": [
+        12.902123,
+        77.5185643
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 69.1,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "canara-bank",
+      "locationName": "Canara Bank",
+      "markerCoordinate": [
+        12.9022613,
+        77.5185006
+      ],
+      "nearestVerifiedGraphDistanceMeters": 12.4,
+      "nearestVerifiedGraphPoint": [
+        12.90215,
+        77.5184899
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 70.1,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "rn-shetty-statue",
+      "locationName": "RN Shetty Statue",
+      "markerCoordinate": [
+        12.9009544,
+        77.5182597
+      ],
+      "nearestVerifiedGraphDistanceMeters": 26.8,
+      "nearestVerifiedGraphPoint": [
+        12.9007137,
+        77.5182404
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 172.1,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "unverified_access_point",
+      "routingEligible": false,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "dr-r-n-shetty-auditorium",
+      "locationName": "Dr. R.N. Shetty Auditorium",
+      "markerCoordinate": [
+        12.9005599,
+        77.5182455
+      ],
+      "nearestVerifiedGraphDistanceMeters": 3.7,
+      "nearestVerifiedGraphPoint": [
+        12.9006126,
+        77.5182895
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 210.6,
+      "graphNodeId": "node_0026",
+      "accessLinkGeometry": [
+        [
+          12.9006126,
+          77.5182895
+        ],
+        [
+          12.9005599,
+          77.5182455
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "basketball-court",
+      "locationName": "Basketball Court",
+      "markerCoordinate": [
+        12.9020518,
+        77.5193468
+      ],
+      "nearestVerifiedGraphDistanceMeters": 10.3,
+      "nearestVerifiedGraphPoint": [
+        12.9020304,
+        77.5192547
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 29.9,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "washroom",
+      "locationName": "Washroom",
+      "markerCoordinate": [
+        12.9025378,
+        77.5183952
+      ],
+      "nearestVerifiedGraphDistanceMeters": 8.8,
+      "nearestVerifiedGraphPoint": [
+        12.902459,
+        77.5184067
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 79.9,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "provisional_access_point",
+      "routingEligible": false,
+      "note": "Connected only by proximity; the access path has not been surveyed. Manual verification required."
+    },
+    {
+      "locationId": "parking-area",
+      "locationName": "Parking Area",
+      "markerCoordinate": [
+        12.8999364,
+        77.5185896
+      ],
+      "nearestVerifiedGraphDistanceMeters": 4.2,
+      "nearestVerifiedGraphPoint": [
+        12.8999575,
+        77.5185571
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 262.9,
+      "graphNodeId": "node_0013",
+      "accessLinkGeometry": [
+        [
+          12.8999575,
+          77.5185571
+        ],
+        [
+          12.8999364,
+          77.5185896
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker lies on the verified walked network."
+    },
+    {
+      "locationId": "rns-international-school",
+      "locationName": "RNS International School",
+      "markerCoordinate": [
+        12.9002601,
+        77.5171079
+      ],
+      "nearestVerifiedGraphDistanceMeters": 22.2,
+      "nearestVerifiedGraphPoint": [
+        12.9000643,
+        77.5171505
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 311.9,
+      "graphNodeId": null,
+      "accessLinkGeometry": null,
+      "status": "unverified_access_point",
+      "routingEligible": false,
+      "note": "Surveyed marker is more than 20 m from the verified pedestrian graph."
+    },
+    {
+      "locationId": "department-of-bba",
+      "locationName": "Department of BBA",
+      "markerCoordinate": [
+        12.9014126,
+        77.5172735
+      ],
+      "nearestVerifiedGraphDistanceMeters": 5.1,
+      "nearestVerifiedGraphPoint": [
+        12.9013704,
+        77.5172554
+      ],
+      "nearestUnverifiedSegmentDistanceMeters": 223,
+      "graphNodeId": "node_0088",
+      "accessLinkGeometry": [
+        [
+          12.9013704,
+          77.5172554
+        ],
+        [
+          12.9014126,
+          77.5172735
+        ]
+      ],
+      "status": "surveyed_access_point",
+      "routingEligible": true,
+      "note": "Surveyed marker reaches the verified walked network within the 8 m access threshold."
+    }
+  ],
+  "stats": {
+    "gpsPoints": 716,
+    "gpsSegments": 715,
+    "flaggedGpsSegments": 17,
+    "stationaryStops": 20,
+    "simplifiedTraceVertices": 90,
+    "graphNodes": 90,
+    "graphEdges": 98,
+    "verifiedEdges": 95,
+    "unverifiedEdges": 3,
+    "verifiedNetworkLengthMeters": 1925.2,
+    "junctions": 15,
+    "suspiciousIntersections": 2,
+    "endpoints": 2,
+    "verifiedComponents": 1,
+    "isolatedVerifiedNodes": 2,
+    "destinationsAudited": 41,
+    "destinationsWithCoordinates": 34,
+    "destinationsConnected": 16,
+    "destinationsRequiringVerification": 13,
+    "destinationsDisconnected": 5,
+    "destinationsWithoutCoordinates": 7
+  }
+}

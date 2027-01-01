@@ -36,7 +36,7 @@ export default {
           '0 2px 6px rgba(27, 46, 68, 0.1), 0 16px 40px rgba(27, 46, 68, 0.12)',
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', '"Noto Sans Kannada"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['"Sora"', '"Plus Jakarta Sans"', 'sans-serif'],
       },
     },
