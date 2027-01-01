@@ -202,32 +202,95 @@ export function buildManeuverAnnouncement(
   return `In ${distance}, ${lowerFirst(action)}.`;
 }
 
+export interface SpokenDestination {
+  id?: string;
+  name: string;
+}
+
+// Common campus destinations with established Hindi and Kannada names, keyed by location id.
+// Names not listed here are announced with the localized generic word for "your destination"
+// so English names are not read out needlessly in Hindi or Kannada speech.
+const SPOKEN_DESTINATION_NAMES: Record<string, { hi: string; kn: string }> = {
+  'main-gate': { hi: 'मुख्य द्वार', kn: 'ಮುಖ್ಯ ದ್ವಾರ' },
+  library: { hi: 'पुस्तकालय', kn: 'ಗ್ರಂಥಾಲಯ' },
+  canteen: { hi: 'कैंटीन', kn: 'ಕ್ಯಾಂಟೀನ್' },
+  gymnasium: { hi: 'जिम', kn: 'ಜಿಮ್' },
+  washroom: { hi: 'शौचालय', kn: 'ಶೌಚಾಲಯ' },
+  'parking-area': { hi: 'पार्किंग क्षेत्र', kn: 'ಪಾರ್ಕಿಂಗ್ ಪ್ರದೇಶ' },
+  'basketball-court': { hi: 'बास्केटबॉल कोर्ट', kn: 'ಬಾಸ್ಕೆಟ್‌ಬಾಲ್ ಅಂಕಣ' },
+  'shiva-temple': { hi: 'शिव मंदिर', kn: 'ಶಿವ ದೇವಾಲಯ' },
+  'canara-bank': { hi: 'केनरा बैंक', kn: 'ಕೆನರಾ ಬ್ಯಾಂಕ್' },
+  'mba-block': { hi: 'एमबीए ब्लॉक', kn: 'ಎಂಬಿಎ ಬ್ಲಾಕ್' },
+  'it-block-mca': { hi: 'आईटी ब्लॉक', kn: 'ಐಟಿ ಬ್ಲಾಕ್' },
+  'mechanical-block': { hi: 'मैकेनिकल ब्लॉक', kn: 'ಯಾಂತ್ರಿಕ ಬ್ಲಾಕ್' },
+  'administrative-block': { hi: 'प्रशासनिक ब्लॉक', kn: 'ಆಡಳಿತ ಬ್ಲಾಕ್' },
+  'seminar-hall': { hi: 'सेमिनार हॉल', kn: 'ಸೆಮಿನಾರ್ ಹಾಲ್' },
+  'mini-auditorium': { hi: 'मिनी ऑडिटोरियम', kn: 'ಮಿನಿ ಆಡಿಟೋರಿಯಮ್' },
+  'boys-hostel': { hi: 'बॉयज़ हॉस्टल', kn: 'ಬಾಲಕರ ಹಾಸ್ಟೆಲ್' },
+  'girls-hostel': { hi: 'गर्ल्स हॉस्टल', kn: 'ಬಾಲಕಿಯರ ಹಾಸ್ಟೆಲ್' },
+  'academic-block-1': { hi: 'शैक्षणिक ब्लॉक 1', kn: 'ಶೈಕ್ಷಣಿಕ ಬ್ಲಾಕ್ 1' },
+  'academic-block-2': { hi: 'शैक्षणिक ब्लॉक 2', kn: 'ಶೈಕ್ಷಣಿಕ ಬ್ಲಾಕ್ 2' },
+  'academic-block-3': { hi: 'शैक्षणिक ब्लॉक 3', kn: 'ಶೈಕ್ಷಣಿಕ ಬ್ಲಾಕ್ 3' },
+  'academic-block-4': { hi: 'शैक्षणिक ब्लॉक 4', kn: 'ಶೈಕ್ಷಣಿಕ ಬ್ಲಾಕ್ 4' },
+  'academic-block-5': { hi: 'शैक्षणिक ब्लॉक 5', kn: 'ಶೈಕ್ಷಣಿಕ ಬ್ಲಾಕ್ 5' },
+  'first-grade-college': { hi: 'प्रथम श्रेणी कॉलेज', kn: 'ಪ್ರಥಮ ದರ್ಜೆ ಕಾಲೇಜು' },
+  'pu-college': { hi: 'पीयू कॉलेज', kn: 'ಪಿಯು ಕಾಲೇಜು' },
+  'student-activity-centre': { hi: 'छात्र गतिविधि केंद्र', kn: 'ವಿದ್ಯಾರ್ಥಿ ಚಟುವಟಿಕೆ ಕೇಂದ್ರ' },
+  'gallery-area': { hi: 'गैलरी क्षेत्र', kn: 'ಗ್ಯಾಲರಿ ಪ್ರದೇಶ' },
+  'centre-of-excellence': { hi: 'सेंटर ऑफ एक्सीलेंस', kn: 'ಸೆಂಟರ್ ಆಫ್ ಎಕ್ಸಲೆನ್ಸ್' },
+};
+
+export function getSpokenDestinationName(
+  destination: SpokenDestination,
+  language: VoiceLanguage
+): string | null {
+  if (language === 'en') return destination.name;
+  if (!destination.id) return null;
+  return SPOKEN_DESTINATION_NAMES[destination.id]?.[language] ?? null;
+}
+
 export function buildNavigationStartAnnouncement(
   route: WalkingRoute,
-  destinationName: string,
+  destination: SpokenDestination,
   language: VoiceLanguage
 ): string {
   const firstStep = route.steps[0];
   const firstInstruction = firstStep ? getLocalizedStepInstruction(firstStep, language) : '';
   const distance = formatVoiceDistance(route.distanceMeters, language);
   const duration = formatSpokenDuration(route.durationSeconds, language);
+  const spokenName = getSpokenDestinationName(destination, language);
 
   if (language === 'hi') {
-    return `${destinationName} तक पैदल नेविगेशन शुरू हो रहा है। ${distance} चलना है, लगभग ${duration}। ${firstInstruction}।`;
+    const lead = spokenName
+      ? `${spokenName} तक पैदल नेविगेशन शुरू हो रहा है।`
+      : 'आपके गंतव्य तक पैदल नेविगेशन शुरू हो रहा है।';
+    return `${lead} ${distance} चलना है, लगभग ${duration}। ${firstInstruction}।`;
   }
   if (language === 'kn') {
-    return `${destinationName} ಗೆ ನಡಿಗೆ ಮಾರ್ಗದರ್ಶನ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ. ${distance} ನಡೆಯಬೇಕು, ಸುಮಾರು ${duration}. ${firstInstruction}.`;
+    const lead = spokenName
+      ? `${spokenName} ಗೆ ನಡಿಗೆ ಮಾರ್ಗದರ್ಶನ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ.`
+      : 'ನಿಮ್ಮ ಗಮ್ಯಸ್ಥಾನಕ್ಕೆ ನಡಿಗೆ ಮಾರ್ಗದರ್ಶನ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ.';
+    return `${lead} ${distance} ನಡೆಯಬೇಕು, ಸುಮಾರು ${duration}. ${firstInstruction}.`;
   }
-  return `Starting walking navigation to ${destinationName}. ${distance} walk, about ${duration}. ${firstInstruction}.`;
+  return `Starting walking navigation to ${destination.name}. ${distance} walk, about ${duration}. ${firstInstruction}.`;
 }
 
 export function buildArrivalAnnouncement(
-  destinationName: string,
+  destination: SpokenDestination,
   language: VoiceLanguage
 ): string {
-  if (language === 'hi') return `आप ${destinationName} पहुंच गए हैं।`;
-  if (language === 'kn') return `ನೀವು ${destinationName} ತಲುಪಿದ್ದೀರಿ.`;
-  return `You have arrived at ${destinationName}.`;
+  const spokenName = getSpokenDestinationName(destination, language);
+  if (language === 'hi') {
+    return spokenName
+      ? `आप ${spokenName} पहुंच गए हैं।`
+      : 'आप अपने गंतव्य पर पहुंच गए हैं।';
+  }
+  if (language === 'kn') {
+    return spokenName
+      ? `ನೀವು ${spokenName} ತಲುಪಿದ್ದೀರಿ.`
+      : 'ನೀವು ನಿಮ್ಮ ಗಮ್ಯಸ್ಥಾನ ತಲುಪಿದ್ದೀರಿ.';
+  }
+  return `You have arrived at ${destination.name}.`;
 }
 
 export function buildRerouteAnnouncement(language: VoiceLanguage): string {

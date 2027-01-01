@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CampuswayLocation } from '@/data/campusway-navigation';
+import { useLanguage } from '@/i18n/LanguageContext';
+import type { MessageDescriptor } from '@/i18n/message';
+import { formatMessage } from '@/i18n/translations';
 import { evaluateRouteProgress, haversineMeters } from './geo';
 import { resolveWalkingRoute } from './route-service';
 import {
@@ -20,6 +23,12 @@ const OFF_ROUTE_CONFIRMATIONS = 2;
 const REROUTE_COOLDOWN_MS = 15_000;
 const REROUTE_MIN_MOVEMENT_METERS = 15;
 const VOICE_ANNOUNCE_DISTANCE_METERS = 30;
+
+const POSITIVE_NOTICE_KEYS = new Set([
+  'nav.notice.rerouting',
+  'nav.notice.routeUpdated',
+  'nav.notice.arrived',
+]);
 
 interface UseWalkingNavigationOptions {
   destination: CampuswayLocation | undefined;
@@ -42,6 +51,7 @@ export interface WalkingNavigationController {
   isArrived: boolean;
   isRerouting: boolean;
   navigationNotice: string;
+  navigationNoticePositive: boolean;
   progress: RouteProgress | null;
   requestRoute: () => Promise<void>;
   startNavigation: () => void;
@@ -73,14 +83,16 @@ export function useWalkingNavigation({
   stopSpeaking,
   ensureGps,
 }: UseWalkingNavigationOptions): WalkingNavigationController {
+  const { lang } = useLanguage();
   const [route, setRoute] = useState<WalkingRoute | null>(null);
   const [routeRequested, setRouteRequested] = useState(false);
-  const [routeMessage, setRouteMessage] = useState('');
+  const [routeMessageDescriptor, setRouteMessageDescriptor] = useState<MessageDescriptor | null>(null);
   const [isRequestingRoute, setIsRequestingRoute] = useState(false);
   const [navigationActive, setNavigationActive] = useState(false);
   const [isArrived, setIsArrived] = useState(false);
   const [isRerouting, setIsRerouting] = useState(false);
-  const [navigationNotice, setNavigationNotice] = useState('');
+  const [navigationNoticeDescriptor, setNavigationNoticeDescriptor] =
+    useState<MessageDescriptor | null>(null);
   const [progress, setProgress] = useState<RouteProgress | null>(null);
 
   const latestRef = useRef({
@@ -90,6 +102,7 @@ export function useWalkingNavigation({
     userPosition,
     voiceLanguage,
     voiceMuted,
+    lang,
     speak,
     stopSpeaking,
     ensureGps,
@@ -103,6 +116,7 @@ export function useWalkingNavigation({
       userPosition,
       voiceLanguage,
       voiceMuted,
+      lang,
       speak,
       stopSpeaking,
       ensureGps,
@@ -145,12 +159,12 @@ export function useWalkingNavigation({
 
     setRoute(null);
     setRouteRequested(false);
-    setRouteMessage('');
+    setRouteMessageDescriptor(null);
     setIsRequestingRoute(false);
     setNavigationActive(false);
     setIsArrived(false);
     setIsRerouting(false);
-    setNavigationNotice('');
+    setNavigationNoticeDescriptor(null);
     setProgress(null);
     stopSpeaking();
   }, [destinationId, originKey, stopSpeaking]);
@@ -169,12 +183,12 @@ export function useWalkingNavigation({
 
     setRoute(null);
     setRouteRequested(false);
-    setRouteMessage('');
+    setRouteMessageDescriptor(null);
     setIsRequestingRoute(false);
     setNavigationActive(false);
     setIsArrived(false);
     setIsRerouting(false);
-    setNavigationNotice('');
+    setNavigationNoticeDescriptor(null);
     setProgress(null);
     stopSpeaking();
   }, [stopSpeaking]);
@@ -197,20 +211,18 @@ export function useWalkingNavigation({
 
     setRouteRequested(true);
     setRoute(null);
-    setRouteMessage('');
+    setRouteMessageDescriptor(null);
     setIsRequestingRoute(true);
     setNavigationActive(false);
     setIsArrived(false);
     setIsRerouting(false);
-    setNavigationNotice('');
+    setNavigationNoticeDescriptor(null);
     setProgress(null);
     stopSpeaking();
 
     if (!currentDestination || !destinationCoordinate) {
       setIsRequestingRoute(false);
-      setRouteMessage(
-        'This destination has no surveyed GPS point, so no verified route is available. Choose a destination with a surveyed GPS point.'
-      );
+      setRouteMessageDescriptor({ key: 'nav.error.destinationNoGps' });
       return;
     }
 
@@ -219,23 +231,19 @@ export function useWalkingNavigation({
       originCoordinate = latest.userPosition?.coordinate ?? null;
       if (!originCoordinate) {
         setIsRequestingRoute(false);
-        setRouteMessage(
-          'Turn on live GPS so the route can start from your current position. No verified route can be requested from your location yet.'
-        );
+        setRouteMessageDescriptor({ key: 'nav.error.gpsNeeded' });
         return;
       }
     } else {
       originCoordinate = coordinateOf(latest.originLocation);
       if (!originCoordinate) {
         setIsRequestingRoute(false);
-        setRouteMessage(
-          'The starting point has no surveyed GPS point, so no verified route is available. Choose a starting point with a surveyed GPS point.'
-        );
+        setRouteMessageDescriptor({ key: 'nav.error.originNoGps' });
         return;
       }
       if (latest.originLocation?.id === currentDestination.id) {
         setIsRequestingRoute(false);
-        setRouteMessage('Choose a different starting point and destination.');
+        setRouteMessageDescriptor({ key: 'nav.error.sameOriginDestination' });
         return;
       }
     }
@@ -253,14 +261,12 @@ export function useWalkingNavigation({
       if (requestId !== requestIdRef.current) return;
       routeRef.current = resolution.route;
       setRoute(resolution.route);
-      setRouteMessage(resolution.message);
+      setRouteMessageDescriptor(resolution.message);
     } catch {
       if (requestId !== requestIdRef.current) return;
       routeRef.current = null;
       setRoute(null);
-      setRouteMessage(
-        'We could not check a walking route right now. Check your connection and try again.'
-      );
+      setRouteMessageDescriptor({ key: 'nav.error.routeCheckFailed' });
     } finally {
       if (requestId === requestIdRef.current) setIsRequestingRoute(false);
     }
@@ -282,7 +288,7 @@ export function useWalkingNavigation({
 
     setIsRerouting(false);
     setIsArrived(false);
-    setNavigationNotice('');
+    setNavigationNoticeDescriptor(null);
     setNavigationActive(true);
     setProgress(
       latest.userPosition
@@ -300,7 +306,7 @@ export function useWalkingNavigation({
       latest.speak(
         buildNavigationStartAnnouncement(
           currentRoute,
-          latest.destination.name,
+          { id: latest.destination.id, name: latest.destination.name },
           latest.voiceLanguage
         )
       );
@@ -317,7 +323,7 @@ export function useWalkingNavigation({
     setNavigationActive(false);
     setIsRerouting(false);
     setIsArrived(false);
-    setNavigationNotice('');
+    setNavigationNoticeDescriptor(null);
     setProgress(null);
     stopSpeaking();
   }, [stopSpeaking]);
@@ -343,7 +349,7 @@ export function useWalkingNavigation({
       const generation = navigationGenerationRef.current;
       isReroutingRef.current = true;
       setIsRerouting(true);
-      setNavigationNotice('Off route. Recalculating from your current location…');
+      setNavigationNoticeDescriptor({ key: 'nav.notice.rerouting' });
 
       try {
         const resolution = await resolveWalkingRoute({
@@ -363,13 +369,13 @@ export function useWalkingNavigation({
         lastRerouteOriginRef.current = position.coordinate;
 
         if (!resolution.route) {
-          setNavigationNotice(resolution.message);
+          setNavigationNoticeDescriptor(resolution.message);
           return;
         }
 
         routeRef.current = resolution.route;
         setRoute(resolution.route);
-        setRouteMessage(resolution.message);
+        setRouteMessageDescriptor(resolution.message);
         offRouteCountRef.current = 0;
         spokenStepIdsRef.current.clear();
         setProgress(
@@ -379,7 +385,7 @@ export function useWalkingNavigation({
             position.accuracyMeters
           )
         );
-        setNavigationNotice('Route updated from your current location.');
+        setNavigationNoticeDescriptor({ key: 'nav.notice.routeUpdated' });
 
         if (!latest.voiceMuted) {
           const firstStep = resolution.route.steps[0];
@@ -396,9 +402,7 @@ export function useWalkingNavigation({
         if (generation === navigationGenerationRef.current) {
           lastRerouteAtRef.current = Date.now();
           lastRerouteOriginRef.current = position.coordinate;
-          setNavigationNotice(
-            'Could not recalculate a verified route right now. Follow the current route back or try again.'
-          );
+          setNavigationNoticeDescriptor({ key: 'nav.notice.rerouteFailed' });
         }
       } finally {
         if (generation === navigationGenerationRef.current) {
@@ -431,10 +435,20 @@ export function useWalkingNavigation({
         setNavigationActive(false);
         setIsArrived(true);
         const destinationName =
-          latest.destination?.name ?? route.destinationName ?? 'your destination';
-        setNavigationNotice(`Arrived at ${destinationName}.`);
+          latest.destination?.name ??
+          route.destinationName ??
+          formatMessage({ key: 'nav.yourDestination' }, latest.lang);
+        setNavigationNoticeDescriptor({
+          key: 'nav.notice.arrived',
+          params: { destination: destinationName },
+        });
         if (!latest.voiceMuted) {
-          latest.speak(buildArrivalAnnouncement(destinationName, latest.voiceLanguage));
+          latest.speak(
+            buildArrivalAnnouncement(
+              { id: latest.destination?.id, name: destinationName },
+              latest.voiceLanguage
+            )
+          );
         }
       }
       return;
@@ -447,7 +461,9 @@ export function useWalkingNavigation({
       }
     } else {
       offRouteCountRef.current = 0;
-      setNavigationNotice((current) => (current.startsWith('Off route') ? '' : current));
+      setNavigationNoticeDescriptor((current) =>
+        current?.key === 'nav.notice.rerouting' ? null : current
+      );
     }
 
     if (
@@ -473,12 +489,15 @@ export function useWalkingNavigation({
   return {
     route,
     routeRequested,
-    routeMessage,
+    routeMessage: formatMessage(routeMessageDescriptor, lang),
     isRequestingRoute,
     navigationActive,
     isArrived,
     isRerouting,
-    navigationNotice,
+    navigationNotice: formatMessage(navigationNoticeDescriptor, lang),
+    navigationNoticePositive: Boolean(
+      navigationNoticeDescriptor && POSITIVE_NOTICE_KEYS.has(navigationNoticeDescriptor.key)
+    ),
     progress,
     requestRoute,
     startNavigation,

@@ -22,12 +22,11 @@ export default function ExplorePage() {
   const [showTrace, setShowTrace] = useState(true);
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
   const [recenterToken, setRecenterToken] = useState(0);
-  const [voiceLanguage, setVoiceLanguage] = useState<VoiceLanguage>(lang);
+  const [voiceLanguageOverride, setVoiceLanguageOverride] = useState<VoiceLanguage | null>(null);
   const [voiceMuted, setVoiceMuted] = useState(false);
 
-  useEffect(() => {
-    setVoiceLanguage(lang);
-  }, [lang]);
+  const voiceLanguage = voiceLanguageOverride ?? lang;
+  const voiceFollowsAppLanguage = voiceLanguageOverride === null;
 
   const places = useMemo(() => createCampusSearchPlaces(), []);
   const searchMatches = useMemo(() => resolveCampusLocations(query, places), [places, query]);
@@ -44,11 +43,12 @@ export default function ExplorePage() {
 
   const {
     position: userPosition,
-    error: locationError,
+    errorCode: locationErrorCode,
     isWatching,
     startWatch,
     toggleWatch,
   } = useGeolocationWatch();
+  const locationErrorMessage = locationErrorCode ? t(`nav.gps.${locationErrorCode}`) : '';
   const {
     isSupported: voiceSupported,
     speak,
@@ -68,8 +68,8 @@ export default function ExplorePage() {
 
   const { navigationActive, stopNavigation } = nav;
   useEffect(() => {
-    if (navigationActive && locationError) stopNavigation();
-  }, [locationError, navigationActive, stopNavigation]);
+    if (navigationActive && locationErrorCode) stopNavigation();
+  }, [locationErrorCode, navigationActive, stopNavigation]);
 
   const setDestination = (locationId?: string) => {
     const next = new URLSearchParams(searchParams);
@@ -117,11 +117,11 @@ export default function ExplorePage() {
       <section className="page-shell grid gap-6 py-7 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8 lg:py-10">
         <div className="min-w-0">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-navy-800">Campus map &amp; walking directions</p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-navy-600" aria-label="Map legend">
-              <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full bg-teal-600" /> Campus point</span>
-              <span className="inline-flex items-center gap-2"><span className="h-0.5 w-5 rounded-full bg-teal-700" /> Walking route</span>
-              <span className="inline-flex items-center gap-2"><span className="h-0.5 w-5 border-t-2 border-dashed border-amber-600" /> Provisional survey trace — not routed</span>
+            <p className="text-sm font-semibold text-navy-800">{t('explore.mapHeading')}</p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-navy-600" aria-label={t('explore.legend')}>
+              <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full bg-teal-600" /> {t('explore.legendCampusPoint')}</span>
+              <span className="inline-flex items-center gap-2"><span className="h-0.5 w-5 rounded-full bg-teal-700" /> {t('explore.legendRoute')}</span>
+              <span className="inline-flex items-center gap-2"><span className="h-0.5 w-5 border-t-2 border-dashed border-amber-600" /> {t('explore.legendTrace')}</span>
             </div>
           </div>
 
@@ -144,10 +144,10 @@ export default function ExplorePage() {
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-navy-100 bg-white px-4 py-3">
             <label className="inline-flex items-center gap-2 text-sm text-navy-700">
               <input type="checkbox" checked={showTrace} onChange={(event) => setShowTrace(event.target.checked)} className="size-4 accent-amber-600" />
-              Show provisional survey trace
+              {t('explore.showTrace')}
             </label>
             <p className="max-w-2xl text-xs leading-relaxed text-navy-500">
-              The recorded walk stays visible as an unverified trace and is never turned into a route. Routing uses Mapbox walking directions or the existing verified CampusWay pedestrian graph only.
+              {t('explore.traceNote')}
             </p>
           </div>
 
@@ -156,14 +156,14 @@ export default function ExplorePage() {
               <MapPin size={18} className="mt-0.5 shrink-0 text-teal-700" aria-hidden="true" />
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-navy-900">{destination.name}</p>
-                <p className="mt-1 text-sm text-navy-700">{destination.category}</p>
+                <p className="mt-1 text-sm text-navy-700">{getCampuswayCategoryName(destination.category, lang)}</p>
                 <p className="mt-2 text-xs leading-relaxed text-navy-600">
                   {destination.latitude === null
-                    ? destination.planDescription ?? 'This destination is named on the campus plan, but no GPS point was supplied.'
-                    : 'This pin is based on a surveyed waypoint. The exact entrance has not been field-verified.'}
+                    ? destination.planDescription ?? t('explore.destinationNoGps')
+                    : t('explore.destinationSurveyNote')}
                 </p>
               </div>
-              <button type="button" onClick={() => setDestination()} className="rounded-full p-1.5 text-navy-500 hover:bg-teal-100" aria-label="Clear destination">
+              <button type="button" onClick={() => setDestination()} className="rounded-full p-1.5 text-navy-500 hover:bg-teal-100" aria-label={t('explore.clearDestination')}>
                 <X size={16} />
               </button>
             </section>
@@ -178,12 +178,14 @@ export default function ExplorePage() {
               isArrived={nav.isArrived}
               isRerouting={nav.isRerouting}
               navigationNotice={nav.navigationNotice}
+              navigationNoticePositive={nav.navigationNoticePositive}
               progress={nav.progress}
               hasUserPosition={Boolean(userPosition)}
               voiceLanguage={voiceLanguage}
+              voiceFollowsAppLanguage={voiceFollowsAppLanguage}
               voiceMuted={voiceMuted}
               voiceSupported={voiceSupported}
-              onVoiceLanguageChange={setVoiceLanguage}
+              onVoiceLanguageChange={setVoiceLanguageOverride}
               onToggleVoice={() => setVoiceMuted((current) => !current)}
               onStartNavigation={nav.startNavigation}
               onStopNavigation={nav.stopNavigation}
@@ -195,7 +197,7 @@ export default function ExplorePage() {
         <aside className="flex flex-col gap-5">
           <section className="rounded-2xl border border-navy-100 bg-white p-5 shadow-card" aria-labelledby="campus-search-title">
             <h2 id="campus-search-title" className="text-sm font-semibold text-navy-900">{t('explore.search')}</h2>
-            <p className="mt-1 text-xs leading-relaxed text-navy-500">Search common names or abbreviations; each result points to one canonical destination.</p>
+            <p className="mt-1 text-xs leading-relaxed text-navy-500">{t('explore.searchHint')}</p>
             <div className="relative mt-3">
               <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-navy-400" aria-hidden="true" />
               <input
@@ -204,11 +206,11 @@ export default function ExplorePage() {
                 onKeyDown={handleSearchKeyDown}
                 placeholder={t('explore.searchPlaceholder')}
                 className="input-field pl-10"
-                aria-label="Search campus destinations"
+                aria-label={t('explore.searchAria')}
               />
             </div>
             {query.trim() && (
-              <ul className="mt-3 max-h-56 overflow-y-auto" aria-label="Search results">
+              <ul className="mt-3 max-h-56 overflow-y-auto" aria-label={t('explore.searchResults')}>
                 {searchMatches.map((match) => (
                   <li key={match.place.id} className="border-b border-navy-100 last:border-0">
                     <button type="button" onClick={() => selectSearchResult(match.place.id)} className={`w-full rounded-lg px-3 py-3 text-left transition hover:bg-teal-50 ${destination?.id === match.place.id ? 'bg-teal-50' : ''}`}>
@@ -216,7 +218,7 @@ export default function ExplorePage() {
                         <span className="block text-xs font-semibold text-teal-800">{match.matchedAlias} → {match.resolvedDestination}</span>
                       )}
                       <span className="block text-sm font-semibold text-navy-900">{match.place.name}</span>
-                      <span className="mt-1 block text-xs text-navy-500">{match.place.kind === 'survey' ? 'Surveyed map point' : 'Named on campus plan · no GPS point'}</span>
+                      <span className="mt-1 block text-xs text-navy-500">{match.place.kind === 'survey' ? t('explore.surveyedPoint') : t('explore.planNamedNoGps')}</span>
                     </button>
                   </li>
                 ))}
@@ -237,21 +239,17 @@ export default function ExplorePage() {
             <h2 id="route-planner-title" className="flex items-center gap-2 text-sm font-semibold text-navy-900">
               <Navigation size={15} className="text-teal-600" aria-hidden="true" /> {t('explore.plan')}
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-navy-600">
-              Walking routes use Mapbox Directions (walking profile) when suitable for campus endpoints, then the existing verified CampusWay pedestrian graph. Unverified survey edges are never used for routing.
-            </p>
-            <label className="mt-4 block text-xs font-semibold text-navy-600" htmlFor="route-origin">Starting point</label>
+            <p className="mt-2 text-xs leading-relaxed text-navy-600">{t('explore.planCopy')}</p>
+            <label className="mt-4 block text-xs font-semibold text-navy-600" htmlFor="route-origin">{t('explore.startingPoint')}</label>
             <select id="route-origin" value={originId} onChange={(event) => setOriginId(event.target.value)} className="input-field mt-2">
-              <option value={CURRENT_LOCATION}>My current GPS location</option>
+              <option value={CURRENT_LOCATION}>{t('explore.myGps')}</option>
               {mappedLocations.map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
             </select>
             {originIsCurrentLocation && !userPosition && (
-              <p className="mt-2 text-xs leading-relaxed text-navy-500">
-                Turn on live GPS before requesting a route from your current position.
-              </p>
+              <p className="mt-2 text-xs leading-relaxed text-navy-500">{t('explore.gpsNeededHint')}</p>
             )}
             <div className="mt-4 flex items-center justify-between gap-2">
-              <label className="block text-xs font-semibold text-navy-600" htmlFor="route-destination">Destination</label>
+              <label className="block text-xs font-semibold text-navy-600" htmlFor="route-destination">{t('explore.destinationLabel')}</label>
               <button
                 type="button"
                 disabled={!destination || originId === CURRENT_LOCATION}
@@ -262,14 +260,14 @@ export default function ExplorePage() {
                   setOriginId(nextOriginId);
                 }}
                 className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-50 disabled:cursor-not-allowed disabled:text-navy-300"
-                aria-label="Swap starting point and destination"
-                title={originId === CURRENT_LOCATION ? 'Choose a campus starting point to swap' : undefined}
+                aria-label={t('explore.swapAria')}
+                title={originId === CURRENT_LOCATION ? t('explore.swapTitle') : undefined}
               >
-                <ArrowDownUp size={14} aria-hidden="true" /> Swap
+                <ArrowDownUp size={14} aria-hidden="true" /> {t('explore.swap')}
               </button>
             </div>
             <select id="route-destination" value={destination?.id ?? ''} onChange={(event) => setDestination(event.target.value || undefined)} className="input-field mt-2">
-              <option value="">Choose a destination</option>
+              <option value="">{t('explore.chooseDestination')}</option>
               {CAMPUSWAY_LOCATIONS.map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
             </select>
             <div className="mt-3 flex gap-2">
@@ -279,11 +277,11 @@ export default function ExplorePage() {
                 disabled={!destination || nav.isRequestingRoute}
                 className="min-w-0 flex-1 rounded-xl bg-teal-600 py-3 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:bg-navy-200 disabled:text-navy-500"
               >
-                {nav.isRequestingRoute ? 'Finding walking route…' : 'Get walking route'}
+                {nav.isRequestingRoute ? t('explore.findingRoute') : t('explore.getRoute')}
               </button>
-              <button type="button" onClick={handleResetPlanner} className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy-200 px-3 py-3 text-sm font-semibold text-navy-700 transition hover:border-teal-400 hover:bg-teal-50" aria-label="Reset route planner">
+              <button type="button" onClick={handleResetPlanner} className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy-200 px-3 py-3 text-sm font-semibold text-navy-700 transition hover:border-teal-400 hover:bg-teal-50" aria-label={t('explore.resetPlanner')}>
                 <RotateCcw size={16} aria-hidden="true" />
-                Reset
+                {t('explore.reset')}
               </button>
             </div>
             <div className="mt-5 border-t border-navy-100 pt-4">
@@ -293,36 +291,36 @@ export default function ExplorePage() {
                 className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition ${isWatching ? 'border-teal-400 bg-teal-50 text-teal-900 hover:bg-teal-100' : 'border-navy-200 text-navy-800 hover:border-teal-400 hover:bg-teal-50'}`}
               >
                 <LocateFixed size={16} aria-hidden="true" />
-                {isWatching ? 'Stop live GPS' : 'Use live GPS location'}
+                {isWatching ? t('explore.stopGps') : t('explore.useGps')}
               </button>
               {isWatching && (
                 <p className="mt-2 text-xs leading-relaxed text-teal-800" role="status">
                   {userPosition
-                    ? `Live GPS active · ±${Math.round(userPosition.accuracyMeters)} m accuracy.`
-                    : 'Waiting for a GPS fix…'}
+                    ? t('explore.gpsActive', { accuracy: Math.round(userPosition.accuracyMeters) })
+                    : t('explore.gpsWaiting')}
                 </p>
               )}
-              <p className="mt-2 text-xs leading-relaxed text-navy-500">Your position is requested only after you activate GPS and is kept in this browser session.</p>
+              <p className="mt-2 text-xs leading-relaxed text-navy-500">{t('explore.gpsPrivacy')}</p>
               {userPosition && (
                 <button type="button" onClick={() => setRecenterToken((current) => current + 1)} className="mt-2 w-full rounded-xl bg-navy-50 px-4 py-2.5 text-sm font-semibold text-navy-700 hover:bg-navy-100">
-                  Recenter map on me
+                  {t('explore.recenter')}
                 </button>
               )}
-              {locationError && <p className="mt-2 text-xs text-red-700" role="alert">{locationError}</p>}
+              {locationErrorMessage && <p className="mt-2 text-xs text-red-700" role="alert">{locationErrorMessage}</p>}
             </div>
           </section>
 
           <section className="rounded-2xl border border-navy-100 bg-white p-5 shadow-card" aria-labelledby="campus-list-title">
             <div className="flex items-center justify-between gap-3">
-              <h2 id="campus-list-title" className="text-sm font-semibold text-navy-900">Campus locations</h2>
-              <span className="text-xs text-navy-500">{visibleLocations.length} destinations</span>
+              <h2 id="campus-list-title" className="text-sm font-semibold text-navy-900">{t('explore.campusLocations')}</h2>
+              <span className="text-xs text-navy-500">{t('explore.destinationsCount', { count: visibleLocations.length })}</span>
             </div>
             <ul className="mt-3 max-h-64 overflow-y-auto pr-1">
               {visibleLocations.map((location) => (
                 <li key={location.id} className="border-b border-navy-100 last:border-0">
                   <button type="button" onClick={() => setDestination(location.id)} aria-pressed={destination?.id === location.id} className={`w-full rounded-lg px-3 py-3 text-left transition hover:bg-teal-50 ${destination?.id === location.id ? 'bg-teal-50' : ''}`}>
                     <span className="block text-sm font-medium text-navy-900">{location.name}</span>
-                    <span className="mt-1 block text-xs text-navy-500">{location.latitude === null ? 'Campus plan name · no GPS point' : location.category}</span>
+                    <span className="mt-1 block text-xs text-navy-500">{location.latitude === null ? t('explore.planNameNoGps') : getCampuswayCategoryName(location.category, lang)}</span>
                   </button>
                 </li>
               ))}

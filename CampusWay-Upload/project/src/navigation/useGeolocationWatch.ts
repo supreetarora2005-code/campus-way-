@@ -2,50 +2,58 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { bearingDegrees, haversineMeters } from './geo';
 import type { Coordinate, UserPosition } from './types';
 
+export type GeolocationErrorCode =
+  | 'unsupported'
+  | 'permission_denied'
+  | 'position_unavailable'
+  | 'timeout'
+  | 'unknown';
+
 interface RawPosition {
   coordinate: Coordinate;
   timestamp: number;
 }
 
-function describeGeolocationError(error: GeolocationPositionError): string {
-  if (error.code === error.PERMISSION_DENIED) {
-    return 'Location permission was denied. Allow GPS access in your browser settings to use live navigation.';
-  }
-  if (error.code === error.POSITION_UNAVAILABLE) {
-    return 'Your location is unavailable right now. Move to an open area or try again.';
-  }
-  if (error.code === error.TIMEOUT) {
-    return 'Getting your location timed out. Try again.';
-  }
-  return 'Live GPS is unavailable right now. Try again.';
+function errorCodeFor(error: GeolocationPositionError): GeolocationErrorCode {
+  if (error.code === 1) return 'permission_denied';
+  if (error.code === 2) return 'position_unavailable';
+  if (error.code === 3) return 'timeout';
+  return 'unknown';
 }
 
 export function useGeolocationWatch() {
   const [position, setPosition] = useState<UserPosition | null>(null);
-  const [error, setError] = useState('');
+  const [errorCode, setErrorCode] = useState<GeolocationErrorCode | null>(null);
   const [isWatching, setIsWatching] = useState(false);
   const watchIdRef = useRef<number | null>(null);
   const previousRawRef = useRef<RawPosition | null>(null);
 
-  const stopWatch = useCallback(() => {
+  const clearWatch = useCallback(() => {
     if (watchIdRef.current !== null) {
       navigator.geolocation.clearWatch(watchIdRef.current);
       watchIdRef.current = null;
     }
+  }, []);
+
+  const stopWatch = useCallback(() => {
+    clearWatch();
     previousRawRef.current = null;
     setIsWatching(false);
     setPosition(null);
-    setError('');
-  }, []);
+    setErrorCode(null);
+  }, [clearWatch]);
 
   const startWatch = useCallback(() => {
     if (watchIdRef.current !== null) return;
     if (!('geolocation' in navigator)) {
-      setError('Live GPS is not supported in this browser.');
+      previousRawRef.current = null;
+      setPosition(null);
+      setIsWatching(false);
+      setErrorCode('unsupported');
       return;
     }
 
-    setError('');
+    setErrorCode(null);
     setIsWatching(true);
 
     watchIdRef.current = navigator.geolocation.watchPosition(
@@ -86,15 +94,14 @@ export function useGeolocationWatch() {
           timestamp,
         });
         setIsWatching(true);
-        setError('');
+        setErrorCode(null);
       },
       (geoError) => {
-        setError(describeGeolocationError(geoError));
+        clearWatch();
+        previousRawRef.current = null;
+        setPosition(null);
         setIsWatching(false);
-        if (watchIdRef.current !== null) {
-          navigator.geolocation.clearWatch(watchIdRef.current);
-          watchIdRef.current = null;
-        }
+        setErrorCode(errorCodeFor(geoError));
       },
       {
         enableHighAccuracy: true,
@@ -102,7 +109,7 @@ export function useGeolocationWatch() {
         timeout: 15_000,
       }
     );
-  }, []);
+  }, [clearWatch]);
 
   const toggleWatch = useCallback(() => {
     if (watchIdRef.current !== null) stopWatch();
@@ -120,7 +127,7 @@ export function useGeolocationWatch() {
 
   return {
     position,
-    error,
+    errorCode,
     isWatching,
     startWatch,
     stopWatch,

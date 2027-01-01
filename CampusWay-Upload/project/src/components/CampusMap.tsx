@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
-import type { FeatureCollection } from 'geojson';
+import 'mapbox-gl/dist/mapbox-gl.css';
 import type { CampuswayLocation } from '@/data/campusway-navigation';
 import { CAMPUSWAY_SURVEY_TRACE } from '@/data/campusway-navigation';
 import { getCategoryName, type VerifiedCampusLocation } from '@/data/verified-campus';
 import { getCampuswayCategoryName } from '@/data/campusway-navigation';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useLanguage } from '@/i18n/LanguageContext';
 import type { RouteSource } from '@/navigation/types';
 
@@ -16,10 +17,10 @@ function getCategoryLabel(location: MapLocation, language: Parameters<typeof get
     : getCategoryName(location.category, language);
 }
 
-function getPinNote(location: MapLocation) {
+function getPinNote(location: MapLocation, translate: (key: string) => string) {
   return 'coordinateStatus' in location
-    ? 'Surveyed map point. The building entrance and pedestrian connection have not been field-verified.'
-    : 'Verified campus coordinate.';
+    ? translate('map.pinSurveyNote')
+    : translate('map.pinVerifiedNote');
 }
 
 export type MapPoint = [number, number];
@@ -76,14 +77,23 @@ const traceBounds: [[number, number], [number, number]] = [
 ];
 const campusCenter: [number, number] = [(traceExtent.minLon + traceExtent.maxLon) / 2, (traceExtent.minLat + traceExtent.maxLat) / 2];
 
-function emptyFeatureCollection(): FeatureCollection {
+interface LineFeatureCollection {
+  type: 'FeatureCollection';
+  features: Array<{
+    type: 'Feature';
+    properties: Record<string, string | number>;
+    geometry: { type: 'LineString'; coordinates: [number, number][] };
+  }>;
+}
+
+function emptyFeatureCollection(): LineFeatureCollection {
   return { type: 'FeatureCollection', features: [] };
 }
 
 function lineFeatureCollection(
   coordinates: MapPoint[] | null | undefined,
   properties: Record<string, string | number> = {}
-): FeatureCollection {
+): LineFeatureCollection {
   if (!coordinates || coordinates.length < 2) return emptyFeatureCollection();
   return {
     type: 'FeatureCollection',
@@ -100,8 +110,55 @@ function lineFeatureCollection(
   };
 }
 
-function surveyTraceFeature(): FeatureCollection {
+function surveyTraceFeature(): LineFeatureCollection {
   return lineFeatureCollection(tracePositions, { kind: 'provisional_survey_trace' });
+}
+
+// Terrain and building extrusions are only needed after the user opens 3D mode,
+// so both are added on demand instead of during initial map load.
+function ensureThreeDimensionalLayers(map: mapboxgl.Map): void {
+  if (!map.getSource(DEM_SOURCE_ID)) {
+    map.addSource(DEM_SOURCE_ID, {
+      type: 'raster-dem',
+      url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
+      tileSize: 512,
+      maxzoom: 14,
+    });
+  }
+
+  if (!map.getLayer(BUILDINGS_LAYER_ID) && map.getSource('composite')) {
+    map.addLayer({
+      id: BUILDINGS_LAYER_ID,
+      source: 'composite',
+      'source-layer': 'building',
+      filter: ['==', ['geometry-type'], 'Polygon'],
+      type: 'fill-extrusion',
+      minzoom: 15,
+      layout: { visibility: 'visible' },
+      paint: {
+        'fill-extrusion-color': '#b9c9da',
+        'fill-extrusion-height': [
+          'interpolate',
+          ['linear'],
+          ['zoom'],
+          15,
+          0,
+          15.1,
+          ['coalesce', ['get', 'height'], 12],
+        ],
+        'fill-extrusion-base': [
+          'interpolate',
+          ['linear'],
+          ['zoom'],
+          15,
+          0,
+          15.1,
+          ['coalesce', ['get', 'min_height'], 0],
+        ],
+        'fill-extrusion-opacity': 0.68,
+      },
+    });
+  }
 }
 
 interface MarkerRecord {
@@ -128,7 +185,8 @@ export default function CampusMap({
   onSelectLocation,
   onSelectSurveyLocation,
 }: CampusMapProps) {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markersRef = useRef<MarkerRecord[]>([]);
@@ -142,6 +200,7 @@ export default function CampusMap({
   const lastCameraFollowRef = useRef<{ latitude: number; longitude: number; heading: number | null } | null>(null);
 
   const [mapReady, setMapReady] = useState(false);
+  const [mapVisible, setMapVisible] = useState(false);
   const [mapMode, setMapMode] = useState<MapViewMode>('2d');
   const [mapError, setMapError] = useState('');
 
@@ -150,7 +209,28 @@ export default function CampusMap({
   });
 
   useEffect(() => {
-    if (!MAPBOX_TOKEN || !mapContainerRef.current) return;
+    const container = mapContainerRef.current;
+    if (!container) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setMapVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMapVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '120px 0px' }
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!MAPBOX_TOKEN || !mapContainerRef.current || !mapVisible) return;
+    setMapReady(false);
     mapboxgl.accessToken = MAPBOX_TOKEN;
 
     let map: mapboxgl.Map;
@@ -168,7 +248,7 @@ export default function CampusMap({
         antialias: true,
       });
     } catch {
-      setMapError('The interactive map could not start in this browser.');
+      setMapError(t('map.startError'));
       return;
     }
 
@@ -187,49 +267,6 @@ export default function CampusMap({
     });
 
     map.on('load', () => {
-      if (!map.getSource(DEM_SOURCE_ID)) {
-        map.addSource(DEM_SOURCE_ID, {
-          type: 'raster-dem',
-          url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
-          tileSize: 512,
-          maxzoom: 14,
-        });
-      }
-
-      if (!map.getLayer(BUILDINGS_LAYER_ID) && map.getSource('composite')) {
-        map.addLayer({
-          id: BUILDINGS_LAYER_ID,
-          source: 'composite',
-          'source-layer': 'building',
-          filter: ['==', ['geometry-type'], 'Polygon'],
-          type: 'fill-extrusion',
-          minzoom: 15,
-          layout: { visibility: 'none' },
-          paint: {
-            'fill-extrusion-color': '#b9c9da',
-            'fill-extrusion-height': [
-              'interpolate',
-              ['linear'],
-              ['zoom'],
-              15,
-              0,
-              15.1,
-              ['coalesce', ['get', 'height'], 12],
-            ],
-            'fill-extrusion-base': [
-              'interpolate',
-              ['linear'],
-              ['zoom'],
-              15,
-              0,
-              15.1,
-              ['coalesce', ['get', 'min_height'], 0],
-            ],
-            'fill-extrusion-opacity': 0.68,
-          },
-        });
-      }
-
       if (!map.getSource(ROUTE_SOURCE_ID)) {
         map.addSource(ROUTE_SOURCE_ID, { type: 'geojson', data: emptyFeatureCollection() });
       }
@@ -291,9 +328,7 @@ export default function CampusMap({
     map.on('error', (event) => {
       const status = (event as unknown as { error?: { status?: number } }).error?.status;
       if (status === 401 || status === 403) {
-        setMapError(
-          'Mapbox rejected the access token. Check that VITE_MAPBOX_ACCESS_TOKEN is a valid public token.'
-        );
+        setMapError(t('map.tokenError'));
       }
     });
 
@@ -307,9 +342,9 @@ export default function CampusMap({
       mapRef.current = null;
       setMapReady(false);
     };
-    // The map initializes once; all later data and camera changes use effects below.
+    // The map initializes once it is visible; all later data and camera changes use effects below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [mapVisible]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -323,21 +358,24 @@ export default function CampusMap({
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!mapReady || !map) return;
+    if (!mapReady || !map || !map.isStyleLoaded()) return;
     const is3d = mapMode === '3d';
+
+    if (is3d) ensureThreeDimensionalLayers(map);
 
     if (map.getLayer(BUILDINGS_LAYER_ID)) {
       map.setLayoutProperty(BUILDINGS_LAYER_ID, 'visibility', is3d ? 'visible' : 'none');
     }
 
+    const duration = prefersReducedMotion ? 0 : 900;
     if (is3d) {
       map.setTerrain({ source: DEM_SOURCE_ID, exaggeration: 1.15 });
-      map.easeTo({ pitch: 55, bearing: -18, duration: 900, essential: true });
+      map.easeTo({ pitch: 55, bearing: -18, duration });
     } else {
       map.setTerrain(null);
-      map.easeTo({ pitch: 0, bearing: 0, duration: 900, essential: true });
+      map.easeTo({ pitch: 0, bearing: 0, duration });
     }
-  }, [mapMode, mapReady]);
+  }, [mapMode, mapReady, prefersReducedMotion]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -366,7 +404,7 @@ export default function CampusMap({
           {
             padding: { top: 64, bottom: 56, left: 48, right: 48 },
             maxZoom: 18.2,
-            duration: 900,
+            duration: prefersReducedMotion ? 0 : 900,
             pitch: mapMode === '3d' ? 55 : 0,
             bearing: mapMode === '3d' ? map.getBearing() : 0,
           }
@@ -374,7 +412,7 @@ export default function CampusMap({
       }
     }
     if (!route) fittedRouteKeyRef.current = null;
-  }, [mapMode, mapReady, route, routeSource, navigationActive]);
+  }, [mapMode, mapReady, prefersReducedMotion, route, routeSource, navigationActive]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -411,9 +449,16 @@ export default function CampusMap({
       const button = document.createElement('button');
       button.type = 'button';
       button.className = `campusway-map-marker${isHighlighted ? ' campusway-map-marker--selected' : ''}${isStart ? ' campusway-map-marker--start' : ''}`;
+      const roleLabel = isHighlighted
+        ? t('map.roleDestination')
+        : isStart
+          ? t('map.roleStart')
+          : '';
       button.setAttribute(
         'aria-label',
-        `${location.name}${isHighlighted ? ', destination' : isStart ? ', starting point' : ''}. Open location details.`
+        roleLabel
+          ? t('map.markerAriaRole', { name: location.name, role: roleLabel })
+          : t('map.markerAria', { name: location.name })
       );
 
       const dot = document.createElement('span');
@@ -433,7 +478,7 @@ export default function CampusMap({
       popupCategory.textContent = getCategoryLabel(location, lang);
       const popupNote = document.createElement('p');
       popupNote.className = 'mt-1.5 max-w-[220px] text-xs leading-relaxed text-navy-600';
-      popupNote.textContent = getPinNote(location);
+      popupNote.textContent = getPinNote(location, t);
       popupContent.append(popupTitle, popupCategory, popupNote);
 
       const popup = new mapboxgl.Popup({
@@ -528,7 +573,7 @@ export default function CampusMap({
       }
       if (markersRef.current === records) markersRef.current = [];
     };
-  }, [highlightedId, lang, locations, mapReady, selectedStartId]);
+  }, [highlightedId, lang, locations, mapReady, selectedStartId, t]);
 
   const activeLocation = locations.find((location) => location.id === highlightedId);
   const activeLatitude = activeLocation?.latitude ?? null;
@@ -548,15 +593,26 @@ export default function CampusMap({
     }
     previousActiveIdRef.current = activeLocation.id;
     if (route && route.length > 1) return;
-    map.flyTo({
-      center: [activeLongitude, activeLatitude],
+    const camera = {
+      center: [activeLongitude, activeLatitude] as [number, number],
       zoom: Math.max(map.getZoom(), 18),
       pitch: mapMode === '3d' ? 55 : 0,
       bearing: mapMode === '3d' ? map.getBearing() : 0,
-      duration: 900,
-      essential: true,
-    });
-  }, [activeLatitude, activeLocation, activeLongitude, mapMode, mapReady, route]);
+    };
+    if (prefersReducedMotion) {
+      map.jumpTo(camera);
+    } else {
+      map.flyTo({ ...camera, duration: 900 });
+    }
+  }, [
+    activeLatitude,
+    activeLocation,
+    activeLongitude,
+    mapMode,
+    mapReady,
+    prefersReducedMotion,
+    route,
+  ]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -576,7 +632,7 @@ export default function CampusMap({
       const element = document.createElement('div');
       element.className = 'campusway-user-marker';
       element.setAttribute('role', 'img');
-      element.setAttribute('aria-label', 'Your current location');
+      element.setAttribute('aria-label', t('map.yourLocation'));
       const heading = document.createElement('span');
       heading.className = 'campusway-user-marker__heading';
       heading.setAttribute('aria-hidden', 'true');
@@ -596,6 +652,7 @@ export default function CampusMap({
         .addTo(map);
     }
 
+    userMarkerElementRef.current?.setAttribute('aria-label', t('map.yourLocation'));
     userMarkerRef.current.setLngLat([userLocation[1], userLocation[0]]);
     const hasHeading =
       userHeadingDegrees !== null &&
@@ -609,7 +666,7 @@ export default function CampusMap({
       userMarkerRef.current.setRotation(0);
       userMarkerElementRef.current?.classList.remove('campusway-user-marker--heading');
     }
-  }, [mapReady, userHeadingDegrees, userLocation]);
+  }, [mapReady, t, userHeadingDegrees, userLocation]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -642,10 +699,16 @@ export default function CampusMap({
       zoom: Math.max(map.getZoom(), 18),
       pitch: mapMode === '3d' ? 55 : 0,
       bearing: mapMode === '3d' ? heading ?? map.getBearing() : 0,
-      duration: 900,
-      essential: true,
+      duration: prefersReducedMotion ? 0 : 900,
     });
-  }, [mapMode, mapReady, navigationActive, userHeadingDegrees, userLocation]);
+  }, [
+    mapMode,
+    mapReady,
+    navigationActive,
+    prefersReducedMotion,
+    userHeadingDegrees,
+    userLocation,
+  ]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -657,26 +720,24 @@ export default function CampusMap({
       center: [userLocation[1], userLocation[0]],
       zoom: Math.max(map.getZoom(), 18),
       pitch: mapMode === '3d' ? 55 : 0,
-      duration: 850,
-      essential: true,
+      duration: prefersReducedMotion ? 0 : 850,
     });
-  }, [mapMode, mapReady, recenterToken, userLocation]);
+  }, [mapMode, mapReady, prefersReducedMotion, recenterToken, userLocation]);
 
   return (
     <div
       className="relative h-full min-h-64 w-full overflow-hidden bg-navy-50"
       role="region"
-      aria-label="Interactive campus map"
+      aria-label={t('map.regionAria')}
     >
       {!MAPBOX_TOKEN ? (
         <div
           className="flex h-full w-full flex-col items-center justify-center gap-2 px-6 text-center"
           role="status"
         >
-          <p className="text-sm font-semibold text-navy-800">Mapbox map is not configured</p>
+          <p className="text-sm font-semibold text-navy-800">{t('map.notConfigured')}</p>
           <p className="max-w-sm text-xs leading-relaxed text-navy-500">
-            Add a public Mapbox token as VITE_MAPBOX_ACCESS_TOKEN to load the interactive campus
-            map.
+            {t('map.notConfiguredHint')}
           </p>
         </div>
       ) : (
@@ -686,7 +747,7 @@ export default function CampusMap({
           <div
             className="absolute left-3 top-3 z-10 inline-flex rounded-xl border border-navy-200 bg-white/95 p-1 shadow-card backdrop-blur"
             role="group"
-            aria-label="Map view mode"
+            aria-label={t('map.viewMode')}
           >
             {(['2d', '3d'] as const).map((mode) => (
               <button
@@ -694,7 +755,7 @@ export default function CampusMap({
                 type="button"
                 onClick={() => setMapMode(mode)}
                 aria-pressed={mapMode === mode}
-                aria-label={mode === '2d' ? '2D map view' : '3D map view'}
+                aria-label={mode === '2d' ? t('map.view2d') : t('map.view3d')}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                   mapMode === mode
                     ? 'bg-teal-700 text-teal-50'
@@ -712,7 +773,7 @@ export default function CampusMap({
               role="status"
             >
               <span className="rounded-full border border-navy-100 bg-white px-4 py-2 text-xs font-medium text-navy-600 shadow-card">
-                Loading Mapbox campus map…
+                {t('map.loading')}
               </span>
             </div>
           )}

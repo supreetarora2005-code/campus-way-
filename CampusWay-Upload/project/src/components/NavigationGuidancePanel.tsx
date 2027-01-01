@@ -35,12 +35,14 @@ interface NavigationGuidancePanelProps {
   isArrived: boolean;
   isRerouting: boolean;
   navigationNotice: string;
+  navigationNoticePositive: boolean;
   progress: RouteProgress | null;
   hasUserPosition: boolean;
   voiceLanguage: VoiceLanguage;
+  voiceFollowsAppLanguage: boolean;
   voiceMuted: boolean;
   voiceSupported: boolean;
-  onVoiceLanguageChange: (language: VoiceLanguage) => void;
+  onVoiceLanguageChange: (language: VoiceLanguage | null) => void;
   onToggleVoice: () => void;
   onStartNavigation: () => void;
   onStopNavigation: () => void;
@@ -74,9 +76,11 @@ export function NavigationGuidancePanel({
   isArrived,
   isRerouting,
   navigationNotice,
+  navigationNoticePositive,
   progress,
   hasUserPosition,
   voiceLanguage,
+  voiceFollowsAppLanguage,
   voiceMuted,
   voiceSupported,
   onVoiceLanguageChange,
@@ -85,17 +89,17 @@ export function NavigationGuidancePanel({
   onStopNavigation,
   onClearRoute,
 }: NavigationGuidancePanelProps) {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
 
   if (!route && !isRequestingRoute && !routeMessage) return null;
 
   const sourceLabel =
-    route?.source === 'campus-graph'
-      ? 'Verified CampusWay pedestrian graph'
-      : 'Mapbox walking directions';
+    route?.source === 'campus-graph' ? t('nav.source.graph') : t('nav.source.mapbox');
   const subtitle = route
-    ? `${route.destinationName ? `To ${route.destinationName} · ` : ''}${sourceLabel}`
-    : 'Mapbox walking directions with verified campus fallback';
+    ? route.destinationName
+      ? t('nav.subtitle.to', { destination: route.destinationName, source: sourceLabel })
+      : sourceLabel
+    : t('nav.subtitle.noRoute');
   const percentage = progress ? Math.round(progress.progressFraction * 100) : 0;
   const activeStep = progress?.nextStep ?? progress?.currentStep ?? route?.steps[0] ?? null;
   const activeDistance = progress
@@ -103,11 +107,8 @@ export function NavigationGuidancePanel({
       ? progress.distanceToNextStepMeters
       : progress.remainingDistanceMeters
     : null;
-  const positiveNotice =
-    navigationNotice.startsWith('Route updated') ||
-    navigationNotice.startsWith('Arrived');
   const noticeTone =
-    isRerouting || positiveNotice
+    isRerouting || navigationNoticePositive
       ? 'border-teal-200 bg-teal-50 text-teal-900'
       : 'border-amber-200 bg-amber-50 text-amber-900';
 
@@ -123,7 +124,7 @@ export function NavigationGuidancePanel({
           </span>
           <div className="min-w-0">
             <h2 id="walking-guidance-title" className="text-base font-semibold text-navy-900">
-              Walking guidance
+              {t('nav.panel.title')}
             </h2>
             <p className="mt-0.5 text-xs leading-relaxed text-navy-500">{subtitle}</p>
           </div>
@@ -135,7 +136,7 @@ export function NavigationGuidancePanel({
             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-navy-500 transition hover:bg-navy-50 hover:text-navy-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
-            Clear route
+            {t('nav.clearRoute')}
           </button>
         )}
       </div>
@@ -147,7 +148,7 @@ export function NavigationGuidancePanel({
           aria-live="polite"
         >
           <Loader2 className="h-4 w-4 shrink-0 animate-spin text-teal-700" aria-hidden="true" />
-          Finding a walking route and turn-by-turn directions…
+          {t('nav.findingRoute')}
         </div>
       )}
 
@@ -166,14 +167,14 @@ export function NavigationGuidancePanel({
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-navy-600">
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-4 w-4 text-teal-700" aria-hidden="true" />
-              {formatWalkingTime(route.durationSeconds)}
+              {formatWalkingTime(route.durationSeconds, lang)}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="h-4 w-4 text-teal-700" aria-hidden="true" />
-              {formatDistance(route.distanceMeters)}
+              {formatDistance(route.distanceMeters, lang)}
             </span>
             <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800">
-              {route.source === 'campus-graph' ? 'Verified graph route' : 'Mapbox walking'}
+              {route.source === 'campus-graph' ? t('nav.source.graphRoute') : t('nav.source.mapboxRoute')}
             </span>
           </div>
 
@@ -191,9 +192,12 @@ export function NavigationGuidancePanel({
             >
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
               <div>
-                <p className="text-sm font-semibold">You have arrived</p>
+                <p className="text-sm font-semibold">{t('nav.arrivedTitle')}</p>
                 <p className="mt-0.5 text-sm leading-relaxed text-teal-800">
-                  {navigationNotice || `Arrived at ${route.destinationName ?? 'your destination'}.`}
+                  {navigationNotice ||
+                    t('nav.arrivedAt', {
+                      destination: route.destinationName ?? t('nav.yourDestination'),
+                    })}
                 </p>
               </div>
             </div>
@@ -205,14 +209,16 @@ export function NavigationGuidancePanel({
                 <>
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-xs font-medium uppercase tracking-widest text-teal-300">
-                      Navigating
+                      {t('nav.navigating')}
                     </p>
-                    <p className="text-xs text-navy-200">{percentage}% complete</p>
+                    <p className="text-xs text-navy-200">
+                      {t('nav.percentComplete', { percent: percentage })}
+                    </p>
                   </div>
                   <div
                     className="mt-2 h-2 overflow-hidden rounded-full bg-navy-700"
                     role="progressbar"
-                    aria-label="Route progress"
+                    aria-label={t('nav.routeProgress')}
                     aria-valuemin={0}
                     aria-valuemax={100}
                     aria-valuenow={percentage}
@@ -223,27 +229,39 @@ export function NavigationGuidancePanel({
                     />
                   </div>
                   <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-navy-200">
-                    <span>{formatDistance(progress.remainingDistanceMeters)} remaining</span>
-                    <span>{formatWalkingTime(progress.remainingDurationSeconds)} left</span>
+                    <span>
+                      {t('nav.remaining', {
+                        distance: formatDistance(progress.remainingDistanceMeters, lang),
+                      })}
+                    </span>
+                    <span>
+                      {t('nav.timeLeft', {
+                        time: formatWalkingTime(progress.remainingDurationSeconds, lang),
+                      })}
+                    </span>
                   </div>
                   {activeStep && (
                     <div className="mt-4 rounded-xl border border-navy-700 bg-navy-800 p-3">
                       <p className="text-xs font-medium uppercase tracking-widest text-teal-300">
-                        {progress.nextStep ? 'Next' : 'Continue'}
+                        {progress.nextStep ? t('nav.next') : t('nav.continue')}
                       </p>
                       <p className="mt-1 text-lg font-semibold leading-snug text-balance">
                         {getLocalizedStepInstruction(activeStep, lang)}
                       </p>
                       {activeDistance !== null && (
                         <p className="mt-1 text-sm text-navy-200">
-                          in {formatDistance(activeDistance)}
+                          {t('nav.inDistance', {
+                            distance: formatDistance(activeDistance, lang),
+                          })}
                         </p>
                       )}
                     </div>
                   )}
                   {progress.nextStep && (
                     <p className="mt-3 text-xs leading-relaxed text-navy-200">
-                      Now: {getLocalizedStepInstruction(progress.currentStep, lang)}
+                      {t('nav.now', {
+                        instruction: getLocalizedStepInstruction(progress.currentStep, lang),
+                      })}
                     </p>
                   )}
                 </>
@@ -254,9 +272,9 @@ export function NavigationGuidancePanel({
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-sm font-medium">Waiting for live GPS…</p>
+                    <p className="text-sm font-medium">{t('nav.waitingGps')}</p>
                     <p className="mt-0.5 text-xs leading-relaxed text-navy-200">
-                      Allow location access and keep this page open while you walk.
+                      {t('nav.waitingGpsHint')}
                     </p>
                   </div>
                 </div>
@@ -267,7 +285,7 @@ export function NavigationGuidancePanel({
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-100 px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-navy-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
-                Stop navigation
+                {t('nav.stopNavigation')}
               </button>
             </div>
           )}
@@ -294,12 +312,10 @@ export function NavigationGuidancePanel({
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-teal-50 transition hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
               >
                 <Navigation className="h-4 w-4" aria-hidden="true" />
-                {isArrived ? 'Navigate again' : 'Start live navigation'}
+                {isArrived ? t('nav.navigateAgain') : t('nav.startNavigation')}
               </button>
               <p className="mt-2 text-xs leading-relaxed text-navy-500">
-                {hasUserPosition
-                  ? 'Uses live GPS, moves the map with you, announces turns, detects arrival, and recalculates if you leave the route.'
-                  : 'Starts live GPS tracking when you begin, then follows your position and announces turns as you walk.'}
+                {hasUserPosition ? t('nav.startHint.hasPosition') : t('nav.startHint.noPosition')}
               </p>
             </>
           )}
@@ -307,7 +323,7 @@ export function NavigationGuidancePanel({
           <div className="mt-4 flex flex-col gap-3 rounded-xl border border-navy-100 bg-navy-50 p-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-navy-500">
-                Voice guidance
+                {t('nav.voiceGuidance')}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <button
@@ -322,20 +338,22 @@ export function NavigationGuidancePanel({
                   ) : (
                     <Volume2 className="h-4 w-4" aria-hidden="true" />
                   )}
-                  {voiceMuted ? 'Unmute voice' : 'Mute voice'}
+                  {voiceMuted ? t('nav.unmuteVoice') : t('nav.muteVoice')}
                 </button>
                 <label htmlFor="voice-guidance-language" className="sr-only">
-                  Voice guidance language
+                  {t('nav.voiceLanguage')}
                 </label>
                 <select
                   id="voice-guidance-language"
-                  value={voiceLanguage}
-                  onChange={(event) =>
-                    onVoiceLanguageChange(event.target.value as VoiceLanguage)
-                  }
+                  value={voiceFollowsAppLanguage ? 'auto' : voiceLanguage}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    onVoiceLanguageChange(value === 'auto' ? null : (value as VoiceLanguage));
+                  }}
                   disabled={!voiceSupported}
                   className="rounded-lg border border-navy-200 bg-white px-3 py-2 text-sm font-medium text-navy-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 disabled:cursor-not-allowed disabled:opacity-50"
                 >
+                  <option value="auto">{t('nav.voiceAuto')}</option>
                   {VOICE_LANGUAGE_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value} lang={option.locale}>
                       {option.label}
@@ -344,19 +362,16 @@ export function NavigationGuidancePanel({
                 </select>
               </div>
               {!voiceSupported && (
-                <p className="mt-2 text-xs text-amber-700">
-                  Voice guidance is not supported in this browser.
-                </p>
+                <p className="mt-2 text-xs text-amber-700">{t('nav.voiceUnsupported')}</p>
               )}
             </div>
             <p className="max-w-xs text-xs leading-relaxed text-navy-500">
-              Turn prompts play in English, <span lang="hi">हिंदी</span>, or{' '}
-              <span lang="kn">ಕನ್ನಡ</span> using your device&apos;s speech voices.
+              {t('nav.voiceHint')}
             </p>
           </div>
 
           <div className="mt-4">
-            <h3 className="text-sm font-semibold text-navy-900">Turn-by-turn directions</h3>
+            <h3 className="text-sm font-semibold text-navy-900">{t('nav.turnByTurn')}</h3>
             <ol className="mt-2 flex max-h-80 flex-col gap-1 overflow-y-auto pr-1">
               {route.steps.map((step, index) => {
                 const isCurrent =
@@ -388,7 +403,7 @@ export function NavigationGuidancePanel({
                       </span>
                       {step.distanceMeters > 0 && (
                         <span className="mt-0.5 block text-xs text-navy-500">
-                          {formatDistance(step.distanceMeters)}
+                          {formatDistance(step.distanceMeters, lang)}
                         </span>
                       )}
                     </span>

@@ -1,6 +1,7 @@
-import type { Coordinate, RouteProgress, WalkingRoute, WalkingStep } from './types';
+import type { Coordinate, RouteProgress, VoiceLanguage, WalkingRoute, WalkingStep } from './types';
 
 const EARTH_RADIUS_METERS = 6_371_008.8;
+export const ARRIVAL_RADIUS_METERS = 20;
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 const toDegrees = (radians: number) => (radians * 180) / Math.PI;
 const clamp = (value: number, minimum: number, maximum: number) => Math.min(maximum, Math.max(minimum, value));
@@ -34,21 +35,34 @@ export function normalizeBearingDelta(delta: number): number {
   return normalized;
 }
 
-export function formatDistance(meters: number): string {
-  if (!Number.isFinite(meters)) return '—';
-  if (meters < 1000) return `${Math.max(0, Math.round(meters))} m`;
-  return `${(meters / 1000).toFixed(meters >= 10_000 ? 0 : 1)} km`;
+function unitLabel(language: VoiceLanguage, english: string, hindi: string, kannada: string): string {
+  if (language === 'hi') return hindi;
+  if (language === 'kn') return kannada;
+  return english;
 }
 
-export function formatWalkingTime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds <= 0) return '< 1 min';
-  if (seconds < 60) return '< 1 min';
-  return `${Math.max(1, Math.round(seconds / 60))} min`;
+export function formatDistance(meters: number, language: VoiceLanguage = 'en'): string {
+  if (!Number.isFinite(meters)) return '—';
+  const safeMeters = Math.max(0, meters);
+  if (safeMeters < 1000) {
+    const unit = unitLabel(language, 'm', 'मीटर', 'ಮೀಟರ್');
+    return `${Math.round(safeMeters)} ${unit}`;
+  }
+  const unit = unitLabel(language, 'km', 'किलोमीटर', 'ಕಿಲೋಮೀಟರ್');
+  return `${(safeMeters / 1000).toFixed(safeMeters >= 10_000 ? 0 : 1)} ${unit}`;
+}
+
+export function formatWalkingTime(seconds: number, language: VoiceLanguage = 'en'): string {
+  const minute = unitLabel(language, 'min', 'मिनट', 'ನಿಮಿಷ');
+  if (!Number.isFinite(seconds) || seconds < 60) return `< 1 ${minute}`;
+  return `${Math.max(1, Math.round(seconds / 60))} ${minute}`;
 }
 
 export function formatClockTime(totalSeconds: number): string {
-  const minutes = Math.floor(totalSeconds / 60);
-  const seconds = Math.round(totalSeconds % 60);
+  if (!Number.isFinite(totalSeconds) || totalSeconds <= 0) return '0:00';
+  const roundedTotalSeconds = Math.round(totalSeconds);
+  const minutes = Math.floor(roundedTotalSeconds / 60);
+  const seconds = roundedTotalSeconds % 60;
   return `${minutes}:${seconds.toString().padStart(2, '0')}`;
 }
 
@@ -196,12 +210,12 @@ export function evaluateRouteProgress(
     currentStep.startDurationSeconds + stepFraction * currentStep.durationSeconds;
   const remainingDuration = Math.max(0, route.durationSeconds - elapsedDuration);
 
-  const destinationDistance = haversineMeters(coordinate, route.destination);
-  const hasArrived =
-    remainingDistance <= 12 ||
-    (destinationDistance <= 15 && progressFraction >= 0.9);
   const offRouteThreshold = Math.max(35, Math.min(80, accuracyMeters * 1.5));
-  const isOffRoute = !hasArrived && projection.distanceFromRouteMeters > offRouteThreshold;
+  const isOffRoute = projection.distanceFromRouteMeters > offRouteThreshold;
+  // Arrival requires real proximity to the destination while still on the route;
+  // being projected onto the route endpoint alone is not proof of arrival.
+  const destinationDistance = haversineMeters(coordinate, route.destination);
+  const hasArrived = !isOffRoute && destinationDistance <= ARRIVAL_RADIUS_METERS;
 
   return {
     alongRouteMeters: along,

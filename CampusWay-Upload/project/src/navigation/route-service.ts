@@ -4,6 +4,7 @@ import {
   type CampusRouteSegment,
 } from '@/data/campusway-routing';
 import { CAMPUSWAY_GRAPH } from '@/data/campusway-navigation';
+import type { MessageDescriptor } from '@/i18n/message';
 import {
   bearingDegrees,
   haversineMeters,
@@ -17,7 +18,7 @@ import {
 } from './mapbox-directions';
 import type {
   Coordinate,
-  FallbackReason,
+  FallbackStatus,
   MapboxFailureCode,
   WalkingRoute,
   WalkingRouteResolution,
@@ -68,6 +69,19 @@ function segmentBearing(segment: CampusRouteSegment): number | null {
   }
   if (!first || !last) return null;
   return bearingDegrees(first, last);
+}
+
+function graphNoteFor(mapboxFailure: MapboxFailureCode | null): MessageDescriptor {
+  if (mapboxFailure === 'missing_token') {
+    return { key: 'nav.route.graphNoteMissingToken' };
+  }
+  if (mapboxFailure === 'no_route') {
+    return { key: 'nav.route.graphNoteNoRoute' };
+  }
+  if (mapboxFailure === 'unsuitable') {
+    return { key: 'nav.route.graphNoteUnsuitable' };
+  }
+  return { key: 'nav.route.graphNoteUnavailable' };
 }
 
 function buildGraphWalkingRoute(
@@ -162,10 +176,6 @@ function buildGraphWalkingRoute(
 
   const snappedOrigin = routeData.positions[0];
   const snappedDestination = finalDestination;
-  const reason =
-    mapboxFailure === 'missing_token'
-      ? 'Mapbox is not configured'
-      : 'Mapbox walking directions were not suitable for these campus endpoints';
 
   return {
     id: `campus-graph-${routeData.nodeIds[0]}-${routeData.nodeIds[routeData.nodeIds.length - 1]}`,
@@ -181,43 +191,44 @@ function buildGraphWalkingRoute(
     snappedDestination,
     originSnapMeters: haversineMeters(input.origin, snappedOrigin),
     destinationSnapMeters: haversineMeters(input.destination, snappedDestination),
-    note: `${reason}; using the verified CampusWay pedestrian graph. Only verified edges are used.`,
+    note: graphNoteFor(mapboxFailure),
   };
 }
 
-function feedbackForFallback(
-  failure: MapboxFailureCode | null,
-  fallbackReason: FallbackReason,
-  fallbackAttempted: boolean
-): string {
-  let mapboxDetail = 'Mapbox walking directions are unavailable right now.';
-  if (failure === 'missing_token') {
-    mapboxDetail = 'Mapbox is not configured.';
-  } else if (failure === 'no_route') {
-    mapboxDetail = 'Mapbox walking directions found no walking route for these points.';
-  } else if (failure === 'unsuitable') {
-    mapboxDetail =
-      'Mapbox walking directions could not find a suitable route within the campus endpoint and detour tolerances.';
-  }
+const MAPBOX_FAILURE_MESSAGE_KEYS: Record<MapboxFailureCode, string> = {
+  missing_token: 'nav.route.mapboxMissingToken',
+  no_route: 'nav.route.mapboxNoRoute',
+  unsuitable: 'nav.route.mapboxUnsuitable',
+  network: 'nav.route.mapboxNetwork',
+  api_error: 'nav.route.mapboxApiError',
+};
 
-  let fallbackDetail = 'The verified CampusWay pedestrian graph could not be entered from these endpoints.';
-  if (fallbackAttempted) {
-    if (fallbackReason === 'no_verified_edges') {
-      fallbackDetail =
-        'The existing CampusWay pedestrian graph is preserved, but it currently contains no verified routing edges.';
-    } else if (fallbackReason === 'no_graph_route') {
-      fallbackDetail =
-        'The verified CampusWay pedestrian graph does not connect these endpoints.';
-    } else {
-      fallbackDetail =
-        'The verified CampusWay pedestrian graph only routes between verified campus location endpoints.';
-    }
-  } else if (fallbackReason === 'graph_endpoints_unavailable') {
-    fallbackDetail =
-      'A route starting from live GPS cannot enter the verified CampusWay graph without a surveyed connection at that point.';
-  }
+function fallbackMessageKey(status: FallbackStatus): string {
+  if (status === 'no_verified_edges') return 'nav.route.fallbackNoVerifiedEdges';
+  if (status === 'no_graph_route') return 'nav.route.fallbackNoGraphRoute';
+  if (status === 'graph_endpoints_unavailable') return 'nav.route.fallbackEndpointsUnavailable';
+  return 'nav.route.fallbackCannotEnter';
+}
 
-  return `${mapboxDetail} ${fallbackDetail} No verified route is available.`;
+function unavailableMessage(
+  mapboxFailure: MapboxFailureCode | null,
+  fallbackStatus: FallbackStatus
+): MessageDescriptor {
+  return {
+    key: 'nav.route.unavailable',
+    params: {
+      mapbox: {
+        key: mapboxFailure ? MAPBOX_FAILURE_MESSAGE_KEYS[mapboxFailure] : 'nav.route.mapboxApiError',
+      },
+      fallback: { key: fallbackMessageKey(fallbackStatus) },
+    },
+  };
+}
+
+function hasUsableVerifiedEdges(): boolean {
+  return CAMPUSWAY_GRAPH.verifiedPedestrianEdges.some(
+    (edge) => edge.routingEligible && edge.status === 'verified_pedestrian_edge'
+  );
 }
 
 export async function resolveWalkingRoute(
@@ -237,10 +248,10 @@ export async function resolveWalkingRoute(
             ...route,
             destinationName: input.destinationName,
           },
-          message: '',
+          message: null,
           mapboxAttempted: true,
           fallbackAttempted: false,
-          fallbackReason: 'not_attempted',
+          fallbackStatus: 'not_attempted',
         };
       }
       mapboxFailure = 'unsuitable';
@@ -251,41 +262,43 @@ export async function resolveWalkingRoute(
   }
 
   const canTryGraph = Boolean(input.originLocationId && input.destinationLocationId);
-  let fallbackAttempted = false;
-  let fallbackReason: FallbackReason = canTryGraph
-    ? 'no_graph_route'
-    : 'graph_endpoints_unavailable';
-
-  if (canTryGraph) {
-    fallbackAttempted = true;
-    const graphRoutes = findCampusRoutes(
-      `location:${input.originLocationId}`,
-      `location:${input.destinationLocationId}`,
-      1
-    );
-    const graphRoute = graphRoutes[0]
-      ? buildGraphWalkingRoute(graphRoutes[0], input, mapboxFailure)
-      : null;
-    if (graphRoute) {
-      return {
-        route: graphRoute,
-        message: graphRoute.note ?? '',
-        mapboxAttempted,
-        fallbackAttempted: true,
-        fallbackReason: 'not_attempted',
-      };
-    }
-    fallbackReason =
-      CAMPUSWAY_GRAPH.verifiedPedestrianEdges.length === 0
-        ? 'no_verified_edges'
-        : 'no_graph_route';
+  if (!canTryGraph) {
+    const fallbackStatus: FallbackStatus = 'graph_endpoints_unavailable';
+    return {
+      route: null,
+      message: unavailableMessage(mapboxFailure, fallbackStatus),
+      mapboxAttempted,
+      fallbackAttempted: false,
+      fallbackStatus,
+    };
   }
 
+  const graphRoutes = findCampusRoutes(
+    `location:${input.originLocationId}`,
+    `location:${input.destinationLocationId}`,
+    1
+  );
+  const graphRoute = graphRoutes[0]
+    ? buildGraphWalkingRoute(graphRoutes[0], input, mapboxFailure)
+    : null;
+  if (graphRoute) {
+    return {
+      route: graphRoute,
+      message: graphRoute.note ?? null,
+      mapboxAttempted,
+      fallbackAttempted: true,
+      fallbackStatus: 'graph_used',
+    };
+  }
+
+  const fallbackStatus: FallbackStatus = hasUsableVerifiedEdges()
+    ? 'no_graph_route'
+    : 'no_verified_edges';
   return {
     route: null,
-    message: feedbackForFallback(mapboxFailure, fallbackReason, fallbackAttempted),
+    message: unavailableMessage(mapboxFailure, fallbackStatus),
     mapboxAttempted,
-    fallbackAttempted,
-    fallbackReason,
+    fallbackAttempted: true,
+    fallbackStatus,
   };
 }

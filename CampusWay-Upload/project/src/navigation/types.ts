@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from '@/i18n/message';
+
 export type Coordinate = [number, number];
 export type VoiceLanguage = 'en' | 'hi' | 'kn';
 export type RouteSource = 'mapbox' | 'campus-graph';
@@ -31,7 +33,7 @@ export interface WalkingRoute {
   snappedDestination?: Coordinate;
   originSnapMeters?: number;
   destinationSnapMeters?: number;
-  note?: string;
+  note?: MessageDescriptor;
 }
 
 export interface UserPosition {
@@ -65,16 +67,17 @@ export type MapboxFailureCode =
   | 'network'
   | 'api_error';
 
-export type FallbackReason =
+export type FallbackStatus =
+  | 'not_attempted'
+  | 'graph_used'
   | 'no_verified_edges'
   | 'no_graph_route'
-  | 'graph_endpoints_unavailable'
-  | 'not_attempted';
+  | 'graph_endpoints_unavailable';
 
 export interface WalkingRouteResolution {
   route: WalkingRoute | null;
-  message: string;
+  message: MessageDescriptor | null;
   mapboxAttempted: boolean;
   fallbackAttempted: boolean;
-  fallbackReason: FallbackReason;
+  fallbackStatus: FallbackStatus;
 }

@@ -1,3 +1,5 @@
+import type { MessageDescriptor, MessageParams } from './message';
+
 export type Language = 'en' | 'kn' | 'hi';
 
 export const LANGUAGES: { code: Language; label: string; native: string }[] = [
@@ -193,8 +195,163 @@ const T: Dict = {
   'cat.Library': { en: 'Library', kn: 'ಗ್ರಂಥಾಲಯ', hi: 'पुस्तकालय' },
   'cat.Canteen': { en: 'Canteen', kn: 'ಅಪ್ಪಣೆ', hi: 'कैंटीन' },
   'cat.Facilities': { en: 'Facilities', kn: 'ಸೌಲಭ್ಯಗಳು', hi: 'सुविधाएं' },
+
+  // Explore navigation map and planner
+  'explore.mapHeading': { en: 'Campus map & walking directions', kn: 'ಕ್ಯಾಂಪಸ್ ನಕ್ಷೆ ಮತ್ತು ನಡಿಗೆ ದಿಕ್ಕುಗಳು', hi: 'कैंपस मैप और पैदल दिशा-निर्देश' },
+  'explore.legend': { en: 'Map legend', kn: 'ನಕ್ಷೆ ಸೂಚನೆ', hi: 'मैप संकेत' },
+  'explore.legendCampusPoint': { en: 'Campus point', kn: 'ಕ್ಯಾಂಪಸ್ ಬಿಂದು', hi: 'कैंपस पॉइंट' },
+  'explore.legendRoute': { en: 'Walking route', kn: 'ನಡಿಗೆ ಮಾರ್ಗ', hi: 'पैदल मार्ग' },
+  'explore.legendTrace': { en: 'Provisional survey trace — not routed', kn: 'ತಾತ್ಕಾಲಿಕ ಸಮೀಕ್ಷಾ ಗುರುತು — ಮಾರ್ಗವಲ್ಲ', hi: 'अस्थायी सर्वे ट्रेस — रूट नहीं' },
+  'explore.showTrace': { en: 'Show provisional survey trace', kn: 'ತಾತ್ಕಾಲಿಕ ಸಮೀಕ್ಷಾ ಗುರುತನ್ನು ತೋರಿಸಿ', hi: 'अस्थायी सर्वे ट्रेस दिखाएं' },
+  'explore.traceNote': {
+    en: 'The recorded walk stays visible as an unverified trace and is never turned into a route. Mapbox walking directions are currently the only available routing provider; the verified CampusWay pedestrian graph has no usable verified edges yet and is reserved for future surveyed data.',
+    kn: 'ದಾಖಲಿಸಿದ ನಡಿಗೆ ಪರಿಶೀಲಿಸದ ಗುರುತಾಗಿ ಕಾಣಿಸುತ್ತಲೇ ಇರುತ್ತದೆ ಮತ್ತು ಅದನ್ನು ಎಂದಿಗೂ ಮಾರ್ಗವಾಗಿ ಪರಿವರ್ತಿಸುವುದಿಲ್ಲ. Mapbox ನಡಿಗೆ ದಿಕ್ಕುಗಳು ಪ್ರಸ್ತುತ ಲಭ್ಯವಿರುವ ಏಕೈಕ ಮಾರ್ಗ ಸೇವೆಯಾಗಿದೆ; ಪರಿಶೀಲಿಸಿದ CampusWay ಪಾದಚಾರಿ ಗ್ರಾಫ್‌ನಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಬಳಸಬಹುದಾದ ಪರಿಶೀಲಿತ ಅಂಚುಗಳಿಲ್ಲ ಮತ್ತು ಅದು ಭವಿಷ್ಯದ ಸಮೀಕ್ಷಾ ಡೇಟಾಗಾಗಿ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.',
+    hi: 'रिकॉर्ड की गई पैदल यात्रा एक अपुष्ट ट्रेस के रूप में दिखती रहती है और उसे कभी मार्ग में नहीं बदला जाता। Mapbox पैदल दिशा-निर्देश वर्तमान में एकमात्र उपलब्ध रूटिंग प्रदाता हैं; सत्यापित CampusWay पैदल ग्राफ़ में अभी कोई उपयोगी सत्यापित किनारा नहीं है और वह भविष्य के सर्वे डेटा के लिए सुरक्षित है।',
+  },
+  'explore.destinationNoGps': { en: 'This destination is named on the campus plan, but no GPS point was supplied.', kn: 'ಈ ಗಮ್ಯಸ್ಥಾನವು ಕ್ಯಾಂಪಸ್ ಯೋಜನೆಯಲ್ಲಿ ಹೆಸರಿಸಲಾಗಿದೆ, ಆದರೆ GPS ಬಿಂದುವನ್ನು ನೀಡಿಲ್ಲ.', hi: 'यह गंतव्य कैंपस प्लान पर नामित है, लेकिन कोई GPS बिंदु नहीं दिया गया है।' },
+  'explore.destinationSurveyNote': { en: 'This pin is based on a surveyed waypoint. The exact entrance has not been field-verified.', kn: 'ಈ ಪಿನ್ ಸಮೀಕ್ಷಿತ ವೇಪಾಯಿಂಟ್ ಆಧರಿಸಿದೆ. ನಿಖರವಾದ ಪ್ರವೇಶದ್ವಾರವನ್ನು ಸ್ಥಳದಲ್ಲಿ ಪರಿಶೀಲಿಸಿಲ್ಲ.', hi: 'यह पिन एक सर्वे किए गए वेपॉइंट पर आधारित है। सटीक प्रवेश द्वार का मैदानी सत्यापन नहीं हुआ है।' },
+  'explore.clearDestination': { en: 'Clear destination', kn: 'ಗಮ್ಯಸ್ಥಾನ ತೆರವುಗೊಳಿಸಿ', hi: 'गंतव्य हटाएं' },
+  'explore.searchHint': { en: 'Search common names or abbreviations; each result points to one canonical destination.', kn: 'ಸಾಮಾನ್ಯ ಹೆಸರುಗಳು ಅಥವಾ ಸಂಕ್ಷೇಪಗಳನ್ನು ಹುಡುಕಿ; ಪ್ರತಿ ಫಲಿತಾಂಶವೂ ಒಂದೇ ಅಧಿಕೃತ ಗಮ್ಯಸ್ಥಾನಕ್ಕೆ ಸೂಚಿಸುತ್ತದೆ.', hi: 'सामान्य नाम या संक्षेप खोजें; हर परिणाम एक ही मानक गंतव्य की ओर इशारा करता है।' },
+  'explore.searchAria': { en: 'Search campus destinations', kn: 'ಕ್ಯಾಂಪಸ್ ಗಮ್ಯಸ್ಥಾನಗಳನ್ನು ಹುಡುಕಿ', hi: 'कैंपस गंतव्य खोजें' },
+  'explore.searchResults': { en: 'Search results', kn: 'ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು', hi: 'खोज परिणाम' },
+  'explore.surveyedPoint': { en: 'Surveyed map point', kn: 'ಸಮೀಕ್ಷಿತ ನಕ್ಷೆ ಬಿಂದು', hi: 'सर्वे किया गया मैप बिंदु' },
+  'explore.planNamedNoGps': { en: 'Named on campus plan · no GPS point', kn: 'ಕ್ಯಾಂಪಸ್ ಯೋಜನೆಯಲ್ಲಿ ಹೆಸರು · GPS ಬಿಂದು ಇಲ್ಲ', hi: 'कैंपस प्लान पर नामित · कोई GPS बिंदु नहीं' },
+  'explore.planNameNoGps': { en: 'Campus plan name · no GPS point', kn: 'ಕ್ಯಾಂಪಸ್ ಯೋಜನೆ ಹೆಸರು · GPS ಬಿಂದು ಇಲ್ಲ', hi: 'कैंपस प्लान नाम · कोई GPS बिंदु नहीं' },
+  'explore.planCopy': {
+    en: 'Walking routes use Mapbox Directions (walking profile) when suitable for campus endpoints. Mapbox is currently the only available routing provider: the verified CampusWay pedestrian graph is kept ready for future verified data but has no usable verified edges yet. Unverified survey edges are never used for routing.',
+    kn: 'ಕ್ಯಾಂಪಸ್ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳಿಗೆ ಸೂಕ್ತವಾದಾಗ ನಡಿಗೆ ಮಾರ್ಗಗಳು Mapbox Directions (ವಾಕಿಂಗ್ ಪ್ರೊಫೈಲ್) ಬಳಸುತ್ತವೆ. Mapbox ಪ್ರಸ್ತುತ ಲಭ್ಯವಿರುವ ಏಕೈಕ ಮಾರ್ಗ ಸೇವೆಯಾಗಿದೆ: ಪರಿಶೀಲಿಸಿದ CampusWay ಪಾದಚಾರಿ ಗ್ರಾಫ್ ಭವಿಷ್ಯದ ಪರಿಶೀಲಿತ ಡೇಟಾಗಾಗಿ ಸಿದ್ಧವಾಗಿದೆ, ಆದರೆ ಇನ್ನೂ ಬಳಸಬಹುದಾದ ಪರಿಶೀಲಿತ ಅಂಚುಗಳಿಲ್ಲ. ಪರಿಶೀಲಿಸದ ಸಮೀಕ್ಷಾ ಅಂಚುಗಳನ್ನು ಎಂದಿಗೂ ಮಾರ್ಗಕ್ಕೆ ಬಳಸಲಾಗುವುದಿಲ್ಲ.',
+    hi: 'पैदल मार्ग कैंपस एंडपॉइंट के लिए उपयुक्त होने पर Mapbox Directions (वॉकिंग प्रोफ़ाइल) का उपयोग करते हैं। Mapbox वर्तमान में एकमात्र उपलब्ध रूटिंग प्रदाता है: सत्यापित CampusWay पैदल ग्राफ़ भविष्य के सत्यापित डेटा के लिए तैयार रखा गया है, लेकिन उसमें अभी कोई उपयोगी सत्यापित किनारा नहीं है। अपुष्ट सर्वे किनारों का उपयोग कभी रूटिंग में नहीं किया जाता।',
+  },
+  'explore.startingPoint': { en: 'Starting point', kn: 'ಪ್ರಾರಂಭ ಸ್ಥಳ', hi: 'शुरुआती बिंदु' },
+  'explore.myGps': { en: 'My current GPS location', kn: 'ನನ್ನ ಪ್ರಸ್ತುತ GPS ಸ್ಥಳ', hi: 'मेरा वर्तमान GPS स्थान' },
+  'explore.gpsNeededHint': { en: 'Turn on live GPS before requesting a route from your current position.', kn: 'ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳದಿಂದ ಮಾರ್ಗ ಕೇಳುವ ಮೊದಲು ಲೈವ್ GPS ಆನ್ ಮಾಡಿ.', hi: 'अपनी वर्तमान स्थिति से मार्ग मांगने से पहले लाइव GPS चालू करें।' },
+  'explore.destinationLabel': { en: 'Destination', kn: 'ಗಮ್ಯಸ್ಥಾನ', hi: 'गंतव्य' },
+  'explore.swap': { en: 'Swap', kn: 'ಬದಲಿಸಿ', hi: 'बदलें' },
+  'explore.swapAria': { en: 'Swap starting point and destination', kn: 'ಪ್ರಾರಂಭ ಸ್ಥಳ ಮತ್ತು ಗಮ್ಯಸ್ಥಾನವನ್ನು ಬದಲಿಸಿ', hi: 'शुरुआती बिंदु और गंतव्य बदलें' },
+  'explore.swapTitle': { en: 'Choose a campus starting point to swap', kn: 'ಬದಲಿಸಲು ಕ್ಯಾಂಪಸ್ ಪ್ರಾರಂಭ ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ', hi: 'बदलने के लिए कैंपस शुरुआती बिंदु चुनें' },
+  'explore.chooseDestination': { en: 'Choose a destination', kn: 'ಗಮ್ಯಸ್ಥಾನ ಆಯ್ಕೆಮಾಡಿ', hi: 'गंतव्य चुनें' },
+  'explore.findingRoute': { en: 'Finding walking route…', kn: 'ನಡಿಗೆ ಮಾರ್ಗ ಹುಡುಕಲಾಗುತ್ತಿದೆ…', hi: 'पैदल मार्ग खोजा जा रहा है…' },
+  'explore.getRoute': { en: 'Get walking route', kn: 'ನಡಿಗೆ ಮಾರ್ಗ ಪಡೆಯಿರಿ', hi: 'पैदल मार्ग पाएं' },
+  'explore.resetPlanner': { en: 'Reset route planner', kn: 'ಮಾರ್ಗ ಯೋಜಕವನ್ನು ಮರುಹೊಂದಿಸಿ', hi: 'रूट प्लानर रीसेट करें' },
+  'explore.reset': { en: 'Reset', kn: 'ಮರುಹೊಂದಿಸಿ', hi: 'रीसेट' },
+  'explore.stopGps': { en: 'Stop live GPS', kn: 'ಲೈವ್ GPS ನಿಲ್ಲಿಸಿ', hi: 'लाइव GPS बंद करें' },
+  'explore.useGps': { en: 'Use live GPS location', kn: 'ಲೈವ್ GPS ಸ್ಥಳ ಬಳಸಿ', hi: 'लाइव GPS स्थान उपयोग करें' },
+  'explore.gpsActive': { en: 'Live GPS active · ±{accuracy} m accuracy.', kn: 'ಲೈವ್ GPS ಸಕ್ರಿಯ · ±{accuracy} ಮೀ ನಿಖರತೆ.', hi: 'लाइव GPS सक्रिय · ±{accuracy} मीटर सटीकता।' },
+  'explore.gpsWaiting': { en: 'Waiting for a GPS fix…', kn: 'GPS ಸ್ಥಿರೀಕರಣಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ…', hi: 'GPS फ़िक्स की प्रतीक्षा है…' },
+  'explore.gpsPrivacy': { en: 'Your position is requested only after you activate GPS and is kept in this browser session.', kn: 'ನೀವು GPS ಸಕ್ರಿಯಗೊಳಿಸಿದ ನಂತರವೇ ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಕೇಳಲಾಗುತ್ತದೆ ಮತ್ತು ಅದು ಈ ಬ್ರೌಸರ್ ಅವಧಿಯಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತದೆ.', hi: 'आपकी स्थिति केवल GPS सक्रिय करने के बाद मांगी जाती है और इसी ब्राउज़र सत्र में रहती है।' },
+  'explore.recenter': { en: 'Recenter map on me', kn: 'ನಕ್ಷೆಯನ್ನು ನನ್ನ ಸ್ಥಳಕ್ಕೆ ಕೇಂದ್ರೀಕರಿಸಿ', hi: 'मैप को मेरे स्थान पर केंद्रित करें' },
+  'explore.campusLocations': { en: 'Campus locations', kn: 'ಕ್ಯಾಂಪಸ್ ಸ್ಥಳಗಳು', hi: 'कैंपस स्थान' },
+  'explore.destinationsCount': { en: '{count} destinations', kn: '{count} ಗಮ್ಯಸ್ಥಾನಗಳು', hi: '{count} गंतव्य' },
+
+  // Navigation guidance panel
+  'nav.panel.title': { en: 'Walking guidance', kn: 'ನಡಿಗೆ ಮಾರ್ಗದರ್ಶನ', hi: 'पैदल मार्गदर्शन' },
+  'nav.source.mapbox': { en: 'Mapbox walking directions', kn: 'Mapbox ನಡಿಗೆ ದಿಕ್ಕುಗಳು', hi: 'Mapbox पैदल दिशा-निर्देश' },
+  'nav.source.graph': { en: 'Verified CampusWay pedestrian graph', kn: 'ಪರಿಶೀಲಿಸಿದ CampusWay ಪಾದಚಾರಿ ಗ್ರಾಫ್', hi: 'सत्यापित CampusWay पैदल ग्राफ़' },
+  'nav.source.graphRoute': { en: 'Verified graph route', kn: 'ಪರಿಶೀಲಿಸಿದ ಗ್ರಾಫ್ ಮಾರ್ಗ', hi: 'सत्यापित ग्राफ़ मार्ग' },
+  'nav.source.mapboxRoute': { en: 'Mapbox walking', kn: 'Mapbox ನಡಿಗೆ', hi: 'Mapbox पैदल' },
+  'nav.subtitle.to': { en: 'To {destination} · {source}', kn: '{destination} ಗೆ · {source}', hi: '{destination} तक · {source}' },
+  'nav.subtitle.noRoute': { en: 'Mapbox walking directions — currently the only available routing provider', kn: 'Mapbox ನಡಿಗೆ ದಿಕ್ಕುಗಳು — ಪ್ರಸ್ತುತ ಲಭ್ಯವಿರುವ ಏಕೈಕ ಮಾರ್ಗ ಸೇವೆ', hi: 'Mapbox पैदल दिशा-निर्देश — वर्तमान में एकमात्र उपलब्ध रूटिंग प्रदाता' },
+  'nav.clearRoute': { en: 'Clear route', kn: 'ಮಾರ್ಗ ತೆರವುಗೊಳಿಸಿ', hi: 'मार्ग हटाएं' },
+  'nav.findingRoute': { en: 'Finding a walking route and turn-by-turn directions…', kn: 'ನಡಿಗೆ ಮಾರ್ಗ ಮತ್ತು ಹಂತ-ಹಂತದ ದಿಕ್ಕುಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…', hi: 'पैदल मार्ग और चरण-दर-चरण दिशा-निर्देश खोजे जा रहे हैं…' },
+  'nav.arrivedTitle': { en: 'You have arrived', kn: 'ನೀವು ತಲುಪಿದ್ದೀರಿ', hi: 'आप पहुंच गए हैं' },
+  'nav.arrivedAt': { en: 'Arrived at {destination}.', kn: '{destination} ತಲುಪಿದ್ದೀರಿ.', hi: '{destination} पर पहुंच गए।' },
+  'nav.yourDestination': { en: 'your destination', kn: 'ನಿಮ್ಮ ಗಮ್ಯಸ್ಥಾನ', hi: 'आपका गंतव्य' },
+  'nav.navigating': { en: 'Navigating', kn: 'ನ್ಯಾವಿಗೇಶನ್ ನಡೆಯುತ್ತಿದೆ', hi: 'नेविगेशन जारी है' },
+  'nav.percentComplete': { en: '{percent}% complete', kn: '{percent}% ಪೂರ್ಣ', hi: '{percent}% पूर्ण' },
+  'nav.routeProgress': { en: 'Route progress', kn: 'ಮಾರ್ಗದ ಪ್ರಗತಿ', hi: 'मार्ग की प्रगति' },
+  'nav.remaining': { en: '{distance} remaining', kn: '{distance} ಬಾಕಿ', hi: '{distance} शेष' },
+  'nav.timeLeft': { en: '{time} left', kn: '{time} ಬಾಕಿ', hi: '{time} शेष' },
+  'nav.next': { en: 'Next', kn: 'ಮುಂದಿನದು', hi: 'अगला' },
+  'nav.continue': { en: 'Continue', kn: 'ಮುಂದುವರಿಸಿ', hi: 'जारी रखें' },
+  'nav.inDistance': { en: 'in {distance}', kn: '{distance} ನಂತರ', hi: '{distance} में' },
+  'nav.now': { en: 'Now: {instruction}', kn: 'ಈಗ: {instruction}', hi: 'अभी: {instruction}' },
+  'nav.waitingGps': { en: 'Waiting for live GPS…', kn: 'ಲೈವ್ GPS ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ…', hi: 'लाइव GPS की प्रतीक्षा है…' },
+  'nav.waitingGpsHint': { en: 'Allow location access and keep this page open while you walk.', kn: 'ನಡೆಯುವಾಗ ಸ್ಥಳದ ಅನುಮತಿ ನೀಡಿ ಮತ್ತು ಈ ಪುಟವನ್ನು ತೆರೆದಿಡಿ.', hi: 'चलते समय स्थान की अनुमति दें और यह पृष्ठ खुला रखें।' },
+  'nav.stopNavigation': { en: 'Stop navigation', kn: 'ನ್ಯಾವಿಗೇಶನ್ ನಿಲ್ಲಿಸಿ', hi: 'नेविगेशन रोकें' },
+  'nav.startNavigation': { en: 'Start live navigation', kn: 'ಲೈವ್ ನ್ಯಾವಿಗೇಶನ್ ಪ್ರಾರಂಭಿಸಿ', hi: 'लाइव नेविगेशन शुरू करें' },
+  'nav.navigateAgain': { en: 'Navigate again', kn: 'ಮತ್ತೆ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ', hi: 'फिर से नेविगेट करें' },
+  'nav.startHint.hasPosition': { en: 'Uses live GPS, moves the map with you, announces turns, detects arrival, and recalculates if you leave the route.', kn: 'ಲೈವ್ GPS ಬಳಸುತ್ತದೆ, ನಿಮ್ಮೊಂದಿಗೆ ನಕ್ಷೆಯನ್ನು ಚಲಿಸುತ್ತದೆ, ತಿರುವುಗಳನ್ನು ಘೋಷಿಸುತ್ತದೆ, ತಲುಪುವಿಕೆ ಪತ್ತೆಹಚ್ಚುತ್ತದೆ ಮತ್ತು ಮಾರ್ಗ ಬಿಟ್ಟರೆ ಮರು ಲೆಕ್ಕಾಚಾರ ಮಾಡುತ್ತದೆ.', hi: 'लाइव GPS का उपयोग करता है, नक्शा आपके साथ चलाता है, मोड़ बताता है, पहुंचने का पता लगाता है और मार्ग छूटने पर दोबारा गणना करता है।' },
+  'nav.startHint.noPosition': { en: 'Starts live GPS tracking when you begin, then follows your position and announces turns as you walk.', kn: 'ಪ್ರಾರಂಭಿಸಿದಾಗ ಲೈವ್ GPS ಟ್ರ್ಯಾಕಿಂಗ್ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ, ನಂತರ ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಅನುಸರಿಸಿ ನಡೆಯುವಾಗ ತಿರುವುಗಳನ್ನು ಘೋಷಿಸುತ್ತದೆ.', hi: 'शुरू करने पर लाइव GPS ट्रैकिंग शुरू होती है, फिर यह आपकी स्थिति का अनुसरण करती है और चलते समय मोड़ बताती है।' },
+  'nav.voiceGuidance': { en: 'Voice guidance', kn: 'ಧ್ವನಿ ಮಾರ್ಗದರ್ಶನ', hi: 'वॉइस मार्गदर्शन' },
+  'nav.unmuteVoice': { en: 'Unmute voice', kn: 'ಧ್ವನಿ ಆನ್ ಮಾಡಿ', hi: 'आवाज़ चालू करें' },
+  'nav.muteVoice': { en: 'Mute voice', kn: 'ಧ್ವನಿ ಆಫ್ ಮಾಡಿ', hi: 'आवाज़ बंद करें' },
+  'nav.voiceLanguage': { en: 'Voice guidance language', kn: 'ಧ್ವನಿ ಮಾರ್ಗದರ್ಶನದ ಭಾಷೆ', hi: 'वॉइस मार्गदर्शन की भाषा' },
+  'nav.voiceAuto': { en: 'Match app language', kn: 'ಆ್ಯಪ್ ಭಾಷೆಗೆ ಅನುಗುಣವಾಗಿ', hi: 'ऐप की भाषा के अनुसार' },
+  'nav.voiceUnsupported': { en: 'Voice guidance is not supported in this browser.', kn: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಮಾರ್ಗದರ್ಶನ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ.', hi: 'इस ब्राउज़र में वॉइस मार्गदर्शन समर्थित नहीं है।' },
+  'nav.voiceHint': { en: "Turn prompts play in English, हिंदी, or ಕನ್ನಡ using your device's speech voices.", kn: 'ತಿರುವು ಸೂಚನೆಗಳನ್ನು ನಿಮ್ಮ ಸಾಧನದ ಧ್ವನಿಗಳ ಮೂಲಕ ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿಸಲಾಗುತ್ತದೆ.', hi: 'मोड़ के निर्देश आपके डिवाइस की स्पीच आवाज़ों से अंग्रेज़ी, हिंदी या कन्नड़ में सुनाए जाते हैं।' },
+  'nav.turnByTurn': { en: 'Turn-by-turn directions', kn: 'ಹಂತ-ಹಂತದ ದಿಕ್ಕುಗಳು', hi: 'चरण-दर-चरण दिशा-निर्देश' },
+
+  // Navigation route messages and notices
+  'nav.route.mapboxMissingToken': { en: 'Mapbox is not configured.', kn: 'Mapbox ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ.', hi: 'Mapbox कॉन्फ़िगर नहीं है।' },
+  'nav.route.mapboxNoRoute': { en: 'Mapbox walking directions found no walking route for these points.', kn: 'ಈ ಬಿಂದುಗಳಿಗೆ Mapbox ನಡಿಗೆ ದಿಕ್ಕುಗಳಿಗೆ ಯಾವುದೇ ನಡಿಗೆ ಮಾರ್ಗ ಸಿಗಲಿಲ್ಲ.', hi: 'Mapbox पैदल दिशा-निर्देशों को इन बिंदुओं के लिए कोई पैदल मार्ग नहीं मिला।' },
+  'nav.route.mapboxUnsuitable': { en: 'Mapbox walking directions could not find a suitable route within the campus endpoint and detour tolerances.', kn: 'ಕ್ಯಾಂಪಸ್ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಮತ್ತು ಡಿಟೂರ್ ಮಿತಿಗಳ ಒಳಗೆ Mapbox ನಡಿಗೆ ದಿಕ್ಕುಗಳಿಗೆ ಸೂಕ್ತ ಮಾರ್ಗ ಸಿಗಲಿಲ್ಲ.', hi: 'Mapbox पैदल दिशा-निर्देश कैंपस एंडपॉइंट और डिटौर सीमाओं के भीतर उपयुक्त मार्ग नहीं ढूंढ सके।' },
+  'nav.route.mapboxNetwork': { en: 'Mapbox walking directions could not be reached. Check your connection and try again.', kn: 'Mapbox ನಡಿಗೆ ದಿಕ್ಕುಗಳನ್ನು ತಲುಪಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', hi: 'Mapbox पैदल दिशा-निर्देशों तक पहुंचा नहीं जा सका। कनेक्शन जांचें और फिर कोशिश करें।' },
+  'nav.route.mapboxApiError': { en: 'Mapbox walking directions are unavailable right now.', kn: 'Mapbox ನಡಿಗೆ ದಿಕ್ಕುಗಳು ಈಗ ಲಭ್ಯವಿಲ್ಲ.', hi: 'Mapbox पैदल दिशा-निर्देश अभी उपलब्ध नहीं हैं।' },
+  'nav.route.fallbackEndpointsUnavailable': {
+    en: 'A route starting from live GPS cannot enter the verified CampusWay graph without a surveyed connection at that point.',
+    kn: 'ಲೈವ್ GPS ನಿಂದ ಪ್ರಾರಂಭವಾಗುವ ಮಾರ್ಗವು ಆ ಬಿಂದುವಿನಲ್ಲಿ ಸಮೀಕ್ಷಿತ ಸಂಪರ್ಕವಿಲ್ಲದೆ ಪರಿಶೀಲಿಸಿದ CampusWay ಗ್ರಾಫ್ ಪ್ರವೇಶಿಸಲಾಗದು.',
+    hi: 'लाइव GPS से शुरू होने वाला मार्ग उस बिंदु पर सर्वे किए गए कनेक्शन के बिना सत्यापित CampusWay ग्राफ़ में प्रवेश नहीं कर सकता।',
+  },
+  'nav.route.fallbackNoVerifiedEdges': {
+    en: 'The verified CampusWay pedestrian graph has no verified pedestrian edges yet, so graph fallback is not possible. Mapbox is currently the only available routing provider.',
+    kn: 'ಪರಿಶೀಲಿಸಿದ CampusWay ಪಾದಚಾರಿ ಗ್ರಾಫ್‌ನಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಪರಿಶೀಲಿತ ಪಾದಚಾರಿ ಅಂಚುಗಳಿಲ್ಲ, ಆದ್ದರಿಂದ ಗ್ರಾಫ್ ಫಾಲ್‌ಬ್ಯಾಕ್ ಸಾಧ್ಯವಿಲ್ಲ. Mapbox ಪ್ರಸ್ತುತ ಲಭ್ಯವಿರುವ ಏಕೈಕ ಮಾರ್ಗ ಸೇವೆಯಾಗಿದೆ.',
+    hi: 'सत्यापित CampusWay पैदल ग्राफ़ में अभी कोई सत्यापित पैदल किनारा नहीं है, इसलिए ग्राफ़ फ़ॉलबैक संभव नहीं है। Mapbox वर्तमान में एकमात्र उपलब्ध रूटिंग प्रदाता है।',
+  },
+  'nav.route.fallbackNoGraphRoute': { en: 'The verified CampusWay pedestrian graph does not connect these endpoints.', kn: 'ಪರಿಶೀಲಿಸಿದ CampusWay ಪಾದಚಾರಿ ಗ್ರಾಫ್ ಈ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳನ್ನು ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ.', hi: 'सत्यापित CampusWay पैदल ग्राफ़ इन एंडपॉइंट को नहीं जोड़ता।' },
+  'nav.route.fallbackCannotEnter': { en: 'The verified CampusWay pedestrian graph can only be entered from verified campus location endpoints.', kn: 'ಪರಿಶೀಲಿಸಿದ CampusWay ಪಾದಚಾರಿ ಗ್ರಾಫ್ ಅನ್ನು ಪರಿಶೀಲಿತ ಕ್ಯಾಂಪಸ್ ಸ್ಥಳ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳಿಂದ ಮಾತ್ರ ಪ್ರವೇಶಿಸಬಹುದು.', hi: 'सत्यापित CampusWay पैदल ग्राफ़ में केवल सत्यापित कैंपस स्थान एंडपॉइंट से ही प्रवेश किया जा सकता है।' },
+  'nav.route.unavailable': { en: '{mapbox} {fallback} No route is available right now.', kn: '{mapbox} {fallback} ಈಗ ಯಾವುದೇ ಮಾರ್ಗ ಲಭ್ಯವಿಲ್ಲ.', hi: '{mapbox} {fallback} अभी कोई मार्ग उपलब्ध नहीं है।' },
+  'nav.route.graphNoteMissingToken': { en: 'Mapbox is not configured; using the verified CampusWay pedestrian graph. Only verified edges are used.', kn: 'Mapbox ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ; ಪರಿಶೀಲಿಸಿದ CampusWay ಪಾದಚಾರಿ ಗ್ರಾಫ್ ಬಳಸಲಾಗುತ್ತಿದೆ. ಪರಿಶೀಲಿತ ಅಂಚುಗಳನ್ನು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.', hi: 'Mapbox कॉन्फ़िगर नहीं है; सत्यापित CampusWay पैदल ग्राफ़ का उपयोग किया जा रहा है। केवल सत्यापित किनारों का उपयोग होता है।' },
+  'nav.route.graphNoteNoRoute': { en: 'Mapbox walking directions found no walking route for these points; using the verified CampusWay pedestrian graph. Only verified edges are used.', kn: 'ಈ ಬಿಂದುಗಳಿಗೆ Mapbox ನಡಿಗೆ ದಿಕ್ಕುಗಳಿಗೆ ಮಾರ್ಗ ಸಿಗಲಿಲ್ಲ; ಪರಿಶೀಲಿಸಿದ CampusWay ಪಾದಚಾರಿ ಗ್ರಾಫ್ ಬಳಸಲಾಗುತ್ತಿದೆ. ಪರಿಶೀಲಿತ ಅಂಚುಗಳನ್ನು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.', hi: 'Mapbox पैदल दिशा-निर्देशों को इन बिंदुओं के लिए मार्ग नहीं मिला; सत्यापित CampusWay पैदल ग्राफ़ का उपयोग किया जा रहा है। केवल सत्यापित किनारों का उपयोग होता है।' },
+  'nav.route.graphNoteUnsuitable': { en: 'Mapbox walking directions were not suitable for these campus endpoints; using the verified CampusWay pedestrian graph. Only verified edges are used.', kn: 'ಈ ಕ್ಯಾಂಪಸ್ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳಿಗೆ Mapbox ನಡಿಗೆ ದಿಕ್ಕುಗಳು ಸೂಕ್ತವಾಗಿರಲಿಲ್ಲ; ಪರಿಶೀಲಿಸಿದ CampusWay ಪಾದಚಾರಿ ಗ್ರಾಫ್ ಬಳಸಲಾಗುತ್ತಿದೆ. ಪರಿಶೀಲಿತ ಅಂಚುಗಳನ್ನು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.', hi: 'इन कैंपस एंडपॉइंट के लिए Mapbox पैदल दिशा-निर्देश उपयुक्त नहीं थे; सत्यापित CampusWay पैदल ग्राफ़ का उपयोग किया जा रहा है। केवल सत्यापित किनारों का उपयोग होता है।' },
+  'nav.route.graphNoteUnavailable': { en: 'Mapbox walking directions were unavailable; using the verified CampusWay pedestrian graph. Only verified edges are used.', kn: 'Mapbox ನಡಿಗೆ ದಿಕ್ಕುಗಳು ಲಭ್ಯವಿರಲಿಲ್ಲ; ಪರಿಶೀಲಿಸಿದ CampusWay ಪಾದಚಾರಿ ಗ್ರಾಫ್ ಬಳಸಲಾಗುತ್ತಿದೆ. ಪರಿಶೀಲಿತ ಅಂಚುಗಳನ್ನು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.', hi: 'Mapbox पैदल दिशा-निर्देश उपलब्ध नहीं थे; सत्यापित CampusWay पैदल ग्राफ़ का उपयोग किया जा रहा है। केवल सत्यापित किनारों का उपयोग होता है।' },
+  'nav.error.destinationNoGps': { en: 'This destination has no surveyed GPS point, so no route can be calculated. Choose a destination with a surveyed GPS point.', kn: 'ಈ ಗಮ್ಯಸ್ಥಾನಕ್ಕೆ ಸಮೀಕ್ಷಿತ GPS ಬಿಂದು ಇಲ್ಲ, ಆದ್ದರಿಂದ ಮಾರ್ಗ ಲೆಕ್ಕಾಚಾರ ಮಾಡಲಾಗದು. ಸಮೀಕ್ಷಿತ GPS ಬಿಂದು ಇರುವ ಗಮ್ಯಸ್ಥಾನ ಆಯ್ಕೆಮಾಡಿ.', hi: 'इस गंतव्य का कोई सर्वे किया गया GPS बिंदु नहीं है, इसलिए मार्ग की गणना नहीं हो सकती। सर्वे किए गए GPS बिंदु वाला गंतव्य चुनें।' },
+  'nav.error.gpsNeeded': { en: 'Turn on live GPS so the route can start from your current position.', kn: 'ಮಾರ್ಗವು ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳದಿಂದ ಪ್ರಾರಂಭವಾಗಲು ಲೈವ್ GPS ಆನ್ ಮಾಡಿ.', hi: 'मार्ग आपकी वर्तमान स्थिति से शुरू हो सके, इसके लिए लाइव GPS चालू करें।' },
+  'nav.error.originNoGps': { en: 'The starting point has no surveyed GPS point, so no route can be calculated. Choose a starting point with a surveyed GPS point.', kn: 'ಪ್ರಾರಂಭ ಸ್ಥಳಕ್ಕೆ ಸಮೀಕ್ಷಿತ GPS ಬಿಂದು ಇಲ್ಲ, ಆದ್ದರಿಂದ ಮಾರ್ಗ ಲೆಕ್ಕಾಚಾರ ಮಾಡಲಾಗದು. ಸಮೀಕ್ಷಿತ GPS ಬಿಂದು ಇರುವ ಪ್ರಾರಂಭ ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ.', hi: 'शुरुआती बिंदु का कोई सर्वे किया गया GPS बिंदु नहीं है, इसलिए मार्ग की गणना नहीं हो सकती। सर्वे किए गए GPS बिंदु वाला शुरुआती बिंदु चुनें।' },
+  'nav.error.sameOriginDestination': { en: 'Choose a different starting point and destination.', kn: 'ಬೇರೆ ಪ್ರಾರಂಭ ಸ್ಥಳ ಮತ್ತು ಗಮ್ಯಸ್ಥಾನ ಆಯ್ಕೆಮಾಡಿ.', hi: 'अलग शुरुआती बिंदु और गंतव्य चुनें।' },
+  'nav.error.routeCheckFailed': { en: 'We could not check a walking route right now. Check your connection and try again.', kn: 'ಈಗ ನಡಿಗೆ ಮಾರ್ಗವನ್ನು ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', hi: 'हम अभी पैदल मार्ग की जांच नहीं कर सके। कनेक्शन जांचें और फिर कोशिश करें।' },
+  'nav.notice.rerouting': { en: 'Off route. Recalculating from your current location…', kn: 'ಮಾರ್ಗದಿಂದ ದೂರ. ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳದಿಂದ ಮರು ಲೆಕ್ಕಾಚಾರ ಮಾಡಲಾಗುತ್ತಿದೆ…', hi: 'मार्ग से भटक गए। आपकी वर्तमान स्थिति से पुनर्गणना की जा रही है…' },
+  'nav.notice.routeUpdated': { en: 'Route updated from your current location.', kn: 'ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳದಿಂದ ಮಾರ್ಗ ನವೀಕರಿಸಲಾಗಿದೆ.', hi: 'आपकी वर्तमान स्थिति से मार्ग अपडेट किया गया।' },
+  'nav.notice.rerouteFailed': { en: 'Could not recalculate a route right now. Follow the current route back or try again.', kn: 'ಈಗ ಮಾರ್ಗವನ್ನು ಮರು ಲೆಕ್ಕಾಚಾರ ಮಾಡಲಾಗಲಿಲ್ಲ. ಪ್ರಸ್ತುತ ಮಾರ್ಗದಲ್ಲಿ ಮರಳಿ ನಡೆಯಿರಿ ಅಥವಾ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', hi: 'अभी मार्ग की पुनर्गणना नहीं हो सकी। वर्तमान मार्ग पर वापस चलें या फिर कोशिश करें।' },
+  'nav.gps.unsupported': { en: 'Live GPS is not supported in this browser.', kn: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಲೈವ್ GPS ಬೆಂಬಲಿತವಾಗಿಲ್ಲ.', hi: 'इस ब्राउज़र में लाइव GPS समर्थित नहीं है।' },
+  'nav.gps.permission_denied': { en: 'Location permission was denied. Allow GPS access in your browser settings to use live navigation.', kn: 'ಸ್ಥಳದ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಲೈವ್ ನ್ಯಾವಿಗೇಶನ್ ಬಳಸಲು ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ GPS ಪ್ರವೇಶಕ್ಕೆ ಅನುಮತಿ ನೀಡಿ.', hi: 'स्थान की अनुमति अस्वीकार कर दी गई। लाइव नेविगेशन के लिए ब्राउज़र सेटिंग्स में GPS एक्सेस की अनुमति दें।' },
+  'nav.gps.position_unavailable': { en: 'Your location is unavailable right now. Move to an open area or try again.', kn: 'ನಿಮ್ಮ ಸ್ಥಳ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ತೆರೆದ ಜಾಗಕ್ಕೆ ಹೋಗಿ ಅಥವಾ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', hi: 'आपकी स्थिति अभी उपलब्ध नहीं है। खुली जगह पर जाएं या फिर कोशिश करें।' },
+  'nav.gps.timeout': { en: 'Getting your location timed out. Try again.', kn: 'ನಿಮ್ಮ ಸ್ಥಳ ಪಡೆಯುವುದು ಸಮಯ ಮೀರಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', hi: 'स्थान प्राप्त करने में समय समाप्त हो गया। फिर कोशिश करें।' },
+  'nav.gps.unknown': { en: 'Live GPS is unavailable right now. Try again.', kn: 'ಲೈವ್ GPS ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', hi: 'लाइव GPS अभी उपलब्ध नहीं है। फिर कोशिश करें।' },
+
+  // Map surface
+  'map.loaderFallback': { en: 'Loading interactive map…', kn: 'ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ ಲೋಡ್ ಆಗುತ್ತಿದೆ…', hi: 'इंटरैक्टिव मैप लोड हो रहा है…' },
+  'map.regionAria': { en: 'Interactive campus map', kn: 'ಸಂವಾದಾತ್ಮಕ ಕ್ಯಾಂಪಸ್ ನಕ್ಷೆ', hi: 'इंटरैक्टिव कैंपस मैप' },
+  'map.loading': { en: 'Loading Mapbox campus map…', kn: 'Mapbox ಕ್ಯಾಂಪಸ್ ನಕ್ಷೆ ಲೋಡ್ ಆಗುತ್ತಿದೆ…', hi: 'Mapbox कैंपस मैप लोड हो रहा है…' },
+  'map.notConfigured': { en: 'Mapbox map is not configured', kn: 'Mapbox ನಕ್ಷೆ ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ', hi: 'Mapbox मैप कॉन्फ़िगर नहीं है' },
+  'map.notConfiguredHint': { en: 'Add a public Mapbox token as VITE_MAPBOX_ACCESS_TOKEN to load the interactive campus map.', kn: 'ಸಂವಾದಾತ್ಮಕ ಕ್ಯಾಂಪಸ್ ನಕ್ಷೆಯನ್ನು ಲೋಡ್ ಮಾಡಲು VITE_MAPBOX_ACCESS_TOKEN ಆಗಿ ಸಾರ್ವಜನಿಕ Mapbox ಟೋಕನ್ ಸೇರಿಸಿ.', hi: 'इंटरैक्टिव कैंपस मैप लोड करने के लिए सार्वजनिक Mapbox टोकन को VITE_MAPBOX_ACCESS_TOKEN के रूप में जोड़ें।' },
+  'map.startError': { en: 'The interactive map could not start in this browser.', kn: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ.', hi: 'इस ब्राउज़र में इंटरैक्टिव मैप शुरू नहीं हो सका।' },
+  'map.tokenError': { en: 'Mapbox rejected the access token. Check that VITE_MAPBOX_ACCESS_TOKEN is a valid public token.', kn: 'Mapbox ಪ್ರವೇಶ ಟೋಕನ್ ತಿರಸ್ಕರಿಸಿದೆ. VITE_MAPBOX_ACCESS_TOKEN ಮಾನ್ಯವಾದ ಸಾರ್ವಜನಿಕ ಟೋಕನ್ ಆಗಿದೆಯೇ ಪರಿಶೀಲಿಸಿ.', hi: 'Mapbox ने एक्सेस टोकन अस्वीकार कर दिया। जांचें कि VITE_MAPBOX_ACCESS_TOKEN मान्य सार्वजनिक टोकन है।' },
+  'map.viewMode': { en: 'Map view mode', kn: 'ನಕ್ಷೆ ವೀಕ್ಷಣಾ ಮೋಡ್', hi: 'मैप व्यू मोड' },
+  'map.view2d': { en: '2D map view', kn: '2D ನಕ್ಷೆ ವೀಕ್ಷಣೆ', hi: '2D मैप व्यू' },
+  'map.view3d': { en: '3D map view', kn: '3D ನಕ್ಷೆ ವೀಕ್ಷಣೆ', hi: '3D मैप व्यू' },
+  'map.yourLocation': { en: 'Your current location', kn: 'ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳ', hi: 'आपकी वर्तमान स्थिति' },
+  'map.roleDestination': { en: 'destination', kn: 'ಗಮ್ಯಸ್ಥಾನ', hi: 'गंतव्य' },
+  'map.roleStart': { en: 'starting point', kn: 'ಪ್ರಾರಂಭ ಸ್ಥಳ', hi: 'शुरुआती बिंदु' },
+  'map.markerAria': { en: '{name}. Open location details.', kn: '{name}. ಸ್ಥಳದ ವಿವರ ತೆರೆಯಿರಿ.', hi: '{name}। स्थान का विवरण खोलें।' },
+  'map.markerAriaRole': { en: '{name}, {role}. Open location details.', kn: '{name}, {role}. ಸ್ಥಳದ ವಿವರ ತೆರೆಯಿರಿ.', hi: '{name}, {role}। स्थान का विवरण खोलें।' },
+  'map.pinSurveyNote': { en: 'Surveyed map point. The building entrance and pedestrian connection have not been field-verified.', kn: 'ಸಮೀಕ್ಷಿತ ನಕ್ಷೆ ಬಿಂದು. ಕಟ್ಟಡದ ಪ್ರವೇಶದ್ವಾರ ಮತ್ತು ಪಾದಚಾರಿ ಸಂಪರ್ಕವನ್ನು ಸ್ಥಳದಲ್ಲಿ ಪರಿಶೀಲಿಸಿಲ್ಲ.', hi: 'सर्वे किया गया मैप बिंदु। भवन का प्रवेश द्वार और पैदल कनेक्शन मैदानी रूप से सत्यापित नहीं है।' },
+  'map.pinVerifiedNote': { en: 'Verified campus coordinate.', kn: 'ಪರಿಶೀಲಿಸಿದ ಕ್ಯಾಂಪಸ್ ನಿರ್ದೇಶಾಂಕ.', hi: 'सत्यापित कैंपस निर्देशांक।' },
 };
 
 export function translate(key: string, lang: Language): string {
   return T[key]?.[lang] ?? T[key]?.en ?? key;
+}
+
+function resolveParam(value: MessageParams[string], lang: Language): string {
+  return typeof value === 'object' ? formatMessage(value, lang) : String(value);
+}
+
+export function formatMessage(message: MessageDescriptor | null | undefined, lang: Language): string {
+  if (!message) return '';
+  const template = translate(message.key, lang);
+  const params = message.params;
+  if (!params) return template;
+  return template.replace(/\{(\w+)\}/g, (match, name: string) =>
+    name in params ? resolveParam(params[name], lang) : match
+  );
 }
